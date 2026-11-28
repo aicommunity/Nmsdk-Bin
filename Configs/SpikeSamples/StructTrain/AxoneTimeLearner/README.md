@@ -55,3 +55,5 @@ P1-native-contracts-v3.json и stage-source-manifest-v3.json сохраняют 
 protocols/P5-local-rule-unit-v1.json закрепляет уравнения и 11 исходных регрессий локальных следов. Это инженерный модуль без физического редактирования графа, не результат обучения P5. Генератор: generate_local_rule_contract.py.
 
 protocols/P1-regeneration-comparison-v1.json — фиксированная сетка из 54 условий сравнения пороговой и стабилизированной LT-зоны. Ненулевое проведение не является условием успешной записи; все отрицательные исходы сохраняются. Генератор: generate_regeneration_contract.py.
+
+P1-native-contracts-v4.json и stage-source-manifest-v4.json добавляют проверку смены частоты и сохранения 1 мс в секундах. Предыдущие объявления сохранены; текущий генератор stage-configs формирует v4.
