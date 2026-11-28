@@ -59,3 +59,5 @@ protocols/P1-regeneration-comparison-v1.json — фиксированная се
 P1-native-contracts-v4.json и stage-source-manifest-v4.json добавляют проверку смены частоты и сохранения 1 мс в секундах. Предыдущие объявления сохранены; текущий генератор stage-configs формирует v4.
 
 protocols/P2-source-clock-v1.json задаёт 15 source-only сценариев измерения исторических целей и предложения задержек на сетке. Все исходные ISI и hashes пяти рецептов сохранены; нового обучения или принимающего нейрона в этом контракте нет.
+
+P1-native-contracts-v5.json и stage-source-manifest-v5.json закрепляют диагностический вызов what() вместо конфликтующего с Windows API GetMessage. Матрица v4 сохранена без изменения условий; v4 остаётся для неудачной попытки линковки.
