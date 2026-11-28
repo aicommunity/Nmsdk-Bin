@@ -53,3 +53,5 @@ python -I -S -B -X utf8 Scripts/StructTrain/AxoneTimeLearner/generate_stage_conf
 P1-native-contracts-v3.json и stage-source-manifest-v3.json сохраняют ту же матрицу с диагностикой исключения и фаз разборки фикстуры. Старые версии не заменены. Объявление исходников не означает успешного исполнения или исправления дефекта дерева.
 
 protocols/P5-local-rule-unit-v1.json закрепляет уравнения и 11 исходных регрессий локальных следов. Это инженерный модуль без физического редактирования графа, не результат обучения P5. Генератор: generate_local_rule_contract.py.
+
+protocols/P1-regeneration-comparison-v1.json — фиксированная сетка из 54 условий сравнения пороговой и стабилизированной LT-зоны. Ненулевое проведение не является условием успешной записи; все отрицательные исходы сохраняются. Генератор: generate_regeneration_contract.py.
