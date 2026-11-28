@@ -51,3 +51,5 @@ python -I -S -B -X utf8 Scripts/StructTrain/AxoneTimeLearner/generate_stage_conf
 `protocols/P1-factory-diagnostic-v1.json` фиксирует девять дополнительных диагностических условий с полными внутренними сигналами и hashes исходников. Это наблюдение при заводских параметрах без обучения и изменения порога. Генератор исходных входов: generate_segment_diagnostic_contract.py.
 
 P1-native-contracts-v3.json и stage-source-manifest-v3.json сохраняют ту же матрицу с диагностикой исключения и фаз разборки фикстуры. Старые версии не заменены. Объявление исходников не означает успешного исполнения или исправления дефекта дерева.
+
+protocols/P5-local-rule-unit-v1.json закрепляет уравнения и 11 исходных регрессий локальных следов. Это инженерный модуль без физического редактирования графа, не результат обучения P5. Генератор: generate_local_rule_contract.py.
