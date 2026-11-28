@@ -1,0 +1,243 @@
+{
+  "kind": "axone_historical_source_clock_contract",
+  "schema_version": 1,
+  "protocol_id": "P2-source-clock-v1",
+  "status": "source_prepared",
+  "test_target": "Test_PulseLib_StorageComponents",
+  "source_records": [
+    {
+      "repository": "Bin",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/historical-patterns/span25ms.json",
+      "canonical_lf_bytes": 10438,
+      "canonical_lf_sha256": "86af76c0ca28df2378e21cf1d50e5d13c0527697a6523d049fa5747ab4d3b5ad"
+    },
+    {
+      "repository": "Bin",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/historical-patterns/span50ms.json",
+      "canonical_lf_bytes": 10401,
+      "canonical_lf_sha256": "4c1edb809a2600844e3a9b55cf577bcecb21fa4ab6dfec4adb40ef181dd9b730"
+    },
+    {
+      "repository": "Bin",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/historical-patterns/span100ms.json",
+      "canonical_lf_bytes": 10276,
+      "canonical_lf_sha256": "74049a2e418ab9958189d5928cb837a6f2a441aa943a03f9d7382d0a2646c6ad"
+    },
+    {
+      "repository": "Bin",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/historical-patterns/span200ms.json",
+      "canonical_lf_bytes": 10244,
+      "canonical_lf_sha256": "470cf7427cb171a3f97106e5e0a57f2ee0c9a76369a93909ea6de402293b062b"
+    },
+    {
+      "repository": "Bin",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/historical-patterns/span480ms.json",
+      "canonical_lf_bytes": 9573,
+      "canonical_lf_sha256": "f268d6bb64ad086a9727407c85b930bc04d2c25a41eed2a183baadbe159567c2"
+    },
+    {
+      "repository": "root",
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneHistoricalSourceClock.cpp",
+      "canonical_lf_bytes": 8045,
+      "canonical_lf_sha256": "f1ba378552c9eed7241a7f5a42c62406673b2bf4b368bb5e0cb288cde9b90ceb"
+    },
+    {
+      "repository": "root",
+      "workspace_path": "Tests/Integration/Libraries/AxoneHistoricalTargets.inc",
+      "canonical_lf_bytes": 937,
+      "canonical_lf_sha256": "14d7b1959d469d7262d3bc6a787df03d87116f880516a9b1bdbacefa5123820f"
+    }
+  ],
+  "targets": [
+    {
+      "span_ms": 25,
+      "input_recipe": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/historical-patterns/span25ms.json",
+      "canonical_lf_sha256": "86af76c0ca28df2378e21cf1d50e5d13c0527697a6523d049fa5747ab4d3b5ad",
+      "historical_isi_decimal_s": [
+        "0.000520833",
+        "0.00416667",
+        "0.00833333",
+        "0.0125"
+      ]
+    },
+    {
+      "span_ms": 50,
+      "input_recipe": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/historical-patterns/span50ms.json",
+      "canonical_lf_sha256": "4c1edb809a2600844e3a9b55cf577bcecb21fa4ab6dfec4adb40ef181dd9b730",
+      "historical_isi_decimal_s": [
+        "0.00104167",
+        "0.00833333",
+        "0.0166667",
+        "0.025"
+      ]
+    },
+    {
+      "span_ms": 100,
+      "input_recipe": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/historical-patterns/span100ms.json",
+      "canonical_lf_sha256": "74049a2e418ab9958189d5928cb837a6f2a441aa943a03f9d7382d0a2646c6ad",
+      "historical_isi_decimal_s": [
+        "0.00208333",
+        "0.0166667",
+        "0.0333333",
+        "0.05"
+      ]
+    },
+    {
+      "span_ms": 200,
+      "input_recipe": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/historical-patterns/span200ms.json",
+      "canonical_lf_sha256": "470cf7427cb171a3f97106e5e0a57f2ee0c9a76369a93909ea6de402293b062b",
+      "historical_isi_decimal_s": [
+        "0.00416667",
+        "0.0333333",
+        "0.0666667",
+        "0.1"
+      ]
+    },
+    {
+      "span_ms": 480,
+      "input_recipe": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/historical-patterns/span480ms.json",
+      "canonical_lf_sha256": "f268d6bb64ad086a9727407c85b930bc04d2c25a41eed2a183baadbe159567c2",
+      "historical_isi_decimal_s": [
+        "0.01",
+        "0.08",
+        "0.16",
+        "0.24"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "span25_f2000",
+      "span_ms": 25,
+      "frequency_hz": 2000,
+      "expected_test_id": "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span25_f2000"
+    },
+    {
+      "id": "span50_f2000",
+      "span_ms": 50,
+      "frequency_hz": 2000,
+      "expected_test_id": "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span50_f2000"
+    },
+    {
+      "id": "span100_f2000",
+      "span_ms": 100,
+      "frequency_hz": 2000,
+      "expected_test_id": "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span100_f2000"
+    },
+    {
+      "id": "span200_f2000",
+      "span_ms": 200,
+      "frequency_hz": 2000,
+      "expected_test_id": "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span200_f2000"
+    },
+    {
+      "id": "span480_f2000",
+      "span_ms": 480,
+      "frequency_hz": 2000,
+      "expected_test_id": "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span480_f2000"
+    },
+    {
+      "id": "span25_f20000",
+      "span_ms": 25,
+      "frequency_hz": 20000,
+      "expected_test_id": "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span25_f20000"
+    },
+    {
+      "id": "span50_f20000",
+      "span_ms": 50,
+      "frequency_hz": 20000,
+      "expected_test_id": "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span50_f20000"
+    },
+    {
+      "id": "span100_f20000",
+      "span_ms": 100,
+      "frequency_hz": 20000,
+      "expected_test_id": "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span100_f20000"
+    },
+    {
+      "id": "span200_f20000",
+      "span_ms": 200,
+      "frequency_hz": 20000,
+      "expected_test_id": "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span200_f20000"
+    },
+    {
+      "id": "span480_f20000",
+      "span_ms": 480,
+      "frequency_hz": 20000,
+      "expected_test_id": "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span480_f20000"
+    },
+    {
+      "id": "span25_f40000",
+      "span_ms": 25,
+      "frequency_hz": 40000,
+      "expected_test_id": "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span25_f40000"
+    },
+    {
+      "id": "span50_f40000",
+      "span_ms": 50,
+      "frequency_hz": 40000,
+      "expected_test_id": "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span50_f40000"
+    },
+    {
+      "id": "span100_f40000",
+      "span_ms": 100,
+      "frequency_hz": 40000,
+      "expected_test_id": "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span100_f40000"
+    },
+    {
+      "id": "span200_f40000",
+      "span_ms": 200,
+      "frequency_hz": 40000,
+      "expected_test_id": "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span200_f40000"
+    },
+    {
+      "id": "span480_f40000",
+      "span_ms": 480,
+      "frequency_hz": 40000,
+      "expected_test_id": "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span480_f40000"
+    }
+  ],
+  "expected_test_ids": [
+    "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span25_f2000",
+    "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span50_f2000",
+    "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span100_f2000",
+    "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span200_f2000",
+    "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span480_f2000",
+    "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span25_f20000",
+    "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span50_f20000",
+    "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span100_f20000",
+    "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span200_f20000",
+    "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span480_f20000",
+    "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span25_f40000",
+    "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span50_f40000",
+    "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span100_f40000",
+    "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span200_f40000",
+    "P2Source/AxoneHistoricalSourceClock.CapturesActualTargetEventsAndGridDelays/span480_f40000"
+  ],
+  "source": {
+    "dataset_class": "NDatasetMatrix",
+    "generator_class": "NPulseGeneratorTransit",
+    "NumSamples": 1,
+    "NumFeatures": 1,
+    "MaxSpikesPerFeature": 4,
+    "Delay_s": 2,
+    "AdvanceSampleAfterBurst": false,
+    "LoopSamples": false,
+    "StateGeneration": 1,
+    "TimeGeneration_s": 1,
+    "pulse_width_s": 0.001,
+    "amplitude": 1,
+    "frequency_deviation": 0
+  },
+  "window_s": 1.1,
+  "artifact_subdirectory": "AxoneHistoricalSourceClock",
+  "ideal_delay_proposal": {
+    "target": "last_observed_source_tick+frequency/1000",
+    "delay_ticks": "target_tick-input_tick",
+    "parameter": "nextafter(delay_ticks/frequency,+infinity); require floor(parameter*frequency)==delay_ticks"
+  },
+  "native_execution_performed": false,
+  "training": false,
+  "scientific_result": null,
+  "claim_scope": "Native source event calibration and ideal-grid proposals only. No receiver, physical delay execution, learning or classification result."
+}
