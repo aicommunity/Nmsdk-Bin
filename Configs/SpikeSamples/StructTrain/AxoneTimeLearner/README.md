@@ -49,3 +49,5 @@ python -I -S -B -X utf8 Scripts/StructTrain/AxoneTimeLearner/generate_stage_conf
 `protocols/P1-native-contracts-v2.json` и `stage-source-manifest-v2.json` закрепляют исправленный исходник тестового helper после ошибки компиляции первой попытки c8c431c6. Методика и матрица не изменены; v1 сохранён. Текущий generate_stage_configs.py формирует v2. Исполнение и приёмка требуют отдельного серверного результата.
 
 `protocols/P1-factory-diagnostic-v1.json` фиксирует девять дополнительных диагностических условий с полными внутренними сигналами и hashes исходников. Это наблюдение при заводских параметрах без обучения и изменения порога. Генератор исходных входов: generate_segment_diagnostic_contract.py.
+
+P1-native-contracts-v3.json и stage-source-manifest-v3.json сохраняют ту же матрицу с диагностикой исключения и фаз разборки фикстуры. Старые версии не заменены. Объявление исходников не означает успешного исполнения или исправления дефекта дерева.
