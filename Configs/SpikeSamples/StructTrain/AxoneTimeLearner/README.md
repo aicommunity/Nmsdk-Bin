@@ -47,3 +47,5 @@ python -I -S -B -X utf8 Scripts/StructTrain/AxoneTimeLearner/generate_stage_conf
 `protocols/P1-event-assignment.json` описывает десять дополнительных инженерных сценариев извлечения/сопоставления событий и точные hashes исходников. Это отдельный контракт, не результат P1 и не доказательство причинного проведения. Генератор: Scripts/StructTrain/AxoneTimeLearner/generate_observation_contract.py.
 
 `protocols/P1-native-contracts-v2.json` и `stage-source-manifest-v2.json` закрепляют исправленный исходник тестового helper после ошибки компиляции первой попытки c8c431c6. Методика и матрица не изменены; v1 сохранён. Текущий generate_stage_configs.py формирует v2. Исполнение и приёмка требуют отдельного серверного результата.
+
+`protocols/P1-factory-diagnostic-v1.json` фиксирует девять дополнительных диагностических условий с полными внутренними сигналами и hashes исходников. Это наблюдение при заводских параметрах без обучения и изменения порога. Генератор исходных входов: generate_segment_diagnostic_contract.py.

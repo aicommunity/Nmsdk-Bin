@@ -1,0 +1,120 @@
+{
+  "kind": "axone_factory_diagnostic_contract",
+  "schema_version": 1,
+  "protocol_id": "P1-factory-diagnostic-v1",
+  "status": "source_prepared",
+  "test_target": "Test_PulseLib_StorageComponents",
+  "expected_test_ids": [
+    "P1Diagnostic/AxoneSegmentDiagnostic.CapturesUnchangedFactorySegmentDynamics/NAxoneSegment_f2000",
+    "P1Diagnostic/AxoneSegmentDiagnostic.CapturesUnchangedFactorySegmentDynamics/NAxoneChain_f2000",
+    "P1Diagnostic/AxoneSegmentDiagnostic.CapturesUnchangedFactorySegmentDynamics/NAxoneChainAndDelay_f2000",
+    "P1Diagnostic/AxoneSegmentDiagnostic.CapturesUnchangedFactorySegmentDynamics/NAxoneSegment_f20000",
+    "P1Diagnostic/AxoneSegmentDiagnostic.CapturesUnchangedFactorySegmentDynamics/NAxoneChain_f20000",
+    "P1Diagnostic/AxoneSegmentDiagnostic.CapturesUnchangedFactorySegmentDynamics/NAxoneChainAndDelay_f20000",
+    "P1Diagnostic/AxoneSegmentDiagnostic.CapturesUnchangedFactorySegmentDynamics/NAxoneSegment_f40000",
+    "P1Diagnostic/AxoneSegmentDiagnostic.CapturesUnchangedFactorySegmentDynamics/NAxoneChain_f40000",
+    "P1Diagnostic/AxoneSegmentDiagnostic.CapturesUnchangedFactorySegmentDynamics/NAxoneChainAndDelay_f40000"
+  ],
+  "cases": [
+    {
+      "id": "NAxoneSegment_f2000",
+      "carrier": "NAxoneSegment",
+      "frequency_hz": 2000,
+      "segments": 1,
+      "internode_delay_s": null,
+      "expected_test_id": "P1Diagnostic/AxoneSegmentDiagnostic.CapturesUnchangedFactorySegmentDynamics/NAxoneSegment_f2000"
+    },
+    {
+      "id": "NAxoneChain_f2000",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 2000,
+      "segments": 3,
+      "internode_delay_s": null,
+      "expected_test_id": "P1Diagnostic/AxoneSegmentDiagnostic.CapturesUnchangedFactorySegmentDynamics/NAxoneChain_f2000"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f2000",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 2000,
+      "segments": 3,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1Diagnostic/AxoneSegmentDiagnostic.CapturesUnchangedFactorySegmentDynamics/NAxoneChainAndDelay_f2000"
+    },
+    {
+      "id": "NAxoneSegment_f20000",
+      "carrier": "NAxoneSegment",
+      "frequency_hz": 20000,
+      "segments": 1,
+      "internode_delay_s": null,
+      "expected_test_id": "P1Diagnostic/AxoneSegmentDiagnostic.CapturesUnchangedFactorySegmentDynamics/NAxoneSegment_f20000"
+    },
+    {
+      "id": "NAxoneChain_f20000",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "internode_delay_s": null,
+      "expected_test_id": "P1Diagnostic/AxoneSegmentDiagnostic.CapturesUnchangedFactorySegmentDynamics/NAxoneChain_f20000"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f20000",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 20000,
+      "segments": 3,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1Diagnostic/AxoneSegmentDiagnostic.CapturesUnchangedFactorySegmentDynamics/NAxoneChainAndDelay_f20000"
+    },
+    {
+      "id": "NAxoneSegment_f40000",
+      "carrier": "NAxoneSegment",
+      "frequency_hz": 40000,
+      "segments": 1,
+      "internode_delay_s": null,
+      "expected_test_id": "P1Diagnostic/AxoneSegmentDiagnostic.CapturesUnchangedFactorySegmentDynamics/NAxoneSegment_f40000"
+    },
+    {
+      "id": "NAxoneChain_f40000",
+      "carrier": "NAxoneChain",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "internode_delay_s": null,
+      "expected_test_id": "P1Diagnostic/AxoneSegmentDiagnostic.CapturesUnchangedFactorySegmentDynamics/NAxoneChain_f40000"
+    },
+    {
+      "id": "NAxoneChainAndDelay_f40000",
+      "carrier": "NAxoneChainAndDelay",
+      "frequency_hz": 40000,
+      "segments": 3,
+      "internode_delay_s": 0.002,
+      "expected_test_id": "P1Diagnostic/AxoneSegmentDiagnostic.CapturesUnchangedFactorySegmentDynamics/NAxoneChainAndDelay_f40000"
+    }
+  ],
+  "source_records": [
+    {
+      "repository": "root",
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneSegmentDiagnostic.cpp",
+      "canonical_lf_bytes": 11312,
+      "canonical_lf_sha256": "26fd412fd5c849556f6759df67d3886b838af80e705eb640435fcf72b5478855"
+    }
+  ],
+  "window_s": 0.08,
+  "source": {
+    "image": "NPGenerator",
+    "frequency_hz": 10,
+    "pulse_width_s": 0.001,
+    "amplitude": 1,
+    "delay_s": 0.01,
+    "frequency_deviation": 0
+  },
+  "artifact_subdirectory": "AxoneSegmentDiagnostic",
+  "parameter_intervention": false,
+  "training": false,
+  "native_execution_performed": false,
+  "scientific_result": null,
+  "assertion_scope": "Finite complete capture; one real source emission; unchanged parameters. Output conduction is not an assertion.",
+  "limitations": [
+    "No threshold tuning.",
+    "80ms is a diagnostic window, not a validated universal settling tail.",
+    "Does not replace the P1 burst or repeatability matrix."
+  ]
+}
