@@ -1,0 +1,165 @@
+{
+  "kind": "axone_ideal_receiver_contract",
+  "schema_version": 1,
+  "protocol_id": "P2-ideal-receiver-v1",
+  "status": "source_prepared",
+  "test_target": "Test_PulseLib_StorageComponents",
+  "source_records": [
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneIdealReceiver.cpp",
+      "canonical_lf_bytes": 15565,
+      "canonical_lf_sha256": "b049853eee9349600969e058ef10133cb5fbbd4915968bf28c34fa1ee8ae95f3"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NPulseLTZoneCommon.h",
+      "canonical_lf_bytes": 8169,
+      "canonical_lf_sha256": "28a641762f796acc5da1f8ff744887c661f039b4c10801c8197cb71eb3b60f82"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/manual-delay-calibrated-v1/span25_f20000.json",
+      "canonical_lf_bytes": 2458,
+      "canonical_lf_sha256": "89478660323ea522c2f720e3e869fa27d6ba232bde794f7a1b2965acb2a6751d"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/manual-delay-calibrated-v1/span480_f20000.json",
+      "canonical_lf_bytes": 2454,
+      "canonical_lf_sha256": "7032c5aba01db3ab2be3e83c0006e2b97ae9fb77bd19fa3cf33d8fc29f8649a6"
+    }
+  ],
+  "cases": [
+    {
+      "id": "span25_slow",
+      "nominal_span_ms": 25,
+      "capacity_f": 1e-09,
+      "manual_delay_config": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/manual-delay-calibrated-v1/span25_f20000.json",
+      "expected_test_id": "P2Receiver/AxoneIdealReceiver.CapturesTargetAndSilentControlWithoutTraining/span25_slow"
+    },
+    {
+      "id": "span25_fast",
+      "nominal_span_ms": 25,
+      "capacity_f": 2.5e-11,
+      "manual_delay_config": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/manual-delay-calibrated-v1/span25_f20000.json",
+      "expected_test_id": "P2Receiver/AxoneIdealReceiver.CapturesTargetAndSilentControlWithoutTraining/span25_fast"
+    },
+    {
+      "id": "span480_slow",
+      "nominal_span_ms": 480,
+      "capacity_f": 1e-09,
+      "manual_delay_config": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/manual-delay-calibrated-v1/span480_f20000.json",
+      "expected_test_id": "P2Receiver/AxoneIdealReceiver.CapturesTargetAndSilentControlWithoutTraining/span480_slow"
+    },
+    {
+      "id": "span480_fast",
+      "nominal_span_ms": 480,
+      "capacity_f": 2.5e-11,
+      "manual_delay_config": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/manual-delay-calibrated-v1/span480_f20000.json",
+      "expected_test_id": "P2Receiver/AxoneIdealReceiver.CapturesTargetAndSilentControlWithoutTraining/span480_fast"
+    }
+  ],
+  "expected_test_ids": [
+    "P2Receiver/AxoneIdealReceiver.CapturesTargetAndSilentControlWithoutTraining/span25_slow",
+    "P2Receiver/AxoneIdealReceiver.CapturesTargetAndSilentControlWithoutTraining/span25_fast",
+    "P2Receiver/AxoneIdealReceiver.CapturesTargetAndSilentControlWithoutTraining/span480_slow",
+    "P2Receiver/AxoneIdealReceiver.CapturesTargetAndSilentControlWithoutTraining/span480_fast"
+  ],
+  "frequency_hz": 20000,
+  "window_s": 1.1,
+  "phase_order": [
+    "silent",
+    "target"
+  ],
+  "unused_matrix_slot": -1,
+  "source_count_assertions": [
+    0,
+    4
+  ],
+  "source": {
+    "dataset_class": "NDatasetMatrix",
+    "generator_class": "NPulseGeneratorTransit",
+    "amplitude": 1,
+    "pulse_width_s": 0.001,
+    "frequency_deviation": 0,
+    "state_generation": 1,
+    "time_generation_s": 1,
+    "delay_s": 2,
+    "loop": false,
+    "advance_sample_after_burst": false,
+    "use_transit_signal": false,
+    "use_pattern_output": false
+  },
+  "paths": {
+    "carrier": "NAxoneDelay",
+    "count": 4,
+    "routing": "Every input event reaches every path.",
+    "delays": "Previously calibrated committed input configs; no receiver-driven tuning.",
+    "selected_event": "Event i on path i; exact common arrival tick from the committed config."
+  },
+  "receiver": {
+    "base_image": "NSPNeuronGen",
+    "body_base_image": "NPMembraneBio",
+    "soma_parts": 4,
+    "dendrite_lengths": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "synapses_per_terminal": 1,
+    "synapse_resistance_ohm": 86000000.0,
+    "threshold": 0.0117,
+    "threshold_rule": "fixed before the pilot; no classification calibration",
+    "exc_resistance_ohm": 10000000.0,
+    "inh_resistance_ohm": 100000000.0,
+    "resting_resistance_ohm": [
+      10000000.0,
+      100000000.0
+    ],
+    "feedback_gain": 2,
+    "exc_and_inh_capacity_f": "case.capacity_f",
+    "use_average_potential": true,
+    "synapse_secretion_tc_s": 0.001,
+    "synapse_dissociation_tc_s": 0.001
+  },
+  "reset": "Full root reset at time zero for each phase; identical effective receiver identity before and after.",
+  "recorded_columns": [
+    "tick",
+    "time",
+    "source",
+    "path1",
+    "path2",
+    "path3",
+    "path4",
+    "soma1",
+    "soma2",
+    "soma3",
+    "soma4",
+    "dendrite1",
+    "dendrite2",
+    "dendrite3",
+    "dendrite4",
+    "lt_input",
+    "neuron_output"
+  ],
+  "response_features": {
+    "extractor": "TimeLearner.ExtractMeasuredResponse",
+    "minimum_amplitude": 1e-06,
+    "baseline": "Measured after the phase reset, before Calculate.",
+    "assignment": "All positive maxima remain unassigned to individual input events.",
+    "clipping": "Preserve global/boundary flags; a finite 1.1 s window is not proof of complete relaxation."
+  },
+  "artifact_subdirectory": "AxoneIdealReceiver",
+  "maximum_wall_seconds": 1800,
+  "maximum_memory_bytes": 2147483648,
+  "maximum_expected_primary_bytes": 268435456,
+  "capture_verdict": "Finite complete traces, actual source controls, full edge-preserving delay transfer and unchanged receiver identity. No required neuronal output count.",
+  "training": false,
+  "classification_assessed": false,
+  "native_execution_performed": false,
+  "scientific_result": null,
+  "limitations": [
+    "Four deterministic conditions and two phases per condition; not independent random replications.",
+    "Only the two endpoint historical spans; no distractors, threshold calibration, normalization or learned parameters.",
+    "Ideal FIFO delays set a diagnostic baseline; they do not establish physiological conduction or trainable tree performance.",
+    "Not the complete P2 acceptance and not P3/P4 comparison with dendritic learners."
+  ]
+}
