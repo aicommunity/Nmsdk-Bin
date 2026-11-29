@@ -1,0 +1,66 @@
+{
+  "kind": "passive_dendritic_transfer_conditions",
+  "schema_version": 1,
+  "protocol_id": "P3-passive-transfer-v1",
+  "status": "source_prepared_before_model_execution",
+  "data_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "native_reference_manifest_sha256": "3415e8d02df139c712c18cb7960ac1956aec7835d079dd96d6bd1abbe27937bd",
+  "analysis_reference_manifest_sha256": "a1fe7f6bcf26751b68ae5333d6840af89c91d7d7c7081f757c6d7d69e603c136",
+  "receiver_references": {
+    "c1000pf": {
+      "archive_relative": "NativeChecks/common-conditions-full-89d084b1-01/native-gate/native/AxoneReceiverKernel/independent_c1000pf/receiver-archive.json",
+      "archive_sha256": "a7e12e3465ae9c138375b4cea8451c299fba2348f46c9749f47ee5b315973093",
+      "neuron_class": "AxoneReceiverKernel_independent_c1000pf_Neuron",
+      "capacity_f": 1e-09,
+      "short_soma_fwhm_s": 0.024467770808921478,
+      "fixed_comparison_tolerance_s": 0.001223388540446074
+    },
+    "c25pf": {
+      "archive_relative": "NativeChecks/common-conditions-full-89d084b1-01/native-gate/native/AxoneReceiverKernel/independent_c25pf/receiver-archive.json",
+      "archive_sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726",
+      "neuron_class": "AxoneReceiverKernel_independent_c25pf_Neuron",
+      "capacity_f": 2.5e-11,
+      "short_soma_fwhm_s": 0.0016681288881611658,
+      "fixed_comparison_tolerance_s": 0.0001
+    }
+  },
+  "frequency_hz": 20000,
+  "last_tick": 30000,
+  "receiving_paths": 4,
+  "source_spikes": 1,
+  "dataset_class": "NDatasetMatrix",
+  "generator_class": "NPulseGeneratorTransit",
+  "source_isi_s": [
+    0.01
+  ],
+  "source_amplitude": 1.0,
+  "source_pulse_width_s": 0.001,
+  "source_repeat_delay_s": 2.0,
+  "state_generation": 2,
+  "lengths": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "initial_synapses_per_bank": 1,
+  "initial_resistance_ohm": 86000000.0,
+  "threshold": 1.0,
+  "source_routing": "one entire pulse on every path; no temporary bank disconnection",
+  "feature": "global measured soma maximum and connected half-height width; no predicted delay",
+  "minimum_feature_amplitude": 1e-09,
+  "minimum_training_amplitude": 1e-06,
+  "missing_or_boundary_peak": "complete observation retained; no delay-map entry and no claim of physical impossibility",
+  "comparison_tolerance": "unchanged short-receiver tolerance, never enlarged using the long-cable width",
+  "training_performed": false,
+  "classification_evaluated": false,
+  "native_execution_performed": false,
+  "preparer_sha256": "3f26962c043cad978abee0af9cb63c72ca243fed30557f7a3300c0c4efcbd28c"
+}
