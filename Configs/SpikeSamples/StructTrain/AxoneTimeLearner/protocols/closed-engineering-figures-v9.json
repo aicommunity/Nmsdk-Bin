@@ -1,0 +1,51 @@
+{
+  "kind": "axone_closed_engineering_figure_recipe",
+  "schema_version": 1,
+  "native_source_commit": "ea1789b8ee7369d46bb3269df1ffc65fd486e7b8",
+  "entries": [
+    {
+      "role": "passive",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Plot-Server15PassiveNetwork.py",
+      "stage_file": "Plot-Server15PassiveNetwork-passive-figures-v4.py",
+      "sha256": "6ee87dc4483715b1e68032514959d12b08ecafbedf32127d3ffebfcc06f7aad0"
+    },
+    {
+      "role": "seal",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "stage_file": "Seal-Server15Attempt-auxiliary-cost-v1.py",
+      "sha256": "0350f881ea775469c7591b39dd874a01936e644cfb06f4db4b13eb821be342ed"
+    },
+    {
+      "role": "controller",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Render-Server15ClosedEngineeringStages.ps1",
+      "stage_file": "Render-Server15ClosedEngineeringStages-v3.ps1",
+      "sha256": "ba9f860cd84ba9d60d587d78f4f66e81a5ed54ca7bda412771f8902092a81b61"
+    }
+  ],
+  "prerequisites": [
+    "aux-probe-cost-input-id-01",
+    "aux-probe-cost-input-id-01-cost-analysis-01",
+    "network-archive-full-ea1789b8-01",
+    "network-archive-full-ea1789b8-01-archive-analysis-01",
+    "network-archive-full-ea1789b8-01-readout-analysis-01"
+  ],
+  "analysis_producer_sha256": {
+    "local": "babeadbd0ba230693ef72fcbc4d669d93dcb8f2a509c77ed6624a3a2dd569a43",
+    "calibration": "de51a23a2ce92acf8be27affa4e181c3201d42de626adcc3bc5b2b37f49c2c53",
+    "cost": "8f85e3d3d36e6d157da1557fa948c356da1fd1a80910a9ea68115df1278b69d4",
+    "archive": "4e8b3a12f62affd58655cfb9798dbf5959dafdadc59fa02a5d2ee664049d8e34",
+    "readout": "681f70feb71daeaf3f8ab7c32f1c2c8644d985e9d80970c52243077be0c248aa"
+  },
+  "views": [
+    {
+      "role": "passive",
+      "gate_id": "network-archive-full-ea1789b8-01",
+      "output_id": "network-archive-full-ea1789b8-01-passive-figures-04",
+      "expected_png": 4
+    }
+  ],
+  "scope": "Clarify potential axes as 1e-3 model units instead of assuming verified SI voltage. Existing model data and full/zoom limits unchanged. Earlier PNGs remain preserved; no model rerun.",
+  "actual_png_review_required": true,
+  "expected_total_png": 4,
+  "controller_correction": "Both archived and passive case artifacts are emitted under AxoneNativeProbe, as confirmed from the actual two audit producers. Prior partial figure attempts remain sealed. No model rerun."
+}
