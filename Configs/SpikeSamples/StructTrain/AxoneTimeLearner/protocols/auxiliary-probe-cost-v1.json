@@ -1,0 +1,38 @@
+{
+  "kind": "axone_auxiliary_native_recipe",
+  "schema_version": 1,
+  "id": "aux-probe-cost-input-id-01",
+  "base_source_commit": "ea1789b8ee7369d46bb3269df1ffc65fd486e7b8",
+  "base_sdk": "C:\\Projects\\nmsdk-axone-sdks\\ea1789b8",
+  "base_build": "C:\\Projects\\nmsdk-axone-builds\\ea1789b8-release-01",
+  "base_runtime": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\ea1789b8-release-01",
+  "base_gate_relative": "NativeChecks/network-archive-full-ea1789b8-01",
+  "work": "C:\\Projects\\nmsdk-axone-aux\\aux-probe-cost-input-id-01",
+  "maximum_wall_seconds": 1800,
+  "expected_test_ids": ["AxoneProbeCostCheck.PairedTimersPreserveEverySampleAndPhysicalGuard"],
+  "acceptance_build": false,
+  "scope": "Auxiliary preliminary cost measurement after correcting the selected input tag. Six full physical windows and exact source/receiver guards remain unchanged. This one-case relink does not accept the original failed group of thirteen or replace later clean-SDK validation.",
+  "overrides": [
+    {
+      "file": "C:\\Projects\\nmsdk-axone-control\\aux-cost-ModelArchive-8eda37dc.cpp",
+      "sha256": "36307d28f7aeafb18b78390fed06cde98199935e216c6e1365a752b6cf694b4a",
+      "origin_repository": "Nmsdk-PulseLib",
+      "origin_commit": "8eda37dcabb9df51bbd12beedff4344337cee9e2",
+      "git_blob": "c191fab6e0135adf8fc3685f342812043616ac86",
+      "content_changed_from_base": false,
+      "base_source": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "base_object": "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/ModelArchive.cpp.obj"
+    },
+    {
+      "file": "C:\\Projects\\nmsdk-axone-control\\aux-cost-ManagedPilot-5a024451.cpp",
+      "sha256": "1900d0a5bed59408498b58d7fe92efc3f993205f700a980cc03f0ee29e634fdd",
+      "origin_repository": "Nmsdk",
+      "origin_commit": "5a024451fe224b34b932a1c3c674faabdfd27e01",
+      "git_blob": "21544e72ae5d7fcf31871b0f56cb91ffa38de687",
+      "content_changed_from_base": true,
+      "change": "Only request.inputId selects b.paths.front().id instead of the non-path pattern label historical25.",
+      "base_source": "Tests/Integration/Libraries/Test_PulseLib_AxoneManagedPilot.cpp",
+      "base_object": "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneManagedPilot.cpp.obj"
+    }
+  ]
+}
