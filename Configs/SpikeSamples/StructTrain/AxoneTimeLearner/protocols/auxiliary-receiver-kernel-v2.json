@@ -1,0 +1,43 @@
+{
+  "kind": "axone_auxiliary_native_recipe",
+  "schema_version": 1,
+  "id": "aux-receiver-kernel-02",
+  "base_source_commit": "b98693df4a789cdd371db0ccfe0c620277a5c27f",
+  "base_sdk": "C:\\Projects\\nmsdk-axone-sdks\\b98693df",
+  "base_build": "C:\\Projects\\nmsdk-axone-builds\\b98693df-release-01",
+  "base_runtime": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\b98693df-release-01",
+  "base_gate_relative": "NativeChecks/common-inputs-smoke-b98693df-01",
+  "work": "C:\\Projects\\nmsdk-axone-aux\\aux-receiver-kernel-02",
+  "maximum_wall_seconds": 3600,
+  "expected_test_ids": [
+    "P3Kernel/AxoneReceiverKernel.MeasuresCommonShortPathBeforeAnyDelaySearch/independent_c1000pf",
+    "P3Kernel/AxoneReceiverKernel.MeasuresCommonShortPathBeforeAnyDelaySearch/independent_c25pf",
+    "P3Kernel/AxoneReceiverKernel.MeasuresCommonShortPathBeforeAnyDelaySearch/branch_c1000pf",
+    "P3Kernel/AxoneReceiverKernel.MeasuresCommonShortPathBeforeAnyDelaySearch/branch_c25pf"
+  ],
+  "acceptance_build": false,
+  "scope": "Four auxiliary native short-receiver recordings before clean SDK acceptance. Replaces the old common-input object with the new receiver reference fixture. No training, axon or classification. All physical guards and full native samples remain enabled. Version 2 validates native one-shot Frequency/Delay on every sample while comparing every other parameter and binding against the initial model. Both complete endpoint identities are saved. The original four-case guard failure is preserved.",
+  "overrides": [
+    {
+      "file": "C:\\Projects\\nmsdk-axone-control\\aux-cost-ModelArchive-8eda37dc.cpp",
+      "sha256": "36307d28f7aeafb18b78390fed06cde98199935e216c6e1365a752b6cf694b4a",
+      "origin_repository": "Nmsdk-PulseLib",
+      "origin_commit": "8eda37dcabb9df51bbd12beedff4344337cee9e2",
+      "git_blob": "c191fab6e0135adf8fc3685f342812043616ac86",
+      "content_changed_from_base": false,
+      "base_source": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "base_object": "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/ModelArchive.cpp.obj"
+    },
+    {
+      "file": "C:\\Projects\\nmsdk-axone-control\\aux-receiver-kernel-c82956af.cpp",
+      "sha256": "dcac4c15f134bc0fc63331ab96afa1baabbda932cad3e4ad2021b7ab414ed863",
+      "origin_repository": "Nmsdk",
+      "origin_commit": "c82956af186ab9f832ea8469b519e661afcab7f5",
+      "git_blob": "fbe0d7480bc7724d39caedf9771114903b8c7093",
+      "content_changed_from_base": true,
+      "change": "Validate the two native one-shot control parameters explicitly on every frame, compare the entire remaining semantic model, and retain both full model identities.",
+      "base_source": "Tests/Integration/Libraries/Test_PulseLib_AxoneCommonInputCorpus.cpp",
+      "base_object": "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneCommonInputCorpus.cpp.obj"
+    }
+  ]
+}

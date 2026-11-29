@@ -1,0 +1,43 @@
+{
+  "kind": "axone_auxiliary_native_recipe",
+  "schema_version": 1,
+  "id": "aux-receiver-kernel-01",
+  "base_source_commit": "b98693df4a789cdd371db0ccfe0c620277a5c27f",
+  "base_sdk": "C:\\Projects\\nmsdk-axone-sdks\\b98693df",
+  "base_build": "C:\\Projects\\nmsdk-axone-builds\\b98693df-release-01",
+  "base_runtime": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\b98693df-release-01",
+  "base_gate_relative": "NativeChecks/common-inputs-smoke-b98693df-01",
+  "work": "C:\\Projects\\nmsdk-axone-aux\\aux-receiver-kernel-01",
+  "maximum_wall_seconds": 3600,
+  "expected_test_ids": [
+    "P3Kernel/AxoneReceiverKernel.MeasuresCommonShortPathBeforeAnyDelaySearch/independent_c1000pf",
+    "P3Kernel/AxoneReceiverKernel.MeasuresCommonShortPathBeforeAnyDelaySearch/independent_c25pf",
+    "P3Kernel/AxoneReceiverKernel.MeasuresCommonShortPathBeforeAnyDelaySearch/branch_c1000pf",
+    "P3Kernel/AxoneReceiverKernel.MeasuresCommonShortPathBeforeAnyDelaySearch/branch_c25pf"
+  ],
+  "acceptance_build": false,
+  "scope": "Four auxiliary native short-receiver recordings before clean SDK acceptance. Replaces the old common-input object with the new receiver reference fixture. No training, axon or classification. All physical guards and full native samples remain enabled.",
+  "overrides": [
+    {
+      "file": "C:\\Projects\\nmsdk-axone-control\\aux-cost-ModelArchive-8eda37dc.cpp",
+      "sha256": "36307d28f7aeafb18b78390fed06cde98199935e216c6e1365a752b6cf694b4a",
+      "origin_repository": "Nmsdk-PulseLib",
+      "origin_commit": "8eda37dcabb9df51bbd12beedff4344337cee9e2",
+      "git_blob": "c191fab6e0135adf8fc3685f342812043616ac86",
+      "content_changed_from_base": false,
+      "base_source": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "base_object": "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/ModelArchive.cpp.obj"
+    },
+    {
+      "file": "C:\\Projects\\nmsdk-axone-control\\aux-receiver-kernel-ce0af457.cpp",
+      "sha256": "b5a5d0a4cc3e32358b1fc966762045d568b3bc786637f473c11f34d31fe32e76",
+      "origin_repository": "Nmsdk",
+      "origin_commit": "ce0af457008f428993830d09f82eccc8d65c50e0",
+      "git_blob": "31f9ad969ce13b441c1ed0d2561e3882a20bd70a",
+      "content_changed_from_base": true,
+      "change": "New four-condition short-receiver fixture, replacing only the old common-input object in this auxiliary diagnostic.",
+      "base_source": "Tests/Integration/Libraries/Test_PulseLib_AxoneCommonInputCorpus.cpp",
+      "base_object": "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneCommonInputCorpus.cpp.obj"
+    }
+  ]
+}
