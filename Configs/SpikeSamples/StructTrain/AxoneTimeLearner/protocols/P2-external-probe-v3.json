@@ -1,0 +1,166 @@
+{
+  "kind": "axone_external_probe_contract",
+  "schema_version": 1,
+  "protocol_id": "P2-external-probe-v3",
+  "status": "source_prepared",
+  "test_target": "Test_PulseLib_StorageComponents",
+  "expected_test_ids": [
+    "AxoneNativeProbeCheck.CapturesCompletePacketsAndMeasuredWavesWithoutRoutingOrOwnershipEdits",
+    "AxoneNativeProbeCheck.FreshPhysicalVerificationRejectsUnsynchronizedSelectedResponses",
+    "AxoneNativeProbeCheck.RejectsReceiverBankConnectedToUpstreamSource",
+    "AxoneNativeProbeCheck.DetectsDatasetPatternMutationDuringTrial",
+    "AxoneNativeProbeCheck.DetectsActualTreeParameterMutationDuringTrial",
+    "AxoneNativeProbeCheck.DetectsRootResetInsideAnArmedTrial",
+    "AxoneNativeProbeCheck.DuplicateAndSkippedSamplesCannotBecomeCompleteObservations",
+    "AxoneNativeProbeCheck.RejectsWrongProtocolAndReusedTrialBeforeObservation",
+    "AxoneNativeProbeCheck.IncompleteWindowAndSinkFailureCannotEstablishReference",
+    "AxoneNativeProbeCheck.ReportsSharedChannelIntegrationBoundsForBothPilotCapacities"
+  ],
+  "source_records": [
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp",
+      "canonical_lf_bytes": 17282,
+      "canonical_lf_sha256": "4bca62723b673b9886039507fb13e06d581e962349a5e129655281a3daa3aad6"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeProbe.h",
+      "canonical_lf_bytes": 2384,
+      "canonical_lf_sha256": "c650c93dc2f765e015be23ede5e9c1df561c7e8f7cac134d09eb3598e00863ac"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeProbe.cpp",
+      "canonical_lf_bytes": 19455,
+      "canonical_lf_sha256": "1408ec019bc2eec6bb5e2b9c673cdaa9052eac142e4bad7c9d5a7809c481e31c"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ProbeObservation.cpp",
+      "canonical_lf_bytes": 15674,
+      "canonical_lf_sha256": "ad792802da0cc5239e44b0977b4939bc4bf7898cb3ebd828014b101b13b6253f"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/FinalVerification.cpp",
+      "canonical_lf_bytes": 39931,
+      "canonical_lf_sha256": "8065962ad45ec44e362cb4afe6a729b5814c6a6584462f4589451350ab1a4511"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.cpp",
+      "canonical_lf_bytes": 31885,
+      "canonical_lf_sha256": "05f681169d956ff848932d3a4e2b221083716e48a4d1a964b838d61a0e19f814"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelEditor.cpp",
+      "canonical_lf_bytes": 79536,
+      "canonical_lf_sha256": "2afad3a293a3309447a25b0cdad20e68619e6fae49970a0245931e03dd8786be"
+    }
+  ],
+  "frequency_hz": 2000,
+  "source_isi_s": [
+    0.01,
+    0.08
+  ],
+  "source_onset_ticks": [
+    20,
+    180
+  ],
+  "source": {
+    "dataset": "NDatasetMatrix",
+    "generator": "NPulseGeneratorTransit",
+    "amplitude": 1,
+    "pulse_width_s": 0.001,
+    "state_generation": 2,
+    "delay_s": 2,
+    "loop": false,
+    "advance_sample_after_burst": false,
+    "transit": false,
+    "pattern_output": false,
+    "frequency_deviation": 0
+  },
+  "tree": {
+    "component": "NAxoneTreeChain",
+    "stem": {
+      "carrier": "NAxoneChain",
+      "nodes": 1
+    },
+    "terminals": {
+      "carrier": "NAxoneChainAndDelay",
+      "count": 2,
+      "nodes_each": 3,
+      "internode_delay_s": 0.002
+    },
+    "node_lt_profile": {
+      "threshold": 0.02,
+      "threshold_off": 0,
+      "integrated": true,
+      "stabilized": true,
+      "time_constant_s": 0.00144,
+      "pulse_amplitude": 1
+    },
+    "routing": "A single generator feeds the stem. Each private terminal transmits the complete source packet."
+  },
+  "receiver": {
+    "base_image": "NSPNeuronGen",
+    "soma_parts": 2,
+    "dendrite_lengths": [
+      1,
+      1
+    ],
+    "synapses_each": 1,
+    "resistance_ohm": 86000000.0,
+    "capacity_exc_f": 1e-09,
+    "capacity_inh_f": 1e-09,
+    "feedback_gain": 2,
+    "threshold": 1,
+    "threshold_purpose": "explicit subthreshold engineering characterization"
+  },
+  "capture": {
+    "window_s": 0.3,
+    "samples_per_complete_trial": 601,
+    "columns": [
+      "tick",
+      "time",
+      "source",
+      "path1",
+      "path2",
+      "soma1",
+      "soma2",
+      "lt_input",
+      "neuron_output"
+    ],
+    "reset": "Full coordinator-owned root reset at time zero before each trial.",
+    "evidence": "Full shared ProbeObservation codec, prepared context, model identity, integration bounds and actual source/terminal events."
+  },
+  "measured_verification": {
+    "schema": 3,
+    "routing": "axone_full_burst",
+    "wave_assignment": "ordered_whole_burst",
+    "peak_selection": "assigned_burst_wave",
+    "fixed_reference": "last path",
+    "minimum_amplitude": 1e-06,
+    "fresh_check_expected": "outside_tolerance on the deliberately unedited, unsynchronized graph",
+    "amplitude_absolute_tolerance": 1e-05,
+    "sync_tolerance_s": 0.0001
+  },
+  "additional_channel_bound_inspection": {
+    "frequency_hz": 20000,
+    "capacities_f": [
+      1e-09,
+      2.5e-11
+    ],
+    "model_calculated": false,
+    "scope": "Two-bank fixture with the shared actual-equation admission; not a replay or global stability proof for the four-bank pilot."
+  },
+  "maximum_wall_seconds": 1800,
+  "maximum_memory_bytes": 2147483648,
+  "maximum_expected_primary_bytes": 134217728,
+  "native_execution_performed": false,
+  "training_performed": false,
+  "scientific_result": null,
+  "claim_scope": "Physical read-only packet/somatic observation and rejection boundaries. Shared captured references and fresh verification must reject unsynchronized selected responses.",
+  "limitations": [
+    "Direct generator-to-tree input only; grafted stems require a subsequent adapter version.",
+    "No hidden routing, per-event splitter, neuron source, coefficient search, normalization or root Calculate inside the observer.",
+    "Incomplete or ambiguous measured soma waves are not replaced by predicted arrivals or a global maximum.",
+    "Channel coefficient admission is not global nonlinear stability or a causal explanation of feedback excursions.",
+    "No learned classifier, IsTrained transition, full network checkpoint, local physical learning or P2 acceptance."
+  ]
+}
