@@ -1,0 +1,155 @@
+{
+  "kind": "axone_receiver_edit_contract",
+  "schema_version": 1,
+  "protocol_id": "P2-receiver-edit-v3",
+  "status": "source_prepared",
+  "test_target": "Test_PulseLib_StorageComponents",
+  "expected_test_ids": [
+    "AxoneReceiverEdit.SynapseCountEditPreservesSharedSourceOtherReceiverAndFixedReference",
+    "AxoneReceiverEdit.ResistanceEditUsesActualExternalPortsAndKeepsReference",
+    "AxoneReceiverEdit.RejectsUnsafeResistanceBeforeWritingLiveReceiver",
+    "AxoneReceiverEdit.LeaseLossAfterApplyRestoresCompleteOldIdentityAndLinks",
+    "AxoneReceiverEdit.StaleRevisionAndChangedReferenceAreRejected",
+    "AxoneReceiverEdit.ForeignSynapseOutputConsumerRejectsBankReplacement",
+    "AxoneReceiverEdit.MissingLeaseCheckCannotApplyEvenNoOp",
+    "AxoneReceiverEdit.NoOpDoesNotRebuildPhysicalGraph"
+  ],
+  "source_records": [
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneReceiverEdit.cpp",
+      "canonical_lf_bytes": 14258,
+      "canonical_lf_sha256": "cb0024534a394ceb9bd53868adc71eeb636ef3a23de0e711ae821827772d27f9"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneReceiverEdit.h",
+      "canonical_lf_bytes": 2200,
+      "canonical_lf_sha256": "2fb923fc0e1b579acb3b261924feda5ed3c4435848187defe19be992fa6decdc"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneReceiverEdit.cpp",
+      "canonical_lf_bytes": 20858,
+      "canonical_lf_sha256": "4decaa79ffb1e7e71cc239506ef89848310ffcb1804908f1127f8e8d0bde2968"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.h",
+      "canonical_lf_bytes": 6239,
+      "canonical_lf_sha256": "3d141d4b4c503507603de921bf05394a1dc62bca1183e19a4b566dcb877f41e2"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "canonical_lf_bytes": 63463,
+      "canonical_lf_sha256": "3bb08bdc4af639de091adcf1d02f2ba7e6ad98f56695769e450c9204caec9639"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelEditor.h",
+      "canonical_lf_bytes": 4176,
+      "canonical_lf_sha256": "7ca3c367dc2d6fe86236283d77af50fa107336245410f6d160392c637e4fa95d"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelEditor.cpp",
+      "canonical_lf_bytes": 79536,
+      "canonical_lf_sha256": "2afad3a293a3309447a25b0cdad20e68619e6fae49970a0245931e03dd8786be"
+    }
+  ],
+  "frequency_hz": 2000,
+  "source_isi_s": [
+    0.01,
+    0.08
+  ],
+  "expected_source_ticks": [
+    20,
+    180
+  ],
+  "source": {
+    "dataset_class": "NDatasetMatrix",
+    "generator_class": "NPulseGeneratorTransit",
+    "amplitude": 1,
+    "pulse_width_s": 0.001,
+    "frequency_deviation": 0,
+    "state_generation": 1,
+    "time_generation_s": 1,
+    "delay_s": 2,
+    "loop": false,
+    "advance_sample_after_burst": false
+  },
+  "receiving_neuron": {
+    "base_image": "NSPNeuronGen",
+    "soma_parts": 2,
+    "dendrite_lengths": [
+      1,
+      1
+    ],
+    "exc_capacity_f": 1e-09,
+    "inh_capacity_f": 1e-09,
+    "exc_resistance_ohm": 10000000.0,
+    "inh_resistance_ohm": 100000000.0,
+    "feedback_gain": 2,
+    "initial_synapses": [
+      1,
+      1
+    ],
+    "initial_resistance_ohm": [
+      86000000.0,
+      86000000.0
+    ],
+    "threshold": 1,
+    "threshold_purpose": "explicit subthreshold engineering characterization"
+  },
+  "external_terminals": {
+    "carrier": "NAxoneDelay",
+    "count": 2,
+    "delay_s": 0.001,
+    "routing": "Both paths carry the complete source."
+  },
+  "other_receiver": "Separate network-owned neuron on the same upstream generator; its identity and actual replayed waveform must remain unchanged.",
+  "edits": {
+    "ns": {
+      "bank": 0,
+      "synapses": 2,
+      "resistance_ohm": 86000000.0
+    },
+    "rs": {
+      "bank": 0,
+      "synapses": 1,
+      "resistance_ohm": 43000000.0
+    },
+    "fixed_reference_bank": 1,
+    "unsafe_resistance_ohm": 1,
+    "maximum_synapses": 128,
+    "normal_resistance_bounds_ohm": [
+      8600000.0,
+      860000000.0
+    ]
+  },
+  "preview_boundary_proxies": {
+    "image": "NPGenerator",
+    "cpp_class": "NPulseGenerator",
+    "frequency": 0,
+    "scope": "unowned zero-valued data ports only; never Calculate and never inserted into the physical network"
+  },
+  "capture": {
+    "directory": "AxoneReceiverEdit",
+    "json": "before/preview/after identities, result, complete rollback snapshot",
+    "other_receiver_waveform_columns": [
+      "tick",
+      "time",
+      "source",
+      "other_soma1"
+    ],
+    "waveform_window_s": 0.3,
+    "waveform_reset": "full root reset at time zero for each comparison"
+  },
+  "maximum_wall_seconds": 1800,
+  "maximum_memory_bytes": 2147483648,
+  "maximum_expected_primary_bytes": 134217728,
+  "native_execution_performed": false,
+  "training_performed": false,
+  "scientific_result": null,
+  "claim_scope": "Physical receiving-bank edit admission, untouched parameters, source ownership, fixed reference, foreign Output/OutInCopy listeners and exact rollback. Not a native axonal learning session.",
+  "limitations": [
+    "The controller must supply its actual lease and closed edit-boundary check; fixtures have exclusive manual ownership.",
+    "Ns supports flat homogeneous image-owned synapses; dynamic WeightInput and synaptic trainers are explicitly unsupported.",
+    "A catastrophic rollback failure remains explicit modelMayHaveChanged=true with a same-storage snapshot; calculation must not resume until caller recovery.",
+    "No delay search, somatic sampler, learned classifier, full network archive or full P2 acceptance."
+  ]
+}
