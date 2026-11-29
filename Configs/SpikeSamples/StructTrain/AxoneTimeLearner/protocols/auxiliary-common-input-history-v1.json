@@ -1,0 +1,49 @@
+{
+  "kind": "axone_auxiliary_native_recipe",
+  "schema_version": 1,
+  "id": "aux-common-input-history-01",
+  "base_source_commit": "b98693df4a789cdd371db0ccfe0c620277a5c27f",
+  "base_sdk": "C:\\Projects\\nmsdk-axone-sdks\\b98693df",
+  "base_build": "C:\\Projects\\nmsdk-axone-builds\\b98693df-release-01",
+  "base_runtime": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\b98693df-release-01",
+  "base_gate_relative": "NativeChecks/common-inputs-smoke-b98693df-01",
+  "work": "C:\\Projects\\nmsdk-axone-aux\\aux-common-input-history-01",
+  "maximum_wall_seconds": 3600,
+  "expected_test_ids": [
+    "P4P6Input/AxoneCommonInputSource.ReadsEveryDeclaredFrontWithResetAndMonotonicClocks/span25_rewind",
+    "P4P6Input/AxoneCommonInputSource.ReadsEveryDeclaredFrontWithResetAndMonotonicClocks/span25_monotonic",
+    "P4P6Input/AxoneCommonInputSource.ReadsEveryDeclaredFrontWithResetAndMonotonicClocks/span50_rewind",
+    "P4P6Input/AxoneCommonInputSource.ReadsEveryDeclaredFrontWithResetAndMonotonicClocks/span50_monotonic",
+    "P4P6Input/AxoneCommonInputSource.ReadsEveryDeclaredFrontWithResetAndMonotonicClocks/span100_rewind",
+    "P4P6Input/AxoneCommonInputSource.ReadsEveryDeclaredFrontWithResetAndMonotonicClocks/span100_monotonic",
+    "P4P6Input/AxoneCommonInputSource.ReadsEveryDeclaredFrontWithResetAndMonotonicClocks/span200_rewind",
+    "P4P6Input/AxoneCommonInputSource.ReadsEveryDeclaredFrontWithResetAndMonotonicClocks/span200_monotonic",
+    "P4P6Input/AxoneCommonInputSource.ReadsEveryDeclaredFrontWithResetAndMonotonicClocks/span480_rewind",
+    "P4P6Input/AxoneCommonInputSource.ReadsEveryDeclaredFrontWithResetAndMonotonicClocks/span480_monotonic"
+  ],
+  "acceptance_build": false,
+  "scope": "Diagnostic replacement of the common-input fixture only. Accumulate OutputPulseTimes at every actual native sample, preserving all front, timing and uniqueness assertions. The failed base smoke remains archived. This run cannot accept a clean SDK or the unchanged v1 source contract.",
+  "overrides": [
+    {
+      "file": "C:\\Projects\\nmsdk-axone-control\\aux-cost-ModelArchive-8eda37dc.cpp",
+      "sha256": "36307d28f7aeafb18b78390fed06cde98199935e216c6e1365a752b6cf694b4a",
+      "origin_repository": "Nmsdk-PulseLib",
+      "origin_commit": "8eda37dcabb9df51bbd12beedff4344337cee9e2",
+      "git_blob": "c191fab6e0135adf8fc3685f342812043616ac86",
+      "content_changed_from_base": false,
+      "base_source": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "base_object": "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/ModelArchive.cpp.obj"
+    },
+    {
+      "file": "C:\\Projects\\nmsdk-axone-control\\aux-common-input-cc7568e8.cpp",
+      "sha256": "8be1a28d9720dacdc415c4ab227a666df982b316d5ebf119010712ea6165e68f",
+      "origin_repository": "Nmsdk",
+      "origin_commit": "cc7568e8f5b2c7503db911cecc06113b940cdd36",
+      "git_blob": "06acfd932e72865c9ce6967e3cb04420ee6d809f",
+      "content_changed_from_base": true,
+      "change": "Accumulate pulse history at each native sample using an event watermark and save raw observations before final consistency assertions.",
+      "base_source": "Tests/Integration/Libraries/Test_PulseLib_AxoneCommonInputCorpus.cpp",
+      "base_object": "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneCommonInputCorpus.cpp.obj"
+    }
+  ]
+}
