@@ -1,0 +1,52 @@
+{
+  "kind": "axone_closed_engineering_figure_recipe",
+  "schema_version": 1,
+  "native_source_commit": "5381810580e5bc600682898a8d28a9b2c6d36b70",
+  "entries": [
+    {
+      "role": "calibration",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Plot-Server15ThresholdCalibration.py",
+      "stage_file": "Plot-Server15ThresholdCalibration-corrected-figures-v3.py",
+      "sha256": "5e0a91d5d932134858eb4e6c25ac046a6d98002a56f8d1b2f4adaad5346b97d1"
+    },
+    {
+      "role": "controller",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Render-Server15ClosedEngineeringStages.ps1",
+      "stage_file": "Render-Server15ClosedEngineeringStages-v4.ps1",
+      "sha256": "0b9edb04cb65849989bd00f1c1979f0c12b6ff5b964af6dfeddf70a465350c68"
+    },
+    {
+      "role": "seal",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "stage_file": "Seal-Server15Attempt-corrected-v2.py",
+      "sha256": "0350f881ea775469c7591b39dd874a01936e644cfb06f4db4b13eb821be342ed",
+      "stage_from_source": true
+    }
+  ],
+  "prerequisites": [
+    "threshold-calibration-full-53818105-01",
+    "threshold-calibration-full-53818105-01-calibration-analysis-02",
+    "threshold-calibration-full-53818105-01-learned-analysis-01",
+    "threshold-calibration-full-53818105-01-archive-analysis-01",
+    "threshold-calibration-full-53818105-01-readout-analysis-01",
+    "threshold-calibration-full-53818105-01-probe-analysis-01",
+    "native-probe-cost-full-53818105-01",
+    "native-probe-cost-full-53818105-01-cost-analysis-01"
+  ],
+  "analysis_producer_sha256": {
+    "cost": "d6f6bc099bbb263c7be5443c903bce6241675a3c80b484d47e67eb695c850876",
+    "calibration": "59eb1cfe60db16724cb3d76ff3a0922efcd1ebfd3922d49582e36915a0c69cba"
+  },
+  "views": [
+    {
+      "role": "calibration",
+      "gate_id": "threshold-calibration-full-53818105-01",
+      "analysis_id": "threshold-calibration-full-53818105-01-calibration-analysis-02",
+      "output_id": "threshold-calibration-full-53818105-01-figures-02",
+      "expected_png": 12
+    }
+  ],
+  "expected_total_png": 12,
+  "actual_png_review_required": true,
+  "scope": "Twelve replacement calibration PNGs retain the full reset range and add common positive potential axes over the full time window and its zoom when the negative reset masks small decision peaks. Actual visual inspection is required. No model executed; failed audit 01 and initial figure release 01 remain preserved."
+}
