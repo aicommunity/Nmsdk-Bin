@@ -1,0 +1,40 @@
+{
+  "kind": "axone_auxiliary_native_recipe",
+  "schema_version": 1,
+  "id": "aux-integrated-init-01",
+  "base_source_commit": "ea1789b8ee7369d46bb3269df1ffc65fd486e7b8",
+  "base_sdk": "C:\\Projects\\nmsdk-axone-sdks\\ea1789b8",
+  "base_build": "C:\\Projects\\nmsdk-axone-builds\\ea1789b8-release-01",
+  "base_runtime": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\ea1789b8-release-01",
+  "base_gate_relative": "NativeChecks/network-archive-full-ea1789b8-01",
+  "work": "C:\\Projects\\nmsdk-axone-aux\\aux-integrated-init-01",
+  "maximum_wall_seconds": 1800,
+  "expected_test_ids": [
+    "AxoneCalibrationCheck.IntegratedComparatorIsNotReplacedByItsRawInput"
+  ],
+  "acceptance_build": false,
+  "scope": "Auxiliary confirmation after explicit initialization of the newly replaced LT-zone. Parent Init remains a native no-op, strict lifecycle guards unchanged. Same previously declared integrated profile and calibration. Not a full SDK acceptance.",
+  "overrides": [
+    {
+      "file": "C:\\Projects\\nmsdk-axone-control\\aux-cost-ModelArchive-8eda37dc.cpp",
+      "sha256": "36307d28f7aeafb18b78390fed06cde98199935e216c6e1365a752b6cf694b4a",
+      "origin_repository": "Nmsdk-PulseLib",
+      "origin_commit": "8eda37dcabb9df51bbd12beedff4344337cee9e2",
+      "git_blob": "c191fab6e0135adf8fc3685f342812043616ac86",
+      "content_changed_from_base": false,
+      "base_source": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "base_object": "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/ModelArchive.cpp.obj"
+    },
+    {
+      "file": "C:\\Projects\\nmsdk-axone-control\\aux-integrated-ManagedTraining-99387d63.cpp",
+      "sha256": "102c8a4071ce33e65959ff9db9e447da0b2e4e7530b88ab85e0133bd5a4d5f65",
+      "origin_repository": "Nmsdk",
+      "origin_commit": "99387d63a81a884b516a8f4bdde45649e002d610",
+      "git_blob": "909493780cd5ccdf2dc080a318a6c8e842c13326",
+      "content_changed_from_base": true,
+      "change": "Explicitly initialize the replaced integrating comparator before Start and retain read-only lifecycle diagnostics.",
+      "base_source": "Tests/Integration/Libraries/Test_PulseLib_AxoneManagedTraining.cpp",
+      "base_object": "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneManagedTraining.cpp.obj"
+    }
+  ]
+}
