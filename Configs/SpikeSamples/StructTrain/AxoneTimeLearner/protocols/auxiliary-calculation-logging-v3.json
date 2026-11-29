@@ -1,0 +1,74 @@
+{
+  "kind": "axone_auxiliary_native_recipe",
+  "schema_version": 1,
+  "id": "aux-calculation-logging-01",
+  "base_source_commit": "5381810580e5bc600682898a8d28a9b2c6d36b70",
+  "base_sdk": "C:\\Projects\\nmsdk-axone-sdks\\53818105",
+  "base_build": "C:\\Projects\\nmsdk-axone-builds\\53818105-release-01",
+  "base_runtime": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\53818105-release-01",
+  "base_gate_relative": "NativeChecks/threshold-calibration-full-53818105-01",
+  "work": "C:\\Projects\\nmsdk-axone-aux\\aux-calculation-logging-01",
+  "maximum_wall_seconds": 1800,
+  "expected_test_ids": [
+    "AxoneCalculationLoggingCheck.PropertyDumpPolicyPreservesEverySampleAndPhysicalGuard"
+  ],
+  "acceptance_build": false,
+  "scope": "Auxiliary paired Calculate profile. Only logger system bit 4 differs between three full/without-property-dump pairs. Debug remains enabled and every native model/observer guard executes. All six windows must exactly match the accepted M4 prefix. This does not accept a clean SDK or change a scientific model. Require the corrected closed analysis continuation 02; the original summary 01 is preserved.",
+  "overrides": [
+    {
+      "file": "C:\\Projects\\nmsdk-axone-control\\aux-cost-ModelArchive-8eda37dc.cpp",
+      "sha256": "36307d28f7aeafb18b78390fed06cde98199935e216c6e1365a752b6cf694b4a",
+      "origin_repository": "Nmsdk-PulseLib",
+      "origin_commit": "8eda37dcabb9df51bbd12beedff4344337cee9e2",
+      "git_blob": "c191fab6e0135adf8fc3685f342812043616ac86",
+      "content_changed_from_base": false,
+      "base_source": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "base_object": "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/ModelArchive.cpp.obj"
+    },
+    {
+      "file": "C:\\Projects\\nmsdk-axone-control\\aux-logging-ManagedPilot-18f4d49a.cpp",
+      "sha256": "da6676e58925756fae1abddcdc0fa04ccb4cb7f8d955ed383a522a16b4476eec",
+      "origin_repository": "Nmsdk",
+      "origin_commit": "18f4d49a2a73e60350d5c2dd325215d40767e733",
+      "git_blob": "79f3805fca804a4672e0088310de433aec24348e",
+      "content_changed_from_base": true,
+      "change": "Share the prior cost fixture implementation and add a separate six-window logging contrast case, with all observer timers/guards enabled and logger restoration on every exit.",
+      "base_source": "Tests/Integration/Libraries/Test_PulseLib_AxoneManagedPilot.cpp",
+      "base_object": "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneManagedPilot.cpp.obj"
+    }
+  ],
+  "prerequisites": [
+    "corrected-engineering-53818105-02",
+    "threshold-calibration-full-53818105-01",
+    "native-probe-cost-full-53818105-01",
+    "native-probe-cost-full-53818105-01-cost-analysis-01"
+  ],
+  "analysis_dependencies": [
+    {
+      "role": "producer",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15AuxiliaryProbeCost.py",
+      "stage_file": "Analyze-Server15AuxiliaryProbeCost-logging-v1.py",
+      "sha256": "5f26da1fc65d42b25214e91e70994f2cb763ff32919482bec8fe3d78ec85b8a4"
+    },
+    {
+      "role": "helper",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15NativeProbeCost.py",
+      "stage_file": "Analyze-Server15NativeProbeCost-logging-v1.py",
+      "sha256": "0fc45bf068122d6790db0469545e5721659a1154ac418bf81307b979bdb6d3d2"
+    },
+    {
+      "role": "seal",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "stage_file": "Seal-Server15Attempt-logging-v1.py",
+      "sha256": "ac4073210897094a03bbf2936275542912e8aee4f46f1e03057171df596a36d2"
+    },
+    {
+      "role": "controller",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15CalculationLoggingDiagnostic.ps1",
+      "stage_file": "Run-Server15CalculationLoggingDiagnostic-v2.ps1",
+      "sha256": "655ff4a4d703394aba6330c9b4e5c36b47d10550469be1e85dbec9985a8782d9"
+    }
+  ],
+  "analysis_logging_contrast_flag": true,
+  "maximum_expected_primary_bytes": 67108864
+}

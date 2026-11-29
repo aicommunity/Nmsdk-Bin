@@ -1,0 +1,40 @@
+{
+  "kind": "axone_auxiliary_native_recipe",
+  "schema_version": 1,
+  "id": "aux-integrated-lifecycle-01",
+  "base_source_commit": "ea1789b8ee7369d46bb3269df1ffc65fd486e7b8",
+  "base_sdk": "C:\\Projects\\nmsdk-axone-sdks\\ea1789b8",
+  "base_build": "C:\\Projects\\nmsdk-axone-builds\\ea1789b8-release-01",
+  "base_runtime": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\ea1789b8-release-01",
+  "base_gate_relative": "NativeChecks/network-archive-full-ea1789b8-01",
+  "work": "C:\\Projects\\nmsdk-axone-aux\\aux-integrated-lifecycle-01",
+  "maximum_wall_seconds": 1800,
+  "expected_test_ids": [
+    "AxoneCalibrationCheck.IntegratedComparatorIsNotReplacedByItsRawInput"
+  ],
+  "acceptance_build": false,
+  "scope": "Auxiliary reproduction of the failed integrated comparator fixture with read-only per-node lifecycle/clock records before Start. No production behavior or acceptance rule changed. Not a full SDK acceptance.",
+  "overrides": [
+    {
+      "file": "C:\\Projects\\nmsdk-axone-control\\aux-cost-ModelArchive-8eda37dc.cpp",
+      "sha256": "36307d28f7aeafb18b78390fed06cde98199935e216c6e1365a752b6cf694b4a",
+      "origin_repository": "Nmsdk-PulseLib",
+      "origin_commit": "8eda37dcabb9df51bbd12beedff4344337cee9e2",
+      "git_blob": "c191fab6e0135adf8fc3685f342812043616ac86",
+      "content_changed_from_base": false,
+      "base_source": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "base_object": "Libraries/Nmsdk-PulseLib/CMakeFiles/Nmsdk-PulseLib.core.dir/Core/TimeLearner/ModelArchive.cpp.obj"
+    },
+    {
+      "file": "C:\\Projects\\nmsdk-axone-control\\aux-integrated-ManagedTraining-1e1bb66e.cpp",
+      "sha256": "f1f8e47212d6c540c17777b47d7a5a511da81487f2ddc0f3a671a4155ce1434e",
+      "origin_repository": "Nmsdk",
+      "origin_commit": "1e1bb66e77bda746fccc0b24d8814f886cbb50c5",
+      "git_blob": "567d1f9ffaffbebd598834fcbb36fbb0d282126f",
+      "content_changed_from_base": true,
+      "change": "Read-only lifecycle and frequency dump of every node before starting integrated-profile training.",
+      "base_source": "Tests/Integration/Libraries/Test_PulseLib_AxoneManagedTraining.cpp",
+      "base_object": "Tests/Integration/Libraries/CMakeFiles/Test_PulseLib_StorageComponents.dir/Test_PulseLib_AxoneManagedTraining.cpp.obj"
+    }
+  ]
+}

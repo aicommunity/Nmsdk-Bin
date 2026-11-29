@@ -1,0 +1,483 @@
+{
+  "kind": "axone_threshold_calibration_contract",
+  "schema_version": 1,
+  "protocol_id": "P6-threshold-calibration-v2",
+  "status": "source_prepared",
+  "test_target": "Test_PulseLib_StorageComponents",
+  "expected_test_ids": [
+    "AxoneNativeProbeCheck.CapturesCompletePacketsAndMeasuredWavesWithoutRoutingOrOwnershipEdits",
+    "AxoneNativeProbeCheck.FreshPhysicalVerificationRejectsUnsynchronizedSelectedResponses",
+    "AxoneNativeProbeCheck.RejectsReceiverBankConnectedToUpstreamSource",
+    "AxoneNativeProbeCheck.DetectsDatasetPatternMutationDuringTrial",
+    "AxoneNativeProbeCheck.DetectsActualTreeParameterMutationDuringTrial",
+    "AxoneNativeProbeCheck.DetectsRootResetInsideAnArmedTrial",
+    "AxoneNativeProbeCheck.DuplicateAndSkippedSamplesCannotBecomeCompleteObservations",
+    "AxoneNativeProbeCheck.RejectsWrongProtocolAndReusedTrialBeforeObservation",
+    "AxoneNativeProbeCheck.IncompleteWindowAndSinkFailureCannotEstablishReference",
+    "AxoneNativeProbeCheck.ReportsSharedChannelIntegrationBoundsForBothPilotCapacities",
+    "AxoneReadoutCheck.CapturesThreeSourceEventsAcrossTwoFrozenLearnedPaths",
+    "AxoneReadoutCheck.SilentReceiverIsACompleteObservationWithNoRecognitionClaim",
+    "AxoneReadoutCheck.RejectsChangedFrozenReceiverBeforeObservation",
+    "AxoneReadoutCheck.DetectsPatternMutationDuringReadout",
+    "AxoneReadoutCheck.DetectsFrozenAxonEditDuringReadout",
+    "AxoneReadoutCheck.DetectsMissingTickAndRootReset",
+    "AxoneReadoutCheck.IncompleteWindowSinkFailureAndReusedTrialRemainInvalid",
+    "AxoneNetworkArchiveCheck.ExportLeavesLiveObjectsParametersAndClockUnchanged",
+    "AxoneNetworkArchiveCheck.SameStorageRoundtripPreservesWholeGraphAndEveryActualSample",
+    "AxoneNetworkArchiveCheck.CorruptOuterOrNativeDigestAndUnknownFieldsRejectBeforeLoadingOwner",
+    "AxoneNetworkArchiveCheck.RefusesPopulatedWrongClockAndInitializedImportOwners",
+    "AxoneNetworkArchiveCheck.TransfersDerivedImagesAndAllSignalsIntoFreshNativeProcess",
+    "NativeArchiveTelemetry.At2000",
+    "NativeArchiveTelemetry.At20000",
+    "TimeLearnerModelArchive.BoundaryMustBeDeclaredUsedAndReboundByStableId",
+    "TimeLearnerModelArchive.RejectsMalformedArchiveBeforeRegistration",
+    "TimeLearnerModelArchive.RejectsContradictoryNativeImageXmlWithExistingClass",
+    "TimeLearnerModelArchive.RejectsContradictoryDerivedImageXmlWithExistingClass",
+    "TimeLearnerModelArchive.RejectsLostGraphInformationEvenWithUpdatedFileHashes",
+    "TimeLearnerModelArchive.CalibrationMustMatchActualZoneWithoutInventingAThresholdSignRule",
+    "NativeImageRestSnapshot.RepeatedArchiveAndPoolReuseAt2000",
+    "NativeImageRestSnapshot.RepeatedArchiveAndPoolReuseAt20000",
+    "NativeImageRestSnapshot.LegacyNeutralPrivateFeedbackCacheHasCanonicalDefinition",
+    "NativeImageRestSnapshot.NonNeutralAndWiderPrivateFeedbackBuffersRemainDistinct",
+    "NativeImageRestSnapshot.GraphInputStateIsNotAClassImageCache",
+    "SingleRate/NativeArchive.TransfersImagesAndAsymmetricModelIntoFreshNativeProcess/0",
+    "SingleRate/NativeArchive.TransfersImagesAndAsymmetricModelIntoFreshNativeProcess/1",
+    "SingleRate/NativeArchive.TransfersDeclaredExternalStimulusIntoFreshNativeProcess/0",
+    "SingleRate/NativeArchive.TransfersDeclaredExternalStimulusIntoFreshNativeProcess/1",
+    "SingleRate/NativeArchive.TransfersHighPrecisionStorageAndLearnedStateIntoFreshNativeProcess/0",
+    "SingleRate/NativeArchive.TransfersHighPrecisionStorageAndLearnedStateIntoFreshNativeProcess/1",
+    "SingleRate/NativeArchive.TransfersHighPrecisionStateAndExternalStimulusIntoFreshNativeProcess/0",
+    "SingleRate/NativeArchive.TransfersHighPrecisionStateAndExternalStimulusIntoFreshNativeProcess/1",
+    "SingleRate/NativeArchive.TransfersHighPrecisionMatrixIntoFreshNativeProcess/0",
+    "SingleRate/NativeArchive.TransfersHighPrecisionMatrixIntoFreshNativeProcess/1",
+    "SingleRate/NativeArchive.TransfersHighPrecisionMatrixAndExternalStimulusIntoFreshNativeProcess/0",
+    "SingleRate/NativeArchive.TransfersHighPrecisionMatrixAndExternalStimulusIntoFreshNativeProcess/1",
+    "AxoneManagedTrainingCheck.CompleteAttemptKeepsFullPacketsAndSeparatesFreshVerification",
+    "AxoneManagedTrainingCheck.MinimumBudgetPreservesCompleteFreshNegativePassWithoutEditing",
+    "AxoneManagedTrainingCheck.AlreadyAlignedEngineeringGraphNeedsFreshPassAndLosesCertificateAfterMutation",
+    "AxoneManagedTrainingCheck.PatternMutationStopsPhysicalObservationAndCannotCreateCertificate",
+    "AxoneManagedTrainingCheck.ExistingPrivateDelayAuthorityRejectsSecondManagedController",
+    "AxoneManagedTrainingCheck.CancellationReleasesAuthorityAndRetainsNetworkOwnedPhysics",
+    "AxoneManagedTrainingCheck.CoordinatorMustResetBeforeEveryArmedPresentation",
+    "AxoneManagedTrainingCheck.ResistanceSearchRetainsOneSynapseAndFixedReference",
+    "AxoneLearnedReadoutCheck.ManagedExactSurvivesDetachAndSameStorageReplay",
+    "AxoneLearnedReadoutCheck.BudgetExhaustedRemainsDiagnosticAfterDetach",
+    "AxoneLearnedReadoutCheck.FreshProcessReplaysLearnedPhysicsWithThreeSourceEvents",
+    "AxoneCalibrationCheck.SharedMeasuredProposalNeedsActualSpikesAndFreshFullConfirmation",
+    "AxoneCalibrationCheck.RestrictedHighThresholdKeepsNoMeasuredGapAsAnHonestOutcome",
+    "AxoneCalibrationCheck.ReservesTheCompleteCandidateAndConfirmationInsideItsOwnBudget",
+    "AxoneCalibrationCheck.RejectsAnUnrelatedSynapticEditBeforeCharacterization",
+    "AxoneCalibrationCheck.IntegratedComparatorIsNotReplacedByItsRawInput"
+  ],
+  "source_records": [
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/unified-validation-dependencies-v1.json",
+      "canonical_lf_bytes": 3702,
+      "canonical_lf_sha256": "7401f76947646607f9f640a3b347edeb076d00661bf8ba4d6f47cf0d230eee12"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NAxoneTreeChain.cpp",
+      "canonical_lf_bytes": 15594,
+      "canonical_lf_sha256": "1d9a52b16fae04c863685463017e84518b1a26f926cb1e6051a2874cfadf16d6"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NDatasetMatrix.cpp",
+      "canonical_lf_bytes": 4595,
+      "canonical_lf_sha256": "00c65c4981aebc8ba4f6ccd6c511b4110832e6a7257eba7ad036c684dd24dfc0"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.cpp",
+      "canonical_lf_bytes": 45615,
+      "canonical_lf_sha256": "742c4551f41d2a73d4988a7dd0c98ac2a40013218bd7c675d9b5abb20c0d8443"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.h",
+      "canonical_lf_bytes": 3381,
+      "canonical_lf_sha256": "9e7f4b3fcfceb9bbf1281f5c70a63110ae26d68ede4df402288a0253fb567bd6"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneManagedTraining.cpp",
+      "canonical_lf_bytes": 22240,
+      "canonical_lf_sha256": "6b964459dfb260aa7b1b17a57f73852ae5278913bf12fe882bd9ad3fd8ff37ea"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneManagedTraining.h",
+      "canonical_lf_bytes": 2148,
+      "canonical_lf_sha256": "f3bec452ab70faeb7e69b2ae70f31457fc7fdc6e5b71295ad73719832b759a5a"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeProbe.cpp",
+      "canonical_lf_bytes": 23129,
+      "canonical_lf_sha256": "1e13fb8d09786f852785846a14515532ef1b7f10a3702ee94bc0f4a56a7297bc"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.cpp",
+      "canonical_lf_bytes": 15413,
+      "canonical_lf_sha256": "e846d6a425a66ae201139a57036a0ec2c6ec099f7912ca2ffe9cd1d6726d7193"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.h",
+      "canonical_lf_bytes": 2116,
+      "canonical_lf_sha256": "fa33142b7238d9539ecbf66e390397e51a6fdde633105dfedbd17118e72d3e17"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNetworkArchive.h",
+      "canonical_lf_bytes": 1144,
+      "canonical_lf_sha256": "5faf8ab81202a2eeaf01d5f52e8e4d4481b3bb9877a06c68699debad7704ec9a"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneRecognitionCapture.cpp",
+      "canonical_lf_bytes": 7200,
+      "canonical_lf_sha256": "5b98d7d032c579b404f08ab36e8298a2b50e039d9818e10e84a5ca1325fe3e45"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneRecognitionCapture.h",
+      "canonical_lf_bytes": 1366,
+      "canonical_lf_sha256": "c394a9fca48d490e0f0ff008ad93b97da373d16dd2f470edb3eeac9a9f1d8fbb"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneThresholdCalibration.cpp",
+      "canonical_lf_bytes": 14499,
+      "canonical_lf_sha256": "caf967b29260f77756b23db1dc9651f862c4e5e29dba6ac1dfe2c90ed2d76d54"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneThresholdCalibration.h",
+      "canonical_lf_bytes": 1718,
+      "canonical_lf_sha256": "2f19145563919afb5f44e8909d1dfb9ffba8e0f9c64b109d735c9b307fea420b"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/FinalVerification.cpp",
+      "canonical_lf_bytes": 39931,
+      "canonical_lf_sha256": "8065962ad45ec44e362cb4afe6a729b5814c6a6584462f4589451350ab1a4511"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "canonical_lf_bytes": 77473,
+      "canonical_lf_sha256": "8b2898cc41907a5c6015e57275b1e59e467c36b0337b9a8dd8e2338e4d648025"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.h",
+      "canonical_lf_bytes": 6239,
+      "canonical_lf_sha256": "3d141d4b4c503507603de921bf05394a1dc62bca1183e19a4b566dcb877f41e2"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.cpp",
+      "canonical_lf_bytes": 31885,
+      "canonical_lf_sha256": "05f681169d956ff848932d3a4e2b221083716e48a4d1a964b838d61a0e19f814"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalculationPolicy.h",
+      "canonical_lf_bytes": 1894,
+      "canonical_lf_sha256": "69cc9839b68680aa27e8e315cda46a838bd8fef32827387678fe56fa676bcaad"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalibrationAssessment.cpp",
+      "canonical_lf_bytes": 7372,
+      "canonical_lf_sha256": "96efd822453db7be88f354b839523ca2ac97d3333abe7728fccd59b7dd2254ae"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalibrationAssessment.h",
+      "canonical_lf_bytes": 929,
+      "canonical_lf_sha256": "37d2c2a76f7608e1fe35303b4f34670e56b8136384a23f0e470a37cba04f00a4"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalibrationCriterion.h",
+      "canonical_lf_bytes": 1629,
+      "canonical_lf_sha256": "fe8de5da01f2b0d03a693e89bb6c26add0c388bc3ccb9fb9950c986143c5b96f"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalibrationProposal.cpp",
+      "canonical_lf_bytes": 9085,
+      "canonical_lf_sha256": "7205afe1669a839cd6490142b367f682eff2feb64db230afd6622a45737aaff5"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalibrationProposal.h",
+      "canonical_lf_bytes": 844,
+      "canonical_lf_sha256": "8ba37bbb5ec098172544f16187200fd8f860362b3d98f1c6672d1e551920df7f"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeOperationChecks.h",
+      "canonical_lf_bytes": 1351,
+      "canonical_lf_sha256": "b8615209831359e596b28f66d2aba421bdc3e43983c31d418ca621efc4f3cfcc"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionObservationValidation.cpp",
+      "canonical_lf_bytes": 9185,
+      "canonical_lf_sha256": "93d1bcc266852af36f08023fafed8af4c6dc66aaa6d2ddcc4dd7bf29e0891074"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionObservationValidation.h",
+      "canonical_lf_bytes": 1164,
+      "canonical_lf_sha256": "964687c8393e892ef84d54afcc091a1c36b5ed9d9657d0094db812774fa919a0"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionTrial.cpp",
+      "canonical_lf_bytes": 19875,
+      "canonical_lf_sha256": "c309f2e0bd0066e7a9ba681f787833ab3353bd779393834b04909927001122b8"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeRecognitionTrial.h",
+      "canonical_lf_bytes": 3314,
+      "canonical_lf_sha256": "dbe99f385014423a0afa8c2bcc045743dbd39b0dbb4e85fba6b5dc54751cc9c2"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeThresholdSupport.h",
+      "canonical_lf_bytes": 905,
+      "canonical_lf_sha256": "159236d2e04314159b08807e6d04b320b36c9d068b124f5ffdf6a9472c466453"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ProbeEvidenceJson.cpp",
+      "canonical_lf_bytes": 36502,
+      "canonical_lf_sha256": "2f2f66b1fef7800aafa3054a64b47f4cb983bdfc1c92dfea24b5e8bffd57636d"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/StorageProfiles.cpp",
+      "canonical_lf_bytes": 15184,
+      "canonical_lf_sha256": "fe78363d4f3739cff6c6d00f0e90d274f0240f726d1f54e8975b3515ee8771f7"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15AxoneNativeProbe.py",
+      "canonical_lf_bytes": 11146,
+      "canonical_lf_sha256": "d80b0fe3bc950bc6d84767842893046082f8b5ac7d50489c294df5701c131f5b"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15LearnedReadout.py",
+      "canonical_lf_bytes": 21042,
+      "canonical_lf_sha256": "1eb6eed8990e6d8183da9d5a04fca8b7bc526498e453d305581390c709a31d90"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15NativeReadout.py",
+      "canonical_lf_bytes": 11747,
+      "canonical_lf_sha256": "681f70feb71daeaf3f8ab7c32f1c2c8644d985e9d80970c52243077be0c248aa"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15NetworkArchive.py",
+      "canonical_lf_bytes": 15102,
+      "canonical_lf_sha256": "4e8b3a12f62affd58655cfb9798dbf5959dafdadc59fa02a5d2ee664049d8e34"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15ThresholdCalibration.py",
+      "canonical_lf_bytes": 31112,
+      "canonical_lf_sha256": "de51a23a2ce92acf8be27affa4e181c3201d42de626adcc3bc5b2b37f49c2c53"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15ThresholdCalibrationWhenSealed.ps1",
+      "canonical_lf_bytes": 5644,
+      "canonical_lf_sha256": "564d8c782d323a5b8d838eb11960c17f10105ee1d151341dae6710fc2a66ad78"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+      "canonical_lf_bytes": 15051,
+      "canonical_lf_sha256": "2c2e93fab38725df96e6f89a91cddc98952d3411281bd4a1ba4faf03e8d7193e"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "canonical_lf_bytes": 13867,
+      "canonical_lf_sha256": "7418e296610495c52e9f959370c47fd2eee4ce7b9896c548d13cb704800475a1"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Validate-Server15ThresholdCalibration.ps1",
+      "canonical_lf_bytes": 5565,
+      "canonical_lf_sha256": "be2a51533ee79bd76ca5de80e59b3bef6aadf765b091c9420c2fbde7d32d18b8"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Validate-Server15UnifiedStages.ps1",
+      "canonical_lf_bytes": 8905,
+      "canonical_lf_sha256": "b9987a7c090716aa727348e252f956cd8d6e6af8dde3642e5273823a9461a8de"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_threshold_calibration_contract.py",
+      "canonical_lf_bytes": 9225,
+      "canonical_lf_sha256": "5b2e1a15e2e68dfd4047ec0549f5c6f111ca19e97a161c4453cdddc5cf5ab702"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/CMakeLists.txt",
+      "canonical_lf_bytes": 16849,
+      "canonical_lf_sha256": "2d97cf7875174b700830f399b163988cd2493c544a68471090013a5d0a98e8b0"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneManagedTraining.cpp",
+      "canonical_lf_bytes": 43467,
+      "canonical_lf_sha256": "9d8781699724b3940d06b59d6ad5b3d1168209aacb086ad396506fbb460dbce1"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp",
+      "canonical_lf_bytes": 38567,
+      "canonical_lf_sha256": "c30c41f2961bf2af71c40ef534e493569feefee85ca343c9066e1a1db3bf74ab"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_ModelArchive.cpp",
+      "canonical_lf_bytes": 43173,
+      "canonical_lf_sha256": "d0b1afbca7d02acfdde4f73a54deaa0276b66d065193582a6f5955fdb1d9ab94"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/ConsoleLikeInit.h",
+      "canonical_lf_bytes": 1290,
+      "canonical_lf_sha256": "cda88745ef1a917a125dca92d69c72ba1aabfba7f949b2d1bb557861109b4f02"
+    }
+  ],
+  "new_calibration_cases": 5,
+  "regression_cases": 58,
+  "cases": [
+    "AxoneCalibrationCheck.SharedMeasuredProposalNeedsActualSpikesAndFreshFullConfirmation",
+    "AxoneCalibrationCheck.RestrictedHighThresholdKeepsNoMeasuredGapAsAnHonestOutcome",
+    "AxoneCalibrationCheck.ReservesTheCompleteCandidateAndConfirmationInsideItsOwnBudget",
+    "AxoneCalibrationCheck.RejectsAnUnrelatedSynapticEditBeforeCharacterization",
+    "AxoneCalibrationCheck.IntegratedComparatorIsNotReplacedByItsRawInput"
+  ],
+  "inherited_inventory_only": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-learned-readout-v3.json",
+    "sha256": "734010e53160aff93e83b6934b102b6972509eb9babee6ed5f264997c70b149e"
+  },
+  "physical_fixture": {
+    "source_class": "NPulseGeneratorTransit",
+    "dataset_class": "NDatasetMatrix",
+    "frequency_hz": 2000,
+    "source_isi_s": [
+      0.01,
+      0.08
+    ],
+    "source_amplitude": 1.0,
+    "pulse_width_s": 0.001,
+    "end_tick": 600,
+    "samples": 601,
+    "controller_version": 2,
+    "path_count": 2,
+    "private_initial_delay_s": 0.002,
+    "maximum_delay_s": 0.6,
+    "receiver_capacity_f": 1e-09,
+    "axon_node_capacity_f": 1e-09,
+    "axon_lt_time_constant_s": 0.00144,
+    "receiver_threshold": 1.0,
+    "receiver_feedback_gain": 2.0,
+    "synapses_per_bank": 1,
+    "synaptic_resistance_ohm": 86000000.0,
+    "normalization": "synapse_count",
+    "maximum_synapses": 128,
+    "ordinary_budget": 32,
+    "negative_budget": 4,
+    "amplitude_absolute_tolerance": 0.001,
+    "amplitude_relative_tolerance": 0.0,
+    "ordinary_sync_tolerance_s": 0.001,
+    "negative_sync_tolerance_s": 0.0001,
+    "whole_packet_on_every_path": true,
+    "scope": "The earlier sparse engineering M=2 model; does not establish the main M=4 carrier or classification."
+  },
+  "shared_algorithms": {
+    "proposal": "nonspiking-native-ltz-bracket-v2",
+    "criterion": "post-anchor-target-whole-window-foil-v1",
+    "proposal_function": "ProposeNativeThreshold",
+    "assessment_function": "AssessNativeThresholdResponses",
+    "decision_signal": "Actual LTZone.Potential, after optional LT integration/stabilization.",
+    "raw_input": "GetNeuralPotential() is recorded separately and is not substituted for the threshold decision signal.",
+    "spikes": "Actual generator and LTZone.OutputPulseTimes histories, actual LTZone.Output, not inferred analogue crossings."
+  },
+  "calibration": {
+    "target_isi_s": [
+      0.01,
+      0.08
+    ],
+    "foil_isi_s": [
+      [
+        0.01,
+        0.04
+      ],
+      [
+        0.01,
+        0.12
+      ]
+    ],
+    "source_labels": "External evaluation metadata only; source MatrixClasses is unchanged and does not encode the foil label.",
+    "response_window": {
+      "anchor": "last_stimulus",
+      "begin_offset_s": 0.0,
+      "end_offset_s": null,
+      "reject_target_outside_window": true
+    },
+    "criterion": "At least one actual target spike after the last actual source event, no target spike before it, no foil spike in the whole window. Multiple inside target spikes are retained and are not described as exactly one spike.",
+    "initial_threshold": 1.0,
+    "minimum_threshold": 1e-09,
+    "maximum_threshold": 1.0,
+    "sequence": "Complete nonspiking target/foil characterization -> shared measured proposal -> actual candidate matrix -> separate fresh full confirmation matrix.",
+    "windows_per_complete_matrix": 3,
+    "confirmed_presentations": 9,
+    "maximum_presentations": 32,
+    "budget": "Reserve BOTH complete candidate and fresh confirmation matrices before changing Threshold; counts are separate from training.",
+    "edit_scope": "Only Neuron.LTZone.Threshold; full axonal identity and every other receiving parameter/binding remain fixed.",
+    "clock": "Reset all physics before each window; do not rewind the absolute model clock inside a calibration matrix.",
+    "source_restoration": "After measurement, external coordinator restores the target pattern and explicitly resets the root before export. Restoration is not an uncounted evaluation."
+  },
+  "controls": {
+    "no_gap_threshold_bounds": [
+      1.0,
+      1.0
+    ],
+    "no_gap_expected_presentations": 3,
+    "insufficient_complete_group_budget": 3,
+    "unrelated_edit": "Neuron.Dendrite1_1.ExcSynapse1.Resistance -> 43e6 before characterization",
+    "integrated_receiver": "Separate explicitly declared engineering case replaces only the receiving LT zone before training with NPLTZone, retaining channel grouping/averaging, Threshold=1, ThresholdOff=0, integration/stabilization enabled, tau=1.44 ms, pulse amplitude=1 and width=1 ms.",
+    "default_receiver": "The preceding four cases retain the earlier NPulseLTZoneThreshold receiving profile, where the two potentials coincide."
+  },
+  "independent_engineering_test": {
+    "target_isi_s": [
+      0.01,
+      0.08
+    ],
+    "foil_isi_s": [
+      [
+        0.01,
+        0.06
+      ],
+      [
+        0.01,
+        0.1
+      ]
+    ],
+    "negative_hashes_disjoint_from_calibration": true,
+    "threshold_and_physics_frozen": true,
+    "same_storage_replay": "Export the calibrated physical graph, destroy/import into a cold root, replay the same three-pattern matrix from clock zero and compare every CSV byte and all pooled counts.",
+    "all_TN_required_for_native_replay_check": false,
+    "scope": "Two new M=2 foil spacings are an engineering control, not the main M=4 same-boundary 256-negative Test or statistical sensitivity estimate."
+  },
+  "capture": {
+    "directory": "AxoneManagedTraining/<new fixture>",
+    "calibration": "calibration.json, complete raw calibration-probe CSV/JSON and shared native recognition observations with actual histories.",
+    "columns": [
+      "tick",
+      "time",
+      "source",
+      "path1",
+      "path2",
+      "soma1",
+      "soma2",
+      "lt_input",
+      "lt_decision",
+      "lt_output",
+      "neuron_output"
+    ],
+    "replay": "Original trained archive, calibrated archive, independent live/reimported matrices, shared assessments and byte-hash lineage."
+  },
+  "independent_analysis": {
+    "calibration_windows": 24,
+    "heldout_replay_windows": 6,
+    "independently_audited_training_attempts": 5,
+    "proposal": "Recompute the binary64 bracket from every actual comparator frame and actual response anchors.",
+    "spikes": "Reconstruct stimulus/spike histories from all frames, cross-check raw outputs and recalculate every native assessment.",
+    "edit_scope": "Compare complete typed snapshots; only Threshold may differ. The foreign-synapse negative control has full typed before/after snapshots.",
+    "corruption_controls": "Four independently re-signed or primary-data mutations must be rejected after the positive audit.",
+    "regressions": "Separate existing learned-readout, network-archive, passive-readout and probe analyses on the same complete 63-case gate.",
+    "figures": "Full and zoomed actual input/comparator/spike traces must be generated and all PNGs actually reviewed before scientific figure acceptance."
+  },
+  "maximum_wall_seconds": 7200,
+  "maximum_memory_bytes": 2147483648,
+  "maximum_expected_primary_bytes": 805306368,
+  "native_execution_performed": false,
+  "scientific_result": null,
+  "limitations": [
+    "Threshold changes alter feedback dynamics; the analogue proposal is not a separability proof. Actual candidate and fresh confirmation decide acceptance.",
+    "NoMeasuredGap, CandidateRejected, ConfirmationFailed, BudgetExhausted and invalid observations are separate outcomes.",
+    "A calibrated receiver has a new physical identity. The historical training certificate and IsTrained state are not transferred.",
+    "Failure retains the last actual candidate threshold as a documented diagnostic model; no silent rollback or calibrated label is issued.",
+    "Main M=4 calibration, common corpora for all learners, full independent Test/P7/P8 and final clean replay remain open."
+  ]
+}

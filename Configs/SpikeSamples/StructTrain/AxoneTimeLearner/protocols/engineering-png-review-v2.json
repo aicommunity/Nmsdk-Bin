@@ -1,0 +1,77 @@
+{
+  "kind": "axone_manual_engineering_png_review",
+  "schema_version": 1,
+  "review_date": "2026-11-29",
+  "actual_files_opened": true,
+  "groups": [
+    {
+      "id": "local-training-full-ea1789b8-01-figures-01",
+      "manifest_sha256": "b26ff8a41bf99f05a976629097d37ed2c653a02348a9a0e83de099ddbdf15670",
+      "title": "Локальное правило",
+      "accepted": true,
+      "finding": "Все десять полных окон и увеличений читаемы. Видны реальная доставка обратной связи, молчание, симметрия и отдельно замороженный выровненный контроль.",
+      "pngs": [
+        "local_teacher_full.png",
+        "local_teacher_zoom.png",
+        "local_frozen_full.png",
+        "local_frozen_zoom.png",
+        "local_self_silent_full.png",
+        "local_self_silent_zoom.png",
+        "local_symmetric_full.png",
+        "local_symmetric_zoom.png",
+        "local_aligned_control_full.png",
+        "local_aligned_control_zoom.png"
+      ]
+    },
+    {
+      "id": "network-archive-full-ea1789b8-01-passive-figures-04",
+      "manifest_sha256": "6ae96c90cff461ab947b6cdb5ef089e7470d579b202fe2d15c92fe43444d6234",
+      "title": "Архив и пассивное наблюдение",
+      "accepted": true,
+      "finding": "Все три события источника и каждого пути видны, потенциалы неоднородной схемы различимы. Полные 300 мс и увеличения 180 мс сохранены; легенды и подписи не перекрываются. Шкала потенциала явно обозначена как 10^-3 условных единиц модели.",
+      "pngs": [
+        "passive_full.png",
+        "passive_zoom.png",
+        "archive_full.png",
+        "archive_zoom.png"
+      ]
+    },
+    {
+      "id": "native-probe-cost-full-53818105-01-figures-01",
+      "manifest_sha256": "0e79ef4eb5ba865ebcfca28c2fcd2aedafedcd9d122b88d6d2af429e33a00cde",
+      "title": "Принятый профиль затрат основной группы 13",
+      "accepted": true,
+      "finding": "Оба временных вида сохраняют все четыре входных импульса и фактические сигналы. Подпись высокого порога находится вне оси, легенды столбцов вынесены над данными. Перекрытий пиков, обрезки текста и неверных единиц потенциала не обнаружено.",
+      "pngs": [
+        "signals_full.png",
+        "signals_zoom.png",
+        "measured_cost.png"
+      ]
+    },
+    {
+      "id": "threshold-calibration-full-53818105-01-figures-02",
+      "manifest_sha256": "88f2a1f8c43f875c68659231d9277ee7c578fcc59c8c8279c2406bbfa96a710a",
+      "title": "Калибровка, свежая полная матрица и независимые интервалы",
+      "accepted": true,
+      "finding": "Все 12 PNG открыты. Полные окна и увеличения читаемы; одинаковые положительные масштабы восстанавливают различимость малых вершин и порога. Полный диапазон перезарядки сохранён выше и явно обозначено ограничение дополнительных осей. Видны исходный источник, оба терминала, LT-события, выход и отдельно сомы, сырой LT-вход и компаратор.",
+      "pngs": [
+        "calibration_budget_full.png",
+        "calibration_budget_zoom.png",
+        "calibration_default_target_full.png",
+        "calibration_default_target_zoom.png",
+        "calibration_fresh_matrix_full.png",
+        "calibration_fresh_matrix_zoom.png",
+        "calibration_independent_full.png",
+        "calibration_independent_zoom.png",
+        "calibration_integrated_target_full.png",
+        "calibration_integrated_target_zoom.png",
+        "calibration_no_gap_full.png",
+        "calibration_no_gap_zoom.png"
+      ]
+    }
+  ],
+  "expected_total": 29,
+  "expected_accepted": 29,
+  "introduction": "Просмотрены 19 новых фактических PNG: 12 калибровки выпуска 02, три основной группы затрат 13 и четыре пассивной/архивной записи выпуска 04. Вместе с десятью ранее просмотренными PNG локального обучения текущий набор содержит 29 принятых рисунков. Контрольные суммы связывают каждую оценку с конкретными байтами; успешная отрисовка сама по себе не считалась просмотром.",
+  "scope_note": "Положительные масштабы калибровки показывают вершины и реальный порог, а отдельные строки сохраняют полный скачок перезарядки и весь временной интервал. Сырые LT-вход и компаратор различимы в интегрирующем случае. Видны правильное отклонение обоих калибровочных и двух новых отрицательных паттернов, отсутствие спайков при высоком пороге и остановка до применения порога при ограничении трёх предъявлений. Локальный положительный контроль выровнен вручную; пассивная архивная схема не обучалась. Старый журнал 17 PNG сохраняет замечания к предварительным трём рисункам стоимости, первому масштабу калибровки и прежним путям чтения; эти первичные расчёты повторно не исполнялись. Эта QA относится к читаемости инженерных рисунков, не к завершению P6/P7 или статистической классификации."
+}
