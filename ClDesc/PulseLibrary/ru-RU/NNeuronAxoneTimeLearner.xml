@@ -1,0 +1,25 @@
+<ClassDescription>
+  <ClassName>NNeuronAxoneTimeLearner</ClassName>
+  <Header>Аксонный тренер временных паттернов</Header>
+  <Description>Контроллер над принадлежащими сети генератором, аксонным деревом и получающим нейроном. ControllerVersion=1: управляемая диагностика синхронизации терминальных фронтов через частные интерноды. Полное обучение и нормализация амплитуд ещё не реализованы; TerminalAlignmentVerified не означает IsTrained. Презентации и сбросы выполняет внешний координатор корневой модели.</Description>
+  <Properties>
+    <PathBindings>
+      <Header>Терминальные пути и принимающие банки</Header>
+      <Description>Строгий JSON schema_version=1, paths: port, membrane, internode. Каждый путь использует отдельную концевую NAxoneChainAndDelay и отдельную мембрану получателя. Общий ствол не изменяется. Посторонний потребитель терминала или другой владелец интернода запрещает изменение.</Description>
+      <Type>| ptPubParameter |</Type>
+      <PropertyType>257</PropertyType>
+    </PathBindings>
+    <MaximumInternodeDelay>
+      <Header>Граница диагностической задержки, с</Header>
+      <Description>Конечная верхняя граница поиска FIFO-задержки. Не является подтверждённой физиологической длительностью интернода. Эффективное значение округляется вниз до числа тактов модели.</Description>
+      <Type>| ptPubParameter |</Type>
+      <PropertyType>257</PropertyType>
+    </MaximumInternodeDelay>
+    <TerminalAlignmentVerified>
+      <Header>Свежая проверка терминальной синхронизации</Header>
+      <Description>Подтверждено совпадение выбранных терминальных фронтов в отдельной полной презентации. Не подтверждает нормализацию амплитуд, распознавание или завершение обучения нейрона.</Description>
+      <Type>| ptPubState |</Type>
+      <PropertyType>2</PropertyType>
+    </TerminalAlignmentVerified>
+  </Properties>
+</ClassDescription>

@@ -1,0 +1,57 @@
+{
+  "kind": "axone_local_timing_rule_contract",
+  "schema_version": 1,
+  "protocol_id": "P5-local-rule-unit-v1",
+  "status": "source_prepared",
+  "test_target": "Test_PulseLib_StorageComponents",
+  "expected_test_ids": [
+    "AxoneLocalTimingRule.CausalArrivalTeacherPairMatchesDeclaredKernel",
+    "AxoneLocalTimingRule.AntiCausalTeacherArrivalPairMatchesDeclaredKernel",
+    "AxoneLocalTimingRule.CoincidentEventsIncludeTheirPairExactlyOnce",
+    "AxoneLocalTimingRule.ExactDecayIsConsistentAcrossNativeTickRefinement",
+    "AxoneLocalTimingRule.DeclaredFeedbackLatencyCompensatesTheTeacherPath",
+    "AxoneLocalTimingRule.ArrivalOnlyInputDoesNotInventFeedback",
+    "AxoneLocalTimingRule.ZeroLearningRateKeepsObservableTracesWithoutAnEdit",
+    "AxoneLocalTimingRule.InvalidClockAndRepeatedTickLeaveTheTracesUnchanged",
+    "AxoneLocalTimingRule.VeryLongSilenceDecaysWithoutInfTimesZero",
+    "AxoneLocalTimingRule.MultipleArrivalsContributeWithoutSelectingAnOrdinal",
+    "AxoneLocalTimingRule.RejectsInvalidParametersAndDynamicsResetTime"
+  ],
+  "source_records": [
+    {
+      "repository": "root",
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneLocalTimingRule.cpp",
+      "canonical_lf_bytes": 6216,
+      "canonical_lf_sha256": "7f1f2d0516108cf2a5426f5f9359f2207dbed4e68d405374cb796139c00ed6da"
+    },
+    {
+      "repository": "Nmsdk-PulseLib",
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneLocalTimingRule.h",
+      "canonical_lf_bytes": 1584,
+      "canonical_lf_sha256": "00a8db580568f12b7ef91bed9333b5d954893c4bc5ff88200646b1ad3fe670fe"
+    },
+    {
+      "repository": "Nmsdk-PulseLib",
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneLocalTimingRule.cpp",
+      "canonical_lf_bytes": 3108,
+      "canonical_lf_sha256": "27341470de265f11ebd6a4fe9ee7889e1dd4374a60f0018fa65107be9bf586dc"
+    }
+  ],
+  "parameters": {
+    "trace_time_constant_s": 0.01,
+    "learning_rate_s": 0.0001,
+    "desired_lead_s": 0.001,
+    "feedback_latency_s": 0
+  },
+  "equations": {
+    "pair_kernel": "eta*(Delta-lambda_eff)/tau*exp(-abs(Delta)/tau)",
+    "lambda_eff": "desired_lead+feedback_latency",
+    "coincident_pair": "-eta*lambda_eff/tau",
+    "trace_decay": "exact exponential"
+  },
+  "input_scope": "One arrival edge and one feedback edge per native tick, supplied in one batch.",
+  "native_execution_performed": false,
+  "model_execution": false,
+  "scientific_result": null,
+  "claim_scope": "Pure local trace/proposal implementation. No physical delay edit, training result, carrier selection or physiological validation."
+}
