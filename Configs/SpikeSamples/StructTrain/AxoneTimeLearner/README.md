@@ -1,5 +1,17 @@
 # Конфиги аксонного исследования
 
+## Исходный адаптер основного аксонного обучения
+
+P4/main-axone-training-source-v1 содержит 260 конфигов; индекс —
+P4/main-axone-training-index.json. Девять проверок декодера объявлены
+в protocols/P4-main-axone-admission-v1.json, обучение — в отдельном
+неисполняемом protocols/P4-main-axone-training-source-v1.json.
+На .15 повторно получены одинаковые 263 файла; восемь Python-проверок
+прошли без пропусков. C++ пока не скомпилирован. Индекс и обучающие
+конфиги имеют runtime_execution_allowed=false; опорные квитанции и
+пределы ресурсов должны быть связаны в следующем выпуске до моделей.
+[Описание](../../../../../Docs/StructTrain/AxoneTimeLearner/MainAxoneTrainingProtocol.ru.md).
+
 ## Входной слой основной матрицы
 
 P4/main-matrix-inputs-v1 содержит 780 отдельных условий и манифест;
