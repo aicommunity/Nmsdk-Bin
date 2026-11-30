@@ -1,0 +1,47 @@
+{
+  "kind": "axone_closed_engineering_figure_recipe",
+  "schema_version": 1,
+  "native_source_commit": "9db86b414e900878efb9d8de376d986e8d8aedd5",
+  "entries": [
+    {
+      "sha256": "eec711e48dd99afc8336f357e2050ee35a8968d4dbd8c357921c1f09ad985903",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Plot-Server15PassiveTransfer.py",
+      "role": "transfer",
+      "stage_file": "Plot-Server15PassiveTransfer-v7.py"
+    },
+    {
+      "sha256": "0b9edb04cb65849989bd00f1c1979f0c12b6ff5b964af6dfeddf70a465350c68",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Render-Server15ClosedEngineeringStages.ps1",
+      "role": "controller",
+      "stage_file": "Render-Server15ClosedEngineeringStages-v4.ps1"
+    },
+    {
+      "sha256": "617a54a6e267ae560973a65db52ba2c5ee546c76632880079aba604def2d6a28",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "role": "seal",
+      "stage_file": "Seal-Server15Attempt-passive-transfer-v1.py"
+    }
+  ],
+  "prerequisites": [
+    "passive-transfer-full-9db86b41-01",
+    "passive-transfer-full-9db86b41-01-analysis-01"
+  ],
+  "analysis_producer_sha256": {
+    "transfer": "1091a81ed596133f6f7d73e7d4985c54a1f9297c37ffbac8b71de211fe56aa11"
+  },
+  "views": [
+    {
+      "analysis_id": "passive-transfer-full-9db86b41-01-analysis-01",
+      "role": "transfer",
+      "output_id": "passive-transfer-full-9db86b41-01-figures-03",
+      "gate_id": "passive-transfer-full-9db86b41-01",
+      "expected_png": 10
+    }
+  ],
+  "expected_total_png": 10,
+  "actual_png_review_required": true,
+  "scope": "Twenty declared M=1 passive conditions, four physical soma channels. Eight full/zoom grids and two measured maps. Missing or clipped responses remain visible; no interpolation, training or new neural model calculation. This recipe is conditional on a successful complete native gate and independent audit.",
+  "figure_source_commit": "95c1503fcba095e94ca59e2b39926fc6a1c423d6",
+  "replaces_figure_manifest_sha256": "7fd935d7f3c1911b480ebe09ac0b569e6294f8c3aea5af938bfd7b27ea1d0c05",
+  "revision_reason": "Place legends outside axes so late measured peaks remain visible; preserve margins and upward positive source pulses. No model rerun."
+}
