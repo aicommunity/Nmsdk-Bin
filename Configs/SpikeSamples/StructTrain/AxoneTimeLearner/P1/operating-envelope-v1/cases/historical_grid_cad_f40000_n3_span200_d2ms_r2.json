@@ -1,0 +1,54 @@
+{
+  "kind": "axone_conduction_operating_envelope_condition",
+  "schema_version": 1,
+  "id": "historical_grid_cad_f40000_n3_span200_d2ms_r2",
+  "family": "historical_grid",
+  "carrier": "NAxoneChainAndDelay",
+  "frequency_hz": 40000,
+  "segments": 3,
+  "pattern": "span200",
+  "source_isi_s": [
+    0.00416667,
+    0.0333333,
+    0.0666667,
+    0.1
+  ],
+  "expected_source_ticks": [
+    167,
+    1500,
+    4167,
+    8167
+  ],
+  "delay_s": 0.002,
+  "window_s": 0.75,
+  "maximum_association_lag_s": 0.2,
+  "cold_repeat_group": "historical_grid_cad_f40000_n3_span200_d2ms",
+  "cold_repeat_index": 2,
+  "repeats_are_independent_random_trials": false,
+  "reset_policy": "fresh model initialization and reset before one declared sequence",
+  "source_amplitude": 1.0,
+  "source_pulse_width_s": 0.001,
+  "source_frequency_deviation": 0.0,
+  "source_dataset": "NDatasetMatrix",
+  "source_generator": "NPulseGeneratorTransit",
+  "source_state_generation": 1,
+  "source_time_generation_s": 1.75,
+  "source_packet_routing": "entire unchanged sequence on every path",
+  "profile_input_record": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/recovery-alternative-profile-v1.json",
+    "canonical_lf_bytes": 7212,
+    "canonical_lf_sha256": "92eccb1bdbfd6289519c6180ac191ce106027ac0b077e7f418e6d2ad908c67c8"
+  },
+  "historical_source_record": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span200_uniform_managed.json",
+    "canonical_lf_bytes": 3841,
+    "canonical_lf_sha256": "9f317cddf25487b75b1a4975338fdbc95ac8c985a2ae187a8e81893b9ee7505e"
+  },
+  "historical_span_ms": 200,
+  "runtime_execution_allowed": true,
+  "learning_allowed": false,
+  "classification_evaluated": false,
+  "physiological_distance_assigned": false,
+  "actual_native_execution_performed": false,
+  "scientific_result": null
+}
