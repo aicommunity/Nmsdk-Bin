@@ -2,8 +2,8 @@
   "kind": "axone_conduction_operating_envelope_contract",
   "schema_version": 1,
   "protocol_id": "P1-operating-envelope-v1",
-  "status": "source_prepared_requires_new_build_and_native_validation",
-  "runtime_execution_allowed": true,
+  "status": "source_only_use_bound_runtime_after_real_metadata_and_ten_process_controls",
+  "runtime_execution_allowed": false,
   "test_target": "Test_PulseLib_StorageComponents",
   "expected_test_ids": [
     "P1OperatingEnvelope/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/historical_grid_chain_f2000_n3_span25_d0ms_r0",
@@ -512,6 +512,11 @@
       "canonical_lf_sha256": "dd82f8cdeacf6cf33b86138609fd6faecdc94911905463497d500e2cd6be891f"
     },
     {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/ConductionRuntimeProtocol.ru.md",
+      "canonical_lf_bytes": 7538,
+      "canonical_lf_sha256": "9f6522baf2c261861fa9aa04852ad2ec0469b1d5da1d2d4df5560b4da4479604"
+    },
+    {
       "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NAxoneChain.cpp",
       "canonical_lf_bytes": 6730,
       "canonical_lf_sha256": "204ebf70d394333298a52f98499e1ad6d719d2ec3eedfabc075c9dd73a8d0c4d"
@@ -602,29 +607,149 @@
       "canonical_lf_sha256": "1a742a7f91f1dbe75b57d7b80aa5f0604e8dff9996c9cf02255346cbb9a69bec"
     },
     {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15CanonicalStudy.py",
+      "canonical_lf_bytes": 27615,
+      "canonical_lf_sha256": "6d949508c96569f1c724e9ac5c9e276c6660e61511c7be69d8402a759d2f6150"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15LocalFeedbackM4Control.py",
+      "canonical_lf_bytes": 7585,
+      "canonical_lf_sha256": "99a4d7ecbc6b672884f366c1e5b358de1b1c98f60e8205e91c409b7d3ba16a4c"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15NativeGroupControl.py",
+      "canonical_lf_bytes": 11556,
+      "canonical_lf_sha256": "8742176fb31611c36f11027fe140440599c5238a0ed07aa3e302788ebf3c40a8"
+    },
+    {
       "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15ConductionEnvelopeSource.py",
       "canonical_lf_bytes": 7323,
       "canonical_lf_sha256": "e5bfff068f7c438719f489bcda76568a0b67e7897bcdbd786af085c14ca60a34"
     },
     {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15ConductionRuntimeSource.py",
+      "canonical_lf_bytes": 8767,
+      "canonical_lf_sha256": "3fee519e394367bd7caf47f306a07ea14d2a7f00d3e6fca7648a219034c1fe88"
+    },
+    {
       "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
-      "canonical_lf_bytes": 31137,
-      "canonical_lf_sha256": "4e5d23850fe2b731168728eaff5ce3bcac54ebb410a91ea351950ee58460e025"
+      "canonical_lf_bytes": 32017,
+      "canonical_lf_sha256": "b6a78f4252258c3f357d7042058de1bbbb26ec0d9667a90a1fc5d11c9d52ddb9"
     },
     {
       "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
-      "canonical_lf_bytes": 18199,
-      "canonical_lf_sha256": "8aa053bd8e5c103d81b45493b82c1056ca64ee771c8e764640a28505c1f81aee"
+      "canonical_lf_bytes": 18286,
+      "canonical_lf_sha256": "677a8f954f074e99641df4ace7ba9c8c22b3b14d37714385e629e39c7bd40706"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/conduction_group_admission.py",
+      "canonical_lf_bytes": 5451,
+      "canonical_lf_sha256": "41ace74761ac326907198430996238595a4c483ac1a3cbd22679a549b228930d"
     },
     {
       "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/conduction_operating_envelope.py",
-      "canonical_lf_bytes": 10550,
-      "canonical_lf_sha256": "75f50edd459e3815edbbc26ba669e6525e6e37a95a69e47df98a5f22c6fdf68a"
+      "canonical_lf_bytes": 11456,
+      "canonical_lf_sha256": "728f4cedf3d9402f0a674b94eac94b1f13647903c06d2f2da47e4ca5ef1dba19"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/conduction_primary_claim.py",
+      "canonical_lf_bytes": 3739,
+      "canonical_lf_sha256": "210d2bcb8b4ebdf513804d0443caf7be20bd5638a08bd1610f1ffa7db27bf959"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/conduction_runtime.py",
+      "canonical_lf_bytes": 12391,
+      "canonical_lf_sha256": "b86d48da527ed0dcd5f9b30cac6d12dcb5a5fb86f33f504a90270c02ba81e0b3"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_capacity.py",
+      "canonical_lf_bytes": 14004,
+      "canonical_lf_sha256": "ca50c24c6460913ab3db790a26ae341c191894bede0c2749d0be91a6a38d96fc"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_evaluation_lineage.py",
+      "canonical_lf_bytes": 7413,
+      "canonical_lf_sha256": "21d7c2adb1f08cf4e79a171192ee0fcd137f6f5b76978d6d3e1cc14fcbe2c871"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_execution_budget.py",
+      "canonical_lf_bytes": 9361,
+      "canonical_lf_sha256": "f4adb412e06c5d8b1d3e0ae59531c08acd07e4468267fbee4bf68a0727d167b6"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_group_admission.py",
+      "canonical_lf_bytes": 19787,
+      "canonical_lf_sha256": "3d4f1bc8c827089c51071074df9505506f8a2cdda6142597cc0d00461c237bd2"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_training_claim.py",
+      "canonical_lf_bytes": 2292,
+      "canonical_lf_sha256": "f07b7ca12b7f695135179eae65d9806d1348f98e349ae3e8506f8cc57f5c6fbc"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_group_admission.py",
+      "canonical_lf_bytes": 11305,
+      "canonical_lf_sha256": "e4322e28616c6221e25d52f300175d86c1fb4cbf55c3123f455779b149cbabed"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_group_control_gate.py",
+      "canonical_lf_bytes": 2436,
+      "canonical_lf_sha256": "427856fcfa9c551eaf8f428632b1ab4c51343db7a078195dbe5f793656954ee4"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_group_control_source.py",
+      "canonical_lf_bytes": 5983,
+      "canonical_lf_sha256": "7c97f192ba215d2e37a93a3a520b879b6b186fd279ad0e6bf6331efa9b5cda65"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_input_bundle.py",
+      "canonical_lf_bytes": 6438,
+      "canonical_lf_sha256": "ebf21ab5088fdd96f7e491c9634c42c31f0a15a7eb4ed607ccf9f045de2739ee"
     },
     {
       "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_conduction_operating_envelope.py",
       "canonical_lf_bytes": 5100,
       "canonical_lf_sha256": "35acfeee3c457ff8147f5355d9ef6e7113339d9fc25b98ff058ca606de0aa579"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_conduction_runtime.py",
+      "canonical_lf_bytes": 6438,
+      "canonical_lf_sha256": "f1c3b1a9c14f49db612507db5f3649041116315f8f895abfaaf7ee2aa2cca895"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_main_group_admission.py",
+      "canonical_lf_bytes": 9053,
+      "canonical_lf_sha256": "aa2484c86e3cfeefbcb936c736ea05ee4859a7618fd3c85cb4c07242e4781c32"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/windows_group_coordinator.py",
+      "canonical_lf_bytes": 7324,
+      "canonical_lf_sha256": "b05ce14b910f1c720ca693c5545be9ed8ea087b1887f5582eefeceda5fe3ebc2"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/windows_group_reservation.py",
+      "canonical_lf_bytes": 16930,
+      "canonical_lf_sha256": "fd0e28d758c345ed456ae4936db5a296117346d22c2ee5f423f9a14f75095659"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/windows_owned_worker.py",
+      "canonical_lf_bytes": 11179,
+      "canonical_lf_sha256": "c53b5f9587ed60c173806d46c8c2a459cfcb2472c1bbfd19a255362df5288e4b"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/native_gate.py",
+      "canonical_lf_bytes": 14947,
+      "canonical_lf_sha256": "f8826ae5153f1001d211395f09ac663172ea86e3511e540787eb21cfad5df54d"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/runtime.py",
+      "canonical_lf_bytes": 10265,
+      "canonical_lf_sha256": "3f08542d3a6384bf3878f15b98ed2d120597d992aca34fea7eac19644e9a95b5"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/windows_process.py",
+      "canonical_lf_bytes": 24268,
+      "canonical_lf_sha256": "cf051505ec62e3d1e026f3b1082f2482c3bbf360ec49b694222b5a31a8e00d6b"
     },
     {
       "workspace_path": "Tests/Integration/Libraries/AxoneHistoricalTargets.inc",
