@@ -1,0 +1,177 @@
+{
+  "kind": "axone_main_matrix_input_condition",
+  "schema_version": 1,
+  "id": "axone_span480_c25pf_rs_hetero_s04_b2048",
+  "status": "declared_input_layer_only",
+  "runtime_execution_allowed": false,
+  "method": "axone",
+  "owner_class": "NNeuronAxoneTimeLearner",
+  "nominal_span_ms": 480,
+  "frequency_hz": 20000,
+  "M": 4,
+  "receiver_capacity_f": 2.5e-11,
+  "normalization": "rs",
+  "corpus_record": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span480_f20000.json",
+    "canonical_lf_bytes": 157048,
+    "canonical_lf_sha256": "1bc3576f3616aac59b493ca57f8277775f000738c369ad9139ebb6e1dc8092dc"
+  },
+  "measured_map_record": {
+    "workspace_path": "Docs/StructTrain/AxoneTimeLearner/PassiveTransferMeasuredMap-20261130.json",
+    "canonical_lf_bytes": 26182,
+    "canonical_lf_sha256": "ce575f57c5ebbce6dfc9252dadde5f52aa898e2a6550e453135026064b60e998"
+  },
+  "source": {
+    "dataset_class": "NDatasetMatrix",
+    "generator_class": "NPulseGeneratorTransit",
+    "amplitude": 1.0,
+    "pulse_width_s": 0.001,
+    "frequency_deviation": 0.0,
+    "one_generator_full_packet_to_every_physical_path": true
+  },
+  "initial_state": {
+    "kind": "hetero_s04",
+    "seed_index": 4,
+    "sampler": {
+      "seed_index": 4,
+      "seed_decimal": "4708598296149499396",
+      "algorithm": "splitmix64-unbiased-three-ticks-descending-v1",
+      "rng_draws": 3
+    },
+    "desired_extra_delay_ticks": [
+      7529,
+      6973,
+      5934,
+      0
+    ],
+    "measured_mapping": [
+      {
+        "input_index": 0,
+        "desired_extra_delay_ticks": 7529,
+        "desired_extra_delay_s": 0.37645,
+        "measured_m1_point_id": "length512_c25pf",
+        "passive_attachment": 512,
+        "measured_m1_extra_delay_s": 0.10255,
+        "passive_mapping_error_s": -0.27390000000000003,
+        "axone_delay1_ticks": 2091,
+        "axone_delay1_s": 0.10455,
+        "axone_nominal_extra_delay_s": 0.10255,
+        "axone_nominal_mapping_error_s": -0.27390000000000003,
+        "axone_nominal_minus_measured_m1_s": 0.0
+      },
+      {
+        "input_index": 1,
+        "desired_extra_delay_ticks": 6973,
+        "desired_extra_delay_s": 0.34865,
+        "measured_m1_point_id": "length512_c25pf",
+        "passive_attachment": 512,
+        "measured_m1_extra_delay_s": 0.10255,
+        "passive_mapping_error_s": -0.2461,
+        "axone_delay1_ticks": 2091,
+        "axone_delay1_s": 0.10455,
+        "axone_nominal_extra_delay_s": 0.10255,
+        "axone_nominal_mapping_error_s": -0.2461,
+        "axone_nominal_minus_measured_m1_s": 0.0
+      },
+      {
+        "input_index": 2,
+        "desired_extra_delay_ticks": 5934,
+        "desired_extra_delay_s": 0.2967,
+        "measured_m1_point_id": "length512_c25pf",
+        "passive_attachment": 512,
+        "measured_m1_extra_delay_s": 0.10255,
+        "passive_mapping_error_s": -0.19415000000000002,
+        "axone_delay1_ticks": 2091,
+        "axone_delay1_s": 0.10455,
+        "axone_nominal_extra_delay_s": 0.10255,
+        "axone_nominal_mapping_error_s": -0.19415000000000002,
+        "axone_nominal_minus_measured_m1_s": 0.0
+      },
+      {
+        "input_index": 3,
+        "desired_extra_delay_ticks": 0,
+        "desired_extra_delay_s": 0.0,
+        "measured_m1_point_id": "length1_c25pf",
+        "passive_attachment": 1,
+        "measured_m1_extra_delay_s": 0.0,
+        "passive_mapping_error_s": 0.0,
+        "axone_delay1_ticks": 40,
+        "axone_delay1_s": 0.002,
+        "axone_nominal_extra_delay_s": 0.0,
+        "axone_nominal_mapping_error_s": 0.0,
+        "axone_nominal_minus_measured_m1_s": 0.0
+      }
+    ],
+    "passive_attachments": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "physical_receiving_banks": 4,
+    "branch_logical_input_aliases": false,
+    "synapses_per_physical_bank": 1,
+    "resistance_ohm": 86000000.0,
+    "initial_lt_threshold": 1.0
+  },
+  "axon_recipe": {
+    "tree_class": "NAxoneTreeChain",
+    "stem_class": "NAxoneChain",
+    "stem_nodes": 1,
+    "private_class": "NAxoneChainAndDelay",
+    "private_nodes": 3,
+    "private_paths": 4,
+    "edited_delay_component": "Delay1",
+    "fixed_other_internode_delay_s": 0.002,
+    "delay1_ticks": [
+      2091,
+      2091,
+      2091,
+      40
+    ],
+    "delay1_seconds": [
+      0.10455,
+      0.10455,
+      0.10455,
+      0.002
+    ],
+    "node_capacity_f": 2.5e-11,
+    "node_threshold": 0.02,
+    "node_threshold_off": 0.0,
+    "node_integration": true,
+    "node_stabilizer": true,
+    "node_time_constant_s": 0.00144
+  },
+  "training": {
+    "maximum_actual_presentations": 2048,
+    "all_characterization_reference_omit_recovery_and_final_windows_count": true,
+    "only_target_presented": true,
+    "post_tune": false,
+    "inhibition": false,
+    "c_trim": false,
+    "amplitude_absolute_tolerance": 1e-05,
+    "amplitude_relative_tolerance": 0.0,
+    "synchronization_tolerance_s": 0.0001
+  },
+  "evaluation": {
+    "maximum_calibration_presentations": 51,
+    "calibration_foils": 16,
+    "test_target_windows": 1,
+    "test_foil_windows": 256,
+    "historical_windows": 8,
+    "fresh_cold_target_replay_windows": 1,
+    "threshold_frozen_before_test": true,
+    "diagnostic_evaluation_after_failed_training": true
+  },
+  "unbound_execution_requirements": [
+    "accepted_native_adapters_and_scope",
+    "fresh_measured_reference_windows",
+    "candidate_structural_and_amplitude_bounds",
+    "model_window_and_reset_policy",
+    "controller_versions_and_all_actual_probe_counters",
+    "per_condition_wall_memory_primary_budget_and_batch_storage_reservation"
+  ],
+  "models_executed": false,
+  "scientific_result": null,
+  "input_fingerprint_sha256": "4bcbf3a4180e2346d77ef92035d14229a6e155d84e85462f6b865e9e7f9fd55e"
+}
