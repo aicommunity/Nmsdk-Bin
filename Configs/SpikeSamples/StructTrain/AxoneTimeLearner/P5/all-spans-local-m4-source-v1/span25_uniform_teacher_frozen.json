@@ -1,0 +1,112 @@
+{
+  "kind": "axone_all_spans_local_m4_source_configuration",
+  "schema_version": 1,
+  "id": "span25_uniform_teacher_frozen",
+  "role": "rule_comparison",
+  "method": "physical_teacher",
+  "plasticity_enabled": false,
+  "initial_delay_ticks": [
+    40,
+    40,
+    40,
+    40
+  ],
+  "frequency_hz": 20000,
+  "end_tick": 30000,
+  "M": 4,
+  "maximum_presentations": 128,
+  "learning_presentations": 120,
+  "maximum_delay_ticks": 12000,
+  "data_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "source_isi_s": [
+    0.000520833,
+    0.00416667,
+    0.00833333,
+    0.0125
+  ],
+  "expected_source_ticks": [
+    11,
+    94,
+    261,
+    511
+  ],
+  "receiver_reference": {
+    "native_gate_relative": "NativeChecks/common-conditions-full-89d084b1-01",
+    "native_manifest_sha256": "3415e8d02df139c712c18cb7960ac1956aec7835d079dd96d6bd1abbe27937bd",
+    "analysis_relative": "Experiments/common-conditions-full-89d084b1-01-kernel-analysis-01",
+    "analysis_manifest_sha256": "a1fe7f6bcf26751b68ae5333d6840af89c91d7d7c7081f757c6d7d69e603c136",
+    "archive_relative": "NativeChecks/common-conditions-full-89d084b1-01/native-gate/native/AxoneReceiverKernel/independent_c25pf/receiver-archive.json",
+    "archive_sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726",
+    "neuron_class": "AxoneReceiverKernel_independent_c25pf_Neuron",
+    "capacity_f": 2.5e-11,
+    "soma_fwhm_s": 0.0016681288881611658,
+    "synchronization_tolerance_s": 0.0001,
+    "tolerance_rule": "max(2dt,0.05*measured_soma_FWHM)",
+    "short_cable_length": 1,
+    "somas": 4
+  },
+  "axon": {
+    "shared_stem": "NAxoneChain",
+    "shared_stem_nodes": 1,
+    "private_leaf": "NAxoneChainAndDelay",
+    "private_leaf_nodes": 3,
+    "private_paths": 4,
+    "initial_internode_delay_s": 0.002,
+    "maximum_internode_delay_s": 0.6,
+    "node_channel_capacity_f": 2.5e-11,
+    "node_threshold": 0.02,
+    "node_threshold_off": 0.0,
+    "node_integration": true,
+    "node_stabilizer": true,
+    "node_time_constant_s": 0.00144,
+    "source_packet_routing": "entire unchanged packet on every path"
+  },
+  "source": {
+    "dataset": "NDatasetMatrix",
+    "generator": "NPulseGeneratorTransit",
+    "state_generation": 2,
+    "amplitude": 1.0,
+    "pulse_width_s": 0.001,
+    "repeat_delay_s": 2.0,
+    "frequency_deviation": 0.0,
+    "clock_train": "rewind before each window",
+    "clock_calibration_and_test": "monotonic with explicit full reset"
+  },
+  "teacher_first_isi_s": 0.03,
+  "feedback_delay_s": 0.002,
+  "rule": {
+    "trace_time_constant_s": 0.02,
+    "learning_rate_s": 0.005,
+    "desired_lead_s": 0.001,
+    "declared_feedback_latency_s": 0.002
+  },
+  "tolerances": {
+    "amplitude_absolute": 0.0,
+    "amplitude_relative": 0.01,
+    "sync_s": 0.0001
+  },
+  "receiving_bank_domain": {
+    "synapses": [
+      1
+    ],
+    "resistance_ohm": [
+      86000000.0
+    ]
+  },
+  "normalization_changes_allowed": false,
+  "evaluation_corpus_workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span25_f20000.json",
+  "evaluation_corpus_sha256": "bc4ea470fe6871d16504921c06b9789f4fad291b3e9d6d0b8294162f420f6f21",
+  "evaluation_separate_from_training": true,
+  "classification_evaluated": false,
+  "actual_native_execution_performed": false,
+  "scientific_result": null,
+  "span_ms": 25,
+  "runtime_execution_allowed": false,
+  "teacher_timing_rule": "same offset after last input as the declared 25 ms pilot; no Test-dependent timing",
+  "teacher_offset_after_last_input_s": 0.004479166999999999,
+  "evaluation_corpus_shared_with_main_training": true,
+  "source_prototype_workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/local-m4-v1/uniform_teacher_frozen.json",
+  "prealigned_positive_control": false,
+  "protocol_id": "P5-all-spans-local-m4-source-v1"
+}

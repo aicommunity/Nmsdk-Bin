@@ -1,0 +1,77 @@
+{
+  "kind": "axone_long_stream_readout_contract",
+  "schema_version": 1,
+  "protocol_id": "P7-long-stream-readout-v2",
+  "test_target": "Test_PulseLib_StorageComponents",
+  "runtime_execution_allowed": true,
+  "expected_test_ids": [
+    "AxoneReadoutCheck.ReadoutRejectsOneUlpSourceMutationAndUnexpectedDeferredValues",
+    "AxoneReadoutCheck.LongWindowsRequireAnExplicitBoundBeforeObserving",
+    "AxoneReadoutCheck.CapturesThirtyTwoEventsPastOriginalLimitWithOneReset",
+    "AxoneReadoutCheck.CapturesThreeSourceEventsAcrossTwoFrozenLearnedPaths",
+    "AxoneReadoutCheck.SilentReceiverIsACompleteObservationWithNoRecognitionClaim",
+    "AxoneReadoutCheck.RejectsChangedFrozenReceiverBeforeObservation",
+    "AxoneReadoutCheck.DetectsPatternMutationDuringReadout",
+    "AxoneReadoutCheck.DetectsFrozenAxonEditDuringReadout",
+    "AxoneReadoutCheck.DetectsMissingTickAndRootReset",
+    "AxoneReadoutCheck.IncompleteWindowSinkFailureAndReusedTrialRemainInvalid"
+  ],
+  "source_records": [
+    {
+      "workspace_path": "CMakeLists.txt",
+      "canonical_lf_bytes": 5539,
+      "canonical_lf_sha256": "738f59efd948305b7a9db30cf737fb87a1180c93ecda06bd06f8800c2b4fe3de"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp",
+      "canonical_lf_bytes": 53090,
+      "canonical_lf_sha256": "e593cfc1a237562f6eadc88b13fdebee25412846b86cdac8c8d41853db219da2"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+      "canonical_lf_bytes": 24382,
+      "canonical_lf_sha256": "a7e703277384b9d358a13c00e6179dd8bfa0153d78113d76d3caee4f534964aa"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15LongStreamReadout.py",
+      "canonical_lf_bytes": 13554,
+      "canonical_lf_sha256": "345168f1034eef3623e7a960458aaa4ab5558907f5d32124726743cd8b0fadad"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_evaluation_lineage.py",
+      "canonical_lf_bytes": 7213,
+      "canonical_lf_sha256": "678c3ff6661bd441b835343d3a93a7b40d4b59b6fb1343c9f0ee54a406a223e7"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.h",
+      "canonical_lf_bytes": 2367,
+      "canonical_lf_sha256": "b86a016df8ea8fa331c2f86c65249deee6a34278faa5ec1d38569d067138e64d"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.cpp",
+      "canonical_lf_bytes": 15800,
+      "canonical_lf_sha256": "537541c70eb060254bed4cc1558ddf30bdfd54c2f86350164a8b2de27a7bb4af"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneRecognitionCapture.cpp",
+      "canonical_lf_bytes": 7406,
+      "canonical_lf_sha256": "4c4eeb1d0b022f71daa5ddf62daeced379f9e76b033865ea0c0e0b5e7f2f03b3"
+    }
+  ],
+  "maximum_wall_seconds": 1800,
+  "maximum_memory_bytes": 4294967296,
+  "maximum_expected_primary_bytes": 536870912,
+  "native_execution_performed": false,
+  "scientific_result": null,
+  "training": false,
+  "classification": false,
+  "long_stream": {
+    "source_event_count": 32,
+    "frequency_hz": 20000,
+    "end_tick": 527000,
+    "maximum_samples": 527001,
+    "reset_during_capture": false,
+    "learned_paths": 2
+  },
+  "claim_scope": "Readout engineering and regression only; no new training, calibrated classifier or full P7 result."
+}
