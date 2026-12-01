@@ -1,0 +1,85 @@
+{
+  "kind": "axone_arbor_archive_contract",
+  "schema_version": 1,
+  "protocol_id": "P8-arbor-archive-v1",
+  "test_target": "Test_PulseLib_StorageComponents",
+  "runtime_execution_allowed": true,
+  "expected_test_ids": [
+    "AxoneArborArchiveCheck.RoundtripsOneReceiver",
+    "AxoneArborArchiveCheck.RoundtripsTwoReceivers",
+    "AxoneArborArchiveCheck.RoundtripsFourReceivers",
+    "AxoneArborArchiveCheck.RoundtripsEightReceivers",
+    "AxoneArborArchiveCheck.RoundtripsSixteenReceivers",
+    "AxoneArborArchiveCheck.PreservesIndividualDelayAndReceiverResistance",
+    "AxoneArborArchiveCheck.PreservesPrimaryTreeOutputInsteadOfRewiringItToAnAlias",
+    "AxoneArborArchiveCheck.ExportLeavesEveryLiveRootAndTheClockUnchanged",
+    "AxoneArborArchiveCheck.SingleReceiverPhysicalSnapshotAgreesWithTheExistingArchive",
+    "AxoneArborArchiveCheck.CannotOmitAnotherReceiverFromTheWholeRoot",
+    "AxoneArborArchiveCheck.RequiresAnExplicitSourceResetAndNeverPerformsItForTheCaller",
+    "AxoneArborArchiveCheck.ImportRejectsALiveOwnerBeforeChangingItsPhysics",
+    "AxoneArborArchiveCheck.RejectsAttestationsAndUnknownSchemaFieldsBeforeLoading"
+  ],
+  "source_records": [
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp",
+      "canonical_lf_bytes": 70023,
+      "canonical_lf_sha256": "629c0eb94cbcad3b8d59669d8f0cf2fc80d6860b3697bc02a83a3d25f3755d46"
+    },
+    {
+      "workspace_path": "CMakeLists.txt",
+      "canonical_lf_bytes": 5539,
+      "canonical_lf_sha256": "738f59efd948305b7a9db30cf737fb87a1180c93ecda06bd06f8800c2b4fe3de"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/CMakeLists.txt",
+      "canonical_lf_bytes": 2160,
+      "canonical_lf_sha256": "7b882dc35bd38bf0d3cf38225ffd59ceb901190995cd0c8440e0ac12760188d6"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborArchive.h",
+      "canonical_lf_bytes": 1423,
+      "canonical_lf_sha256": "c61176acc99b11bd225d91a3f4be27d6cad6fac8ba08595ed6f4c1d08880774b"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNetworkArchive.h",
+      "canonical_lf_bytes": 1144,
+      "canonical_lf_sha256": "5faf8ab81202a2eeaf01d5f52e8e4d4481b3bb9877a06c68699debad7704ec9a"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.h",
+      "canonical_lf_bytes": 6239,
+      "canonical_lf_sha256": "3d141d4b4c503507603de921bf05394a1dc62bca1183e19a4b566dcb877f41e2"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "canonical_lf_bytes": 92322,
+      "canonical_lf_sha256": "af4b85479b09f432e3fe348f65043debc4f277af1534d45dcf16b9835a48a842"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.cpp",
+      "canonical_lf_bytes": 35217,
+      "canonical_lf_sha256": "9602f3720e5c79e641e320a2894bdb296d01c9a000ba8a20ff8f858fbc0c6394"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+      "canonical_lf_bytes": 24513,
+      "canonical_lf_sha256": "5b8e8e3e06ddaab66a3b94fd9fc4cf605b4e5a8a01dbc97b5d32c8f47b6e19eb"
+    }
+  ],
+  "maximum_wall_seconds": 1800,
+  "maximum_memory_bytes": 4294967296,
+  "maximum_expected_primary_bytes": 536870912,
+  "native_execution_performed": false,
+  "scientific_result": null,
+  "training_performed": false,
+  "classification_evaluated": false,
+  "full_P8_completed": false,
+  "source_pattern_scope": "Engineering M=2; full M=4 studies remain separate.",
+  "scope": "Whole passive network export/import with 1/2/4/8/16 receivers, exact native trace replay, individual overlays, source endpoints and rejected invalid operations.",
+  "remaining_before_scientific_use": [
+    "Compile and pass all 13 full native fixtures with captured closed process evidence.",
+    "Independently verify archives, every replay sample and old single-receiver compatibility.",
+    "Verify a fresh process/storage and use the archive for private candidate environments.",
+    "Implement coordinated shared edits, rollback and the full M=4 multiple-recipient study."
+  ]
+}
