@@ -1,0 +1,255 @@
+{
+  "kind": "axone_arbor_training_binding_contract",
+  "schema_version": 1,
+  "protocol_id": "P8-arbor-training-binding-v1",
+  "test_target": "Test_PulseLib_StorageComponents",
+  "runtime_execution_allowed": true,
+  "expected_test_ids": [
+    "AxoneArborTrainingBindingCheck.PreservesOneReceiverAndItsCompleteWaveform",
+    "AxoneArborTrainingBindingCheck.BindsTheSecondReceiverOnItsActualPrivateTerminals",
+    "AxoneArborTrainingBindingCheck.BindsTheFourthReceiverWithoutReinitializingOldRoots",
+    "AxoneArborTrainingBindingCheck.BindsTheEighthReceiverWithoutChangingOldWaveforms",
+    "AxoneArborTrainingBindingCheck.BindsTheSixteenthReceiverAtTheExistingSourceAndClock",
+    "AxoneArborTrainingBindingCheck.RejectsTerminalsActuallySharedWithAnotherReceiver",
+    "AxoneArborTrainingBindingCheck.RejectsAnOmittedActualReceiverBeforeAddingAController",
+    "AxoneArborTrainingBindingCheck.DoesNotResetAnAlreadyRunningPacketToCreateABoundary",
+    "AxoneArborTrainingBindingCheck.RejectsANameCollisionWithoutReplacingTheOldNeuron",
+    "AxoneArborTrainingBindingCheck.RejectsAnUnknownRecipientWithoutCreatingPhysics",
+    "AxoneArborTrainingBindingCheck.RejectsDiagnosticVersionAndOutOfRangePhysicalLimits",
+    "AxoneArborTrainingBindingCheck.DoesNotRewireThePrimaryTreeOutputIntoASectionAlias",
+    "AxoneArborTrainingBindingCheck.LocalControllerUsesTheSameExistingAuthorityWithoutTrainingOnAttach",
+    "AxoneArborTrainingBindingCheck.DetachReleasesTheOriginalDelayAuthorityForTheNextController"
+  ],
+  "source_records": [
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp",
+      "canonical_lf_bytes": 114748,
+      "canonical_lf_sha256": "267b68f5c4300b97b8e4ddad44408c9738357e888d2c0b833e9a1adeec3f4d45"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneTimeLearner.cpp",
+      "canonical_lf_bytes": 28064,
+      "canonical_lf_sha256": "a716a79d8f28930d47038b24fa2f438d29438171f496ca8b2b243cff95b94c73"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneLocalTraining.cpp",
+      "canonical_lf_bytes": 24207,
+      "canonical_lf_sha256": "b85d1fb723aacff918fa44e54595949c5e97c0265307bf24ef222e25c44bb6c8"
+    },
+    {
+      "workspace_path": "CMakeLists.txt",
+      "canonical_lf_bytes": 5539,
+      "canonical_lf_sha256": "738f59efd948305b7a9db30cf737fb87a1180c93ecda06bd06f8800c2b4fe3de"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/CMakeLists.txt",
+      "canonical_lf_bytes": 2160,
+      "canonical_lf_sha256": "7b882dc35bd38bf0d3cf38225ffd59ceb901190995cd0c8440e0ac12760188d6"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.h",
+      "canonical_lf_bytes": 3381,
+      "canonical_lf_sha256": "9e7f4b3fcfceb9bbf1281f5c70a63110ae26d68ede4df402288a0253fb567bd6"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.cpp",
+      "canonical_lf_bytes": 46359,
+      "canonical_lf_sha256": "09e034f51b6d002997c6e4a61f38896d78c8ac4b33cc4a263e5d40bbb07b82f5"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborReadout.h",
+      "canonical_lf_bytes": 2261,
+      "canonical_lf_sha256": "f959edc6fce83d7f61445f5c191af58b1d3feb3c1024be54fb55513ac9030f0f"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborReadout.cpp",
+      "canonical_lf_bytes": 16525,
+      "canonical_lf_sha256": "8dc0225b0dfb86f89dc2e73642186275cb23c771cb044eae69ad7007a435da2f"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborSandbox.h",
+      "canonical_lf_bytes": 2055,
+      "canonical_lf_sha256": "12738c14deac0be93ea4d22b75018935d55c505db617e3106fe01c52c54eec63"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborSandbox.cpp",
+      "canonical_lf_bytes": 9215,
+      "canonical_lf_sha256": "14765b79884cca6258866567043a646cd3f2b73743b861f2a8f5f46b13388e29"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborArchive.h",
+      "canonical_lf_bytes": 2692,
+      "canonical_lf_sha256": "00e555fc18e94b0b8af7b3cec6d6009e0f64e87f12055ccd8bd25acb8590d009"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneTreeDependencies.h",
+      "canonical_lf_bytes": 1134,
+      "canonical_lf_sha256": "8d3d6e3707f55d99a33f13db7c7bd29bd743ed8021451f7d111d5651fe219a2e"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneTreeDependencies.cpp",
+      "canonical_lf_bytes": 13358,
+      "canonical_lf_sha256": "41b94999c72ab9830347e4ea6e3072f5adf25559224fcf7b923ca6730d5c9213"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneDelayAuthority.h",
+      "canonical_lf_bytes": 1225,
+      "canonical_lf_sha256": "50265d06d9b4a23194f72ef4e605862afdb563db757ff54fa9cfa43b23f40804"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneDelayAuthority.cpp",
+      "canonical_lf_bytes": 3598,
+      "canonical_lf_sha256": "fac6234b34c7b01fc92aa5b62707782a624ee071e39ea79180b95b7d48cd2e18"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NAxoneTreeChain.h",
+      "canonical_lf_bytes": 2474,
+      "canonical_lf_sha256": "ec3ba3d2674883cb8647017b7ebc5edd182a4be0a66ede5dcbe277a90d163c25"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NAxoneTreeChain.cpp",
+      "canonical_lf_bytes": 17074,
+      "canonical_lf_sha256": "98df881694fd00aef29568578160a96e218dc102981505b5918ecff24cdc0f97"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NAxoneChain.h",
+      "canonical_lf_bytes": 2078,
+      "canonical_lf_sha256": "fdaeb78c7a044dd5260f2b87e7e944ca2dc383ef7e8f7b0a076e4dd7c5927ab3"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NAxoneChain.cpp",
+      "canonical_lf_bytes": 6730,
+      "canonical_lf_sha256": "204ebf70d394333298a52f98499e1ad6d719d2ec3eedfabc075c9dd73a8d0c4d"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NAxoneChainAndDelay.h",
+      "canonical_lf_bytes": 2254,
+      "canonical_lf_sha256": "c6a8575caa49cf2a6929d080e9afa4c5cfcaaed1c5d306009035d01d611bc403"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NAxoneChainAndDelay.cpp",
+      "canonical_lf_bytes": 8997,
+      "canonical_lf_sha256": "df62fa6f1abedf2c6ad8a0fb061b04115fdedb18274ae75c3eb28d7d88f41c8b"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.h",
+      "canonical_lf_bytes": 6837,
+      "canonical_lf_sha256": "e3ebaa6ffe94243426c74e084d1c2e997c722ac6477e5a7ca28b9ea49d9c303c"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "canonical_lf_bytes": 95779,
+      "canonical_lf_sha256": "fe491de2fdfcead2892b6186cacead8583087e59685061f6d155630f237aa3d1"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.cpp",
+      "canonical_lf_bytes": 35217,
+      "canonical_lf_sha256": "9602f3720e5c79e641e320a2894bdb296d01c9a000ba8a20ff8f858fbc0c6394"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeCalculationPolicy.h",
+      "canonical_lf_bytes": 1894,
+      "canonical_lf_sha256": "69cc9839b68680aa27e8e315cda46a838bd8fef32827387678fe56fa676bcaad"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UEnvironment.h",
+      "canonical_lf_bytes": 15333,
+      "canonical_lf_sha256": "723638b839f378b0dbb535999da9a12c7a704567f5e29a2811cfb0936707f2c5"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UEnvironment.cpp",
+      "canonical_lf_bytes": 34457,
+      "canonical_lf_sha256": "80f58438b04b02ad633acfbedd7c48a6488a4d0064592813bf6cb6303868ffb5"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UModule.h",
+      "canonical_lf_bytes": 7156,
+      "canonical_lf_sha256": "98b26d5f2c33087d5ed7fc646812fac272939cf69d6ef5b06708f399776583cc"
+    },
+    {
+      "workspace_path": "Rdk/Core/Engine/UModule.cpp",
+      "canonical_lf_bytes": 9607,
+      "canonical_lf_sha256": "4e1b6135bbfe75843368efdae1d8a29030305063b56eb00a75e2e550e6f8f4b2"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+      "canonical_lf_bytes": 33325,
+      "canonical_lf_sha256": "6c83ac3c5d244ebaab0bb1ca33fa3d59cdad339c3689d04d7d7969bed525c611"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborTrainingBinding.h",
+      "canonical_lf_bytes": 1702,
+      "canonical_lf_sha256": "b246e036b629bb81966f0f30828814658addca3bfaabf995ac8084cb055390f9"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborTrainingBinding.cpp",
+      "canonical_lf_bytes": 11992,
+      "canonical_lf_sha256": "3cf49b1cb8e1c474d94e4d823878adae91c659bd5acfbad0c951f0c5b0630c4d"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborAttachment.h",
+      "canonical_lf_bytes": 1388,
+      "canonical_lf_sha256": "ff918b6aecab39df0bec48130a7eaa60fd5caf7314251617c81d5012fc7500cd"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborAttachment.cpp",
+      "canonical_lf_bytes": 22689,
+      "canonical_lf_sha256": "b553c1d8e95567ff019fcbd888906b37e84c057d9c9e933b11d3e5e54caf8af5"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeOperationChecks.h",
+      "canonical_lf_bytes": 1351,
+      "canonical_lf_sha256": "b8615209831359e596b28f66d2aba421bdc3e43983c31d418ca621efc4f3cfcc"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/CMakeLists.txt",
+      "canonical_lf_bytes": 17822,
+      "canonical_lf_sha256": "2c406163b8edd7e56cb80968e6328756ebfe83fde1c1e4f3811372a2ff0a5615"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneArborTrainingBindingChecks.inc",
+      "canonical_lf_bytes": 6299,
+      "canonical_lf_sha256": "91811963b295343d65fc2647c3e59be41c909b577d43a89f2f6149bf359ea54b"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/ArborTrainingBindingProtocol-20261203.ru.md",
+      "canonical_lf_bytes": 7884,
+      "canonical_lf_sha256": "c904fe98c024f7ade3d503ce77d7063e9476c489cf24aa80785593f35ae2a2d6"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_arbor_readout_contract.py",
+      "canonical_lf_bytes": 6202,
+      "canonical_lf_sha256": "f83c2a02c13427220ae8889247e6d1d165b8f972449ebb99520c95397eb94a26"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/generate_arbor_training_binding_contract.py",
+      "canonical_lf_bytes": 4795,
+      "canonical_lf_sha256": "de83f624fc04d4988b09789dd36594d0c099911a4fe00f8010ac970b88e171b0"
+    }
+  ],
+  "maximum_wall_seconds": 7200,
+  "maximum_memory_bytes": 8589934592,
+  "maximum_expected_primary_bytes": 2147483648,
+  "native_execution_performed": false,
+  "scientific_result": null,
+  "full_P8_completed": false,
+  "source_pattern_scope": "Engineering M=2 only; five-span M=4 training remains mandatory and separate.",
+  "receiver_counts": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "training_performed_by_attachment": false,
+  "independent_test_attested": false,
+  "scope": "Add one network-owned existing learner to a selected recipient with actual exclusive terminal dependencies; retain every physical root, link, lifecycle, clock and source; remove controller before passive readout.",
+  "remaining_before_scientific_use": [
+    "Build the full SDK and execute all fourteen Native fixtures; source checks do not prove C++ correctness.",
+    "Verify all original and post-detach traces, negative admissions, actual leases and process closure.",
+    "Recheck the current P8 foundations and the original M4 control on the same accepted runtime.",
+    "Execute sequential and alternating multi-recipient training on the five unchanged M4 corpora.",
+    "Separate new models, fresh verification, Cal, frozen Test and retention of every previous recipient.",
+    "Shared-delay proposals, coordinated commit/rollback and training of shared paths remain separate work."
+  ]
+}
