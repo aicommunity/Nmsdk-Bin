@@ -5,6 +5,13 @@
   "models_executed": false,
   "test_class": "Scripts.StructTrain.TimeLearner.tests.test_windows_process.WindowsProcessTest",
   "expected_tests": 24,
+  "targeted_followup": {
+    "test": "test_locked_ready_recovers_with_actual_io_refusal",
+    "expected_tests": 1,
+    "reason": "CRT PermissionError retains errno13 but no winerror; correct the assertion after the actual 24-test run",
+    "production_backend_changed": false,
+    "original_negative_test_result_retained": true
+  },
   "maximum_publication_retry_seconds": 2.0,
   "outer_limits": {
     "memory_bytes": 4294967296,
