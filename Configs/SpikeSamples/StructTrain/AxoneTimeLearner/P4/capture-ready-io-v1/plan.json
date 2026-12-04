@@ -1,0 +1,23 @@
+{
+  "kind": "axone_capture_ready_windows_test_plan",
+  "schema_version": 1,
+  "execution_host": "AQUA3060",
+  "models_executed": false,
+  "test_class": "Scripts.StructTrain.TimeLearner.tests.test_windows_process.WindowsProcessTest",
+  "expected_tests": 24,
+  "maximum_publication_retry_seconds": 2.0,
+  "outer_limits": {
+    "memory_bytes": 4294967296,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 600
+  },
+  "new_real_io_conditions": [
+    "locked_ready_recovers_with_actual_io_refusal",
+    "locked_ready_expiry_keeps_negative_capture",
+    "locked_ready_still_obeys_cancel",
+    "locked_ready_still_obeys_wall_budget",
+    "readable_malformed_ready_is_not_retried_or_acknowledged"
+  ],
+  "existing_native_results_must_remain_unchanged": true,
+  "scientific_runtime_admission_granted": false
+}
