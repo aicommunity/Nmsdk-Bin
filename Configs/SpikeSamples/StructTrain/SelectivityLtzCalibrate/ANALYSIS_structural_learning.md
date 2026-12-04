@@ -1,5 +1,15 @@
 # Глубокий анализ структурного обучения на коротких временных интервалах
 
+> Исторический анализ сохранённой кампании. Приведённые ниже критерии,
+> команды и дерево инструментов относятся к её исходному снимку, а не
+> к текущему контракту TimeLearner. Они не пересчитывают и не отменяют
+> первоначальные измерения. В частности, `verify_pattern_span.py` удалён
+> из текущего дерева01.12.2026; его точные байты доступны в Bin commit
+> `402867ffcf2b9d6fc145bbe5e16f016e15269054`. Для новых работ использовать
+> пакет и спецификации `Scripts/StructTrain/TimeLearner` /
+> `Docs/StructTrain/TimeLearner` корневого репозитория. Все конфигурации,
+> модели и первичные результаты этой кампании сохранены.
+
 ## 1. Краткий вердикт
 
 **Цель этапа (канон):** нейрон стреляет на **обученном** ISI-паттерне и **молчит** без стимула / на чужих входах (**pattern vs silence**). Восемь сэмплов Test — это **1 target + 7 distractors** (проба FP), а не классификация «какой из 8 порядков». Роли distractors — [`TimeNeuronTimeLearnerTest/README.md`](../TimeNeuronTimeLearner/Test/README.md): reverse / permute mid / uniform / early-late pairs / clusters. Gate: `target_hit ∧ ¬fire_all ∧ Acc≥4`. **Не цель:** order-ID / exact permutation classification / `MatchMode=1` (ISI oracle).
