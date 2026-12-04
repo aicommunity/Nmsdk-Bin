@@ -1,0 +1,140 @@
+{
+  "kind": "axone_conduction_operating_envelope_runtime_condition",
+  "schema_version": 1,
+  "id": "delay_range_ideal_f20000_n0_span480_d20ms_r1",
+  "family": "delay_range",
+  "carrier": "NAxoneDelay",
+  "frequency_hz": 20000,
+  "segments": 0,
+  "pattern": "span480",
+  "source_isi_s": [
+    0.01,
+    0.08,
+    0.16,
+    0.24
+  ],
+  "expected_source_ticks": [
+    200,
+    1800,
+    5000,
+    9800
+  ],
+  "delay_s": 0.02,
+  "window_s": 1.5,
+  "maximum_association_lag_s": 0.65,
+  "cold_repeat_group": "delay_range_ideal_f20000_n0_span480_d20ms",
+  "cold_repeat_index": 1,
+  "repeats_are_independent_random_trials": false,
+  "reset_policy": "fresh model initialization and reset before one declared sequence",
+  "source_amplitude": 1.0,
+  "source_pulse_width_s": 0.001,
+  "source_frequency_deviation": 0.0,
+  "source_dataset": "NDatasetMatrix",
+  "source_generator": "NPulseGeneratorTransit",
+  "source_state_generation": 1,
+  "source_time_generation_s": 2.5,
+  "source_packet_routing": "entire unchanged sequence on every path",
+  "profile_input_record": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/recovery-alternative-profile-v1.json",
+    "canonical_lf_bytes": 7212,
+    "canonical_lf_sha256": "92eccb1bdbfd6289519c6180ac191ce106027ac0b077e7f418e6d2ad908c67c8"
+  },
+  "historical_source_record": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span480_uniform_managed.json",
+    "canonical_lf_bytes": 3836,
+    "canonical_lf_sha256": "6d7ed070846846cac3a012191ee18ae226302284e0b7430b88aa5866f278893d"
+  },
+  "historical_span_ms": 480,
+  "runtime_execution_allowed": true,
+  "learning_allowed": false,
+  "classification_evaluated": false,
+  "physiological_distance_assigned": false,
+  "actual_native_execution_performed": false,
+  "scientific_result": null,
+  "source_condition_record": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-v1/cases/delay_range_ideal_f20000_n0_span480_d20ms_r1.json",
+    "canonical_lf_bytes": 1856,
+    "canonical_lf_sha256": "498dcbbe84312ddd74693384262350203d7d26ac13c82df8a5d368f89e0ec265"
+  },
+  "binding_source_commit": "5c2f63ac1761a8941a3b2f1797ac07023c8ef240",
+  "execution_limits": {
+    "maximum_memory_bytes": 1073741824,
+    "maximum_wall_seconds": 1800,
+    "maximum_primary_bytes": 134217728,
+    "maximum_log_bytes": 8388608,
+    "minimum_free_bytes": 68719476736,
+    "guard_poll_seconds": 1.0,
+    "forecast_is_measurement_of_current_condition": false,
+    "resource_rule": "P1-single-window-at-most-70001-samples-explicit-stop-limits-v1"
+  },
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "data_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+  "capacity_policy": {
+    "registry_directory": "C:\\Projects\\nmsdk-axone-control\\main-capacity-v1",
+    "capability_record": {
+      "bytes": 444,
+      "sha256": "34c46e4a865d7d0f00779d9f1f7c40e55704ac8de4c52e96bb0b83cb7a25401e"
+    }
+  },
+  "dispatch_claim_directory": "C:\\Projects\\nmsdk-axone-control\\conduction-envelope-primary-claims-v1",
+  "declaration_admission": {
+    "archive_relative": "Seals/p1-envelope-admission-5c2f63ac-01/pointer.archive.json",
+    "bytes": 1059,
+    "sha256": "cce23d83b854f9d90c7d7d9f5b89367d13392dc7377c6ace53fb8421e84dbc51",
+    "manifest_sha256": "8124cd96cc64f1d2c479853799cb3d29b04288bc73d5efd97c92dfc2d5fa4a6a"
+  },
+  "group_control_admission": {
+    "kind": "axone_main_group_control_admission",
+    "schema_version": 1,
+    "control_pointer": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-5c2f63ac-analysis-01\\pointer.archive.json",
+      "bytes": 823,
+      "sha256": "9d68912d79301b59241cc5c704cd8ac6f4e0b5b799c3495aede0122fe5f8eac6"
+    },
+    "control_manifest_sha256": "486f7cbe89e4a6d88b459db31fa67b05421cd4c24fbf3d53075296262800db6d",
+    "execution_pointer": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-5c2f63ac-execution-02\\pointer.archive.json",
+      "bytes": 827,
+      "sha256": "4018a757fb88cebfabb9cc2c548c3c977bc807de8d62cc582811a37315c9722d"
+    },
+    "current_root_commit": "5c2f63ac1761a8941a3b2f1797ac07023c8ef240",
+    "control_root_commit": "5c2f63ac1761a8941a3b2f1797ac07023c8ef240",
+    "workers": 10,
+    "windows": 99,
+    "compiled_cpp_records_compared": 186,
+    "production_library_trees": {
+      "Libraries/Nmsdk-PulseLib": "5f73547e0cc58d4980916d0005d53ea05171369d",
+      "Rdk": "24d5ee91ca7bd203cbb57e4b1810aed26553ae5d"
+    },
+    "models_executed_by_verifier": false
+  },
+  "group_resource_profile": "conduction-envelope-ten-native-1GiB-v1",
+  "binding_version": 1,
+  "execution_mode": "owned-group-up-to-ten-native-v1",
+  "external_data_inputs": [
+    {
+      "name": "archive_marker",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\archive.root.json",
+      "bytes": 417,
+      "sha256": "0a116b89ea17f8a716f306960a3f6eb8f2945cb3a4a5281dca43c5caa731f7b4"
+    },
+    {
+      "name": "declaration_admission",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-envelope-admission-5c2f63ac-01\\pointer.archive.json",
+      "bytes": 1059,
+      "sha256": "cce23d83b854f9d90c7d7d9f5b89367d13392dc7377c6ace53fb8421e84dbc51"
+    },
+    {
+      "name": "ten_worker_control",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-5c2f63ac-analysis-01\\pointer.archive.json",
+      "bytes": 823,
+      "sha256": "9d68912d79301b59241cc5c704cd8ac6f4e0b5b799c3495aede0122fe5f8eac6"
+    },
+    {
+      "name": "capacity_policy",
+      "path": "C:\\Projects\\nmsdk-axone-control\\main-capacity-v1\\capability.json",
+      "bytes": 444,
+      "sha256": "34c46e4a865d7d0f00779d9f1f7c40e55704ac8de4c52e96bb0b83cb7a25401e"
+    }
+  ]
+}
