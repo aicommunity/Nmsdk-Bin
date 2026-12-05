@@ -1,6 +1,8 @@
+> Обновление05.12.2026: команды исторических кампаний ниже сохранены как описание исходного протокола. Удалённые исполняемые исходники доступны в Git Bin `20c044f86286f101f344d3c42b78b6558f105508` по прежним путям; это снимок для извлечения, а не утверждение о коде конкретного прогона. Новые TimeLearner-опыты запускаются из корневого `Scripts/StructTrain/TimeLearner`. Исходные результаты и числовые таблицы не пересчитаны.
+
 # PHASE9 — coverage journal
 
-Журнал волн после PHASE8. Критерии кода **не** меняются (`ok_audit` в [`scripts/selectivity_metrics.py`](scripts/selectivity_metrics.py)).  
+Журнал волн после PHASE8. Критерии кода **не** меняются (`ok_audit` в [`scripts/selectivity_metrics.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/scripts/selectivity_metrics.py)).
 Карта семей: [`RECIPE_COVERAGE.md`](RECIPE_COVERAGE.md). Реестр PASS: [`SUCCESSFUL_EXPERIMENTS.md`](SUCCESSFUL_EXPERIMENTS.md).
 
 **GATE D0:** 2026-09-14 · [`AUDIT_GATE_RECOMPUTE.csv`](AUDIT_GATE_RECOMPUTE.csv) (исторически 132/43) · архив [`archive/AUDIT_GATE_RECOMPUTE_20260914T064705Z_phase9_d0.csv`](archive/AUDIT_GATE_RECOMPUTE_20260914T064705Z_phase9_d0.csv).
@@ -38,7 +40,7 @@
 
 ## P1 matrix (status)
 
-MatrixData sha256 A≡B≡C на каждом span (25/`9d50a7ab1d2a`, 50/`4757f0a41370`, 100/`ac8bf5ff2ecf`). Helper: `--pack` / `--matrix-only` в [`phase8_tiprmin_gate.py`](SelectivityBranch/scripts/phase8_tiprmin_gate.py).
+MatrixData sha256 A≡B≡C на каждом span (25/`9d50a7ab1d2a`, 50/`4757f0a41370`, 100/`ac8bf5ff2ecf`). Helper: `--pack` / `--matrix-only` в [`phase8_tiprmin_gate.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/SelectivityBranch/scripts/phase8_tiprmin_gate.py).
 
 | EXP | Status | thr |
 |-----|--------|-----|
@@ -85,7 +87,7 @@ Cold Train C1e9 + NextSeg=1; Test shell from packA gen + neuron overlay (full `p
 
 ## Ссылки
 
-- Helper Branch: [`SelectivityBranch/scripts/phase8_tiprmin_gate.py`](SelectivityBranch/scripts/phase8_tiprmin_gate.py)
+- Helper Branch: [`SelectivityBranch/scripts/phase8_tiprmin_gate.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/SelectivityBranch/scripts/phase8_tiprmin_gate.py)
 - AsymRm clone: [`SelectivityAsymRm/scripts/clone_asymrm_exp.sh`](SelectivityAsymRm/scripts/clone_asymrm_exp.sh)
 - PHASE8 эталон: [`SelectivityBranch/PHASE8_SHORTSPAN.md`](SelectivityBranch/PHASE8_SHORTSPAN.md)
 

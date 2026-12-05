@@ -214,7 +214,7 @@ flowchart TD
 - Входные данные читаются из файла `input_data.txt`
 - Результаты записываются в файл `output_data.txt`
 - `output_data.txt` содержит накопленные биты активности, а не индекс победителя
-- Для десятиобразцового replay используйте строгий скрипт [`evaluate_iris_classifier_output.py`](../../StructTrain/_repro/NNeuronTrainingReplay/evaluate_iris_classifier_output.py) и его manifest; многобитные ответы считаются неоднозначными
+- Для десятиобразцового replay используйте строгий скрипт [`evaluate_iris_classifier_output.py`](https://github.com/aicommunity/Nmsdk/blob/31a2fa5520c7b37858e1a25e10bbded9781359e4/Scripts/StructTrain/Classifier/iris_replay.py) в корневом пакете `Scripts.StructTrain.Classifier.iris_replay` с явными `--project-dir` и `--manifest`; многобитные ответы считаются неоднозначными. Manifest остаётся в `Bin/Configs/SpikeSamples/StructTrain/_repro/NNeuronTrainingReplay/iris_test_manifest.csv`. Запускать модуль из корня репозитория; путь к каталогу конкретного replay задавать явно
 
 ### Связанные материалы
 

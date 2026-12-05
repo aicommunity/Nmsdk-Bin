@@ -1,3 +1,5 @@
+> Обновление05.12.2026: команды исторических кампаний ниже сохранены как описание исходного протокола. Удалённые исполняемые исходники доступны в Git Bin `20c044f86286f101f344d3c42b78b6558f105508` по прежним путям; это снимок для извлечения, а не утверждение о коде конкретного прогона. Новые TimeLearner-опыты запускаются из корневого `Scripts/StructTrain/TimeLearner`. Исходные результаты и числовые таблицы не пересчитаны.
+
 # StructTrain audit report
 
 Первичный срез: **2026-09-10**. Пересчёт GATE (metrics-from-CSV): **2026-09-13** после PHASE5–7; **2026-09-14** PHASE9 D0 (incl. PHASE8 C1e9); **2026-09-14 T0** (+P1–P3 C1e9); **2026-09-15** PHASE10 Fast (+twins/PSI/FastSpan); **2026-09-15** PHASE11 R0 (MATRIX + GATE reaffirm); **2026-09-15** PHASE11 R1 (n=8 hygiene + foil6 CSV).  
@@ -6,7 +8,7 @@ Excluded: `XOR/`, `SpikeAnsTrainer/`, `SpikeTrainer/`, `RTlibs/`.
 
 Термины (RU): см. глоссарий в [`CAMPAIGN_REPORT_2026-08_09.md`](CAMPAIGN_REPORT_2026-08_09.md). Кратко: **ответ/спайк** на выходе нейрона (не «стрельба»); **алгоритм обучения** `NNeuronTimeLearner` / Branch = **обучение на одном дендрите** (сегменты импульсов); `fire_all` = ответ на все 8 проб.
 
-Canonical metrics at the time of each row: [`scripts/selectivity_metrics.py`](scripts/selectivity_metrics.py).
+Canonical metrics at the time of each row: [`scripts/selectivity_metrics.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/scripts/selectivity_metrics.py).
 - `ok_legacy` — historical gate (`match` / in-window only); late на чужом **не** FA; PASS при acc≥4.
 - `ok_strict` — late/recorded foil spikes counted as errors; target должен сработать своевременно; PASS при `acc_strict≥4`.
 - **Current `ok_audit` (metrics v2/v3):** valid schema, no censoring, `ok_strict`, `response_quality=ok_single`, 8 полных проб, `fa_strict=0` и target `t_rel ≥ sum(ISI)`. Для одной цели и семи foil это фактически полный 8/8 PASS. Частичные 4/8–6/8 сохраняются как метрики, но не являются `ok_audit=1`.
@@ -42,7 +44,7 @@ Merged sibling `*Test` TimeNeuron folders into Train/Test pairs. PhaseA EXP01/02
 | n≠8 | 31 |
 | no CSV | 1 (foil6 phase9 clone) |
 
-MATRIX: [`AUDIT_MATRIX_20260915.csv`](AUDIT_MATRIX_20260915.csv) via [`scripts/audit_structtrain.py`](scripts/audit_structtrain.py) (`--out-matrix`, `--rebuild-gate`). Orphan classes: covered 40 · partial 9 · fail_probe 6 · stall 6 · diag 8 · legacy_demoted 3 · orphan 96. Trainer: TimeLearner 125 · Branch 43. Журнал: [`PHASE11_COVERAGE.md`](PHASE11_COVERAGE.md).
+MATRIX: [`AUDIT_MATRIX_20260915.csv`](AUDIT_MATRIX_20260915.csv) via [`scripts/audit_structtrain.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/scripts/audit_structtrain.py) (`--out-matrix`, `--rebuild-gate`). Orphan classes: covered 40 · partial 9 · fail_probe 6 · stall 6 · diag 8 · legacy_demoted 3 · orphan 96. Trainer: TimeLearner 125 · Branch 43. Журнал: [`PHASE11_COVERAGE.md`](PHASE11_COVERAGE.md).
 
 ## Gate recompute (2026-09-15 PHASE10 Fast, 167 Test)
 
