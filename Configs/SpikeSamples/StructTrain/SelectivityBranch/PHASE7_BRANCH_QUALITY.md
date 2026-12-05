@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Обновление05.12.2026: команды исторических кампаний ниже сохранены как описание исходного протокола. Удалённые исполняемые исходники доступны в Git Bin `20c044f86286f101f344d3c42b78b6558f105508` по прежним путям; это снимок для извлечения, а не утверждение о коде конкретного прогона. Новые TimeLearner-опыты запускаются из корневого `Scripts/StructTrain/TimeLearner`. Исходные результаты и числовые таблицы не пересчитаны.
 
 > Historical document: Phase9/Phase10 br480 Python retry launchers have been retired. Retrieve their exact source from Nmsdk-Bin commit `4af17aa240a7da0e30655a62c07cc4832e7253b9` under `Configs/SpikeSamples/StructTrain/SelectivityBranch/scripts/`. See root `Docs/StructTrain/TimeLearner/BranchRetryRetirement.ru.md` and its migration manifest. Commands below describe the historical campaign; no executable wrapper remains. Original observations and criteria are preserved and are not promoted to the current verdict.
@@ -73,7 +76,7 @@ TipR@Rmin **не** переносится на short-span Done без retrain (�
 
 ## PHASE10 T1 — preinh250 TipR Done/partial
 
-Clone [`EXP_br480_preinh250_tiprmin_phase10_tipr`](EXP_br480_preinh250_tiprmin_phase10_tipr/): Done TipR (PreInh250 skew) и partial → оба `ok_audit=0` (per_stim). Parent **7/8** retained. See `PHASE10_MID_TIPR_NOTE.md`. Helper: [`scripts/phase10_br480_tipr_retry.py`](scripts/phase10_br480_tipr_retry.py).
+Clone [`EXP_br480_preinh250_tiprmin_phase10_tipr`](EXP_br480_preinh250_tiprmin_phase10_tipr/): Done TipR (PreInh250 skew) и partial → оба `ok_audit=0` (per_stim). Parent **7/8** retained. See `PHASE10_MID_TIPR_NOTE.md`. Helper: [`scripts/phase10_br480_tipr_retry.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/4af17aa240a7da0e30655a62c07cc4832e7253b9/Configs/SpikeSamples/StructTrain/SelectivityBranch/scripts/phase10_br480_tipr_retry.py).
 
 ## Рецепт PASS (Branch @480)
 

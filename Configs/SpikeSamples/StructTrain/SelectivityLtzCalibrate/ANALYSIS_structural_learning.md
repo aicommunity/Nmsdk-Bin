@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Обновление05.12.2026: команды исторических кампаний ниже сохранены как описание исходного протокола. Удалённые исполняемые исходники доступны в Git Bin `20c044f86286f101f344d3c42b78b6558f105508` по прежним путям; это снимок для извлечения, а не утверждение о коде конкретного прогона. Новые TimeLearner-опыты запускаются из корневого `Scripts/StructTrain/TimeLearner`. Исходные результаты и числовые таблицы не пересчитаны.
 
 # Глубокий анализ структурного обучения на коротких временных интервалах
@@ -235,14 +238,14 @@ flowchart LR
 
 #### 8.0.2 Почему сейчас не работает (конфиг, не C++)
 
-1. [`setup_fastspan.sh`](../SelectivityFastSpan/scripts/setup_fastspan.sh) — `set_fixed_ltz(..., 0.0115)` / `0.04` **перезаписывает** порог до и после Train.
+1. [`setup_fastspan.sh`](https://github.com/aicommunity/Nmsdk-Bin/blob/500764df8ae41604e03bdecdfd5531c7bc16f49b/Configs/SpikeSamples/StructTrain/SelectivityFastSpan/scripts/setup_fastspan.sh) — `set_fixed_ltz(..., 0.0115)` / `0.04` **перезаписывает** порог до и после Train.
 2. Train/Test XML: `AutoCalibrateFixedLTZThreshold=0` ([`EXP_span25ms_fast/Train/Parameters_00.xml`](../SelectivityFastSpan/EXP_span25ms_fast/Train/Parameters_00.xml)).
-3. [`run_fastspan.sh`](../SelectivityFastSpan/scripts/run_fastspan.sh) sync копирует только `FixedLTZThreshold`, **не** `AutoCalibrateFixedLTZThreshold` / `CalibratedFixedLTZThreshold` / `CalibrateLTZThreshold*`.
+3. [`run_fastspan.sh`](https://github.com/aicommunity/Nmsdk-Bin/blob/500764df8ae41604e03bdecdfd5531c7bc16f49b/Configs/SpikeSamples/StructTrain/SelectivityFastSpan/scripts/run_fastspan.sh) sync копирует только `FixedLTZThreshold`, **не** `AutoCalibrateFixedLTZThreshold` / `CalibratedFixedLTZThreshold` / `CalibrateLTZThreshold*`.
 4. Classic learner калибрует по LTZ **во время muted sync-train**, а не по финальному recognition-burst (Branch делает отдельную фазу).
 
 #### 8.0.3 План реализации Tier 0 (только новые конфиги §12)
 
-**Не править** [`setup_fastspan.sh`](../SelectivityFastSpan/scripts/setup_fastspan.sh) / [`run_fastspan.sh`](../SelectivityFastSpan/scripts/run_fastspan.sh). Логику перенести в `SelectivityLtzCalibrate/scripts/`.
+**Не править** [`setup_fastspan.sh`](https://github.com/aicommunity/Nmsdk-Bin/blob/500764df8ae41604e03bdecdfd5531c7bc16f49b/Configs/SpikeSamples/StructTrain/SelectivityFastSpan/scripts/setup_fastspan.sh) / [`run_fastspan.sh`](https://github.com/aicommunity/Nmsdk-Bin/blob/500764df8ae41604e03bdecdfd5531c7bc16f49b/Configs/SpikeSamples/StructTrain/SelectivityFastSpan/scripts/run_fastspan.sh). Логику перенести в `SelectivityLtzCalibrate/scripts/`.
 
 **Фаза A — конфиг + протокол (после regression §14 PASS)**
 
@@ -254,7 +257,7 @@ flowchart LR
    - `CalibrateLTZThresholdMin=0.001` (не блокировать подъём порога)
    - `CalibrateLTZThresholdMax=0.10` (Preinh peaks ~0.031)
    - **Не** вызывать `set_fixed_ltz(0.0115)`
-2. **`run_ltz_grid.sh` sync:** использовать [`merge_train_weights.py`](../SelectivityFastSpan/scripts/merge_train_weights.py) (уже мержит `FixedLTZThreshold`, `CalibratedFixedLTZThreshold`, все `CalibrateLTZThreshold*`, `UseFixedLTZThreshold`) через [`copy_config.sh sync`](../SelectivityFastSpan/scripts/copy_config.sh) + `inject_analyzer.py` на Test Model.
+2. **`run_ltz_grid.sh` sync:** использовать [`merge_train_weights.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/500764df8ae41604e03bdecdfd5531c7bc16f49b/Configs/SpikeSamples/StructTrain/SelectivityFastSpan/scripts/merge_train_weights.py) (уже мержит `FixedLTZThreshold`, `CalibratedFixedLTZThreshold`, все `CalibrateLTZThreshold*`, `UseFixedLTZThreshold`) через [`copy_config.sh sync`](https://github.com/aicommunity/Nmsdk-Bin/blob/500764df8ae41604e03bdecdfd5531c7bc16f49b/Configs/SpikeSamples/StructTrain/SelectivityFastSpan/scripts/copy_config.sh) + `inject_analyzer.py` на Test Model.
 3. **Verify post-Train:** в `Train/Parameters_00.xml` — `TrainingPhase=2`, `CalibratedFixedLTZThreshold>0`, `FixedLTZThreshold` ≠ 0.0115 для fast/preinh.
 
 **Фаза B — доработка C++ (если Фаза A + regression OK, но grid fire_all)**
@@ -400,10 +403,10 @@ flowchart TD
 | Golden regression | [`EXP00_baseline_margprops`](../SelectivityPresynapticInhib/EXP00_baseline_margprops), [`EXP04_preinh_250_margprops`](../SelectivityPresynapticInhib/EXP04_preinh_250_margprops) |
 | Алгоритм train | [`NNeuronTimeLearner.cpp`](../../../../../Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearner.cpp), [`ALGORITHM.md`](../TimeNeuronTimeLearner/Train/ALGORITHM.md) |
 | Branch + LTZ cal | [`NNeuronTimeLearnerBranch.cpp`](../../../../../Libraries/Nmsdk-PulseLib/Core/NNeuronTimeLearnerBranch.cpp) |
-| Sync LTZ tags | [`merge_train_weights.py`](../SelectivityFastSpan/scripts/merge_train_weights.py) |
+| Sync LTZ tags | [`merge_train_weights.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/500764df8ae41604e03bdecdfd5531c7bc16f49b/Configs/SpikeSamples/StructTrain/SelectivityFastSpan/scripts/merge_train_weights.py) |
 | Test analyzer | [`NPatternResponseAnalyzer.cpp`](../../../../../Libraries/Nmsdk-PulseLib/Core/NPatternResponseAnalyzer.cpp) |
 | Read-only rerun | [`SelectivityFastSpan/grid_summary.csv`](../SelectivityFastSpan/grid_summary.csv) |
-| Test matrix (8 orders) | `REF_TEST_MATRIX` in [`patch_pattern_scale.py`](../SelectivityFastSpan/scripts/patch_pattern_scale.py) |
+| Test matrix (8 orders) | `REF_TEST_MATRIX` in [`patch_pattern_scale.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/500764df8ae41604e03bdecdfd5531c7bc16f49b/Configs/SpikeSamples/StructTrain/SelectivityFastSpan/scripts/patch_pattern_scale.py) |
 | Элементная физика | [`ANALYSIS_timing_mismatch.md`](../../NeuralElements/ANALYSIS_timing_mismatch.md) |
 
 ---
@@ -452,7 +455,7 @@ SelectivityLtzCalibrate/
 ### 12.1 Шаблоны и copy
 
 - **Источник Train:** [`../TimeNeuronTimeLearner/`](../TimeNeuronTimeLearner/Train) через `copy_config.sh train`
-- **Источник Test:** [`../TimeNeuronTimeLearnerTest/`](../TimeNeuronTimeLearner/Test) — `MatrixData` 32×1, 1 target + 7 distractors ([`patch_pattern_scale.py`](../SelectivityFastSpan/scripts/patch_pattern_scale.py) `REF_TEST_MATRIX`; роли — Test README)
+- **Источник Test:** [`../TimeNeuronTimeLearnerTest/`](../TimeNeuronTimeLearner/Test) — `MatrixData` 32×1, 1 target + 7 distractors ([`patch_pattern_scale.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/500764df8ae41604e03bdecdfd5531c7bc16f49b/Configs/SpikeSamples/StructTrain/SelectivityFastSpan/scripts/patch_pattern_scale.py) `REF_TEST_MATRIX`; роли — Test README)
 - **Train pattern (full480):** `InputPattern = [0.01, 0.08, 0.16, 0.24]` — **без** `--span-ms`
 - **FastSpanLtzCal:** `--span-ms {100|50|25}` как в FastSpan, floor 0.5 ms
 
@@ -529,7 +532,7 @@ Test: NPatternResponseAnalyzer
 
 ### 13.4 Sync Train → Test (исправление протокола)
 
-[`merge_train_weights.py`](../SelectivityFastSpan/scripts/merge_train_weights.py) уже мержит:
+[`merge_train_weights.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/500764df8ae41604e03bdecdfd5531c7bc16f49b/Configs/SpikeSamples/StructTrain/SelectivityFastSpan/scripts/merge_train_weights.py) уже мержит:
 
 `FixedLTZThreshold`, `UseFixedLTZThreshold`, `CalibratedFixedLTZThreshold`, `AutoCalibrateFixedLTZThreshold`, `CalibrateLTZThresholdMode/Fraction/Min/Max`, `TrainingPattern`, `DendriteLength`, `TipSynapseResistance`, …
 
@@ -541,7 +544,7 @@ copy_config.sh sync "$TRAIN" "$TEST"
 python3 inject_analyzer.py "$TRAIN/Model_00.xml" "$TEST/Model_00.xml"
 ```
 
-Не дублировать урезанный python-sync из [`run_fastspan.sh`](../SelectivityFastSpan/scripts/run_fastspan.sh) (только FixedLTZ).
+Не дублировать урезанный python-sync из [`run_fastspan.sh`](https://github.com/aicommunity/Nmsdk-Bin/blob/500764df8ae41604e03bdecdfd5531c7bc16f49b/Configs/SpikeSamples/StructTrain/SelectivityFastSpan/scripts/run_fastspan.sh) (только FixedLTZ).
 
 ### 13.5 NPatternResponseAnalyzer (без изменений в Tier 0)
 
