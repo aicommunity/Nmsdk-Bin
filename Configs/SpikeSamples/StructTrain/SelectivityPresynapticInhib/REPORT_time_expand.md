@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Обновление05.12.2026: команды исторических кампаний ниже сохранены как описание исходного протокола. Удалённые исполняемые исходники доступны в Git Bin `20c044f86286f101f344d3c42b78b6558f105508` по прежним путям; это снимок для извлечения, а не утверждение о коде конкретного прогона. Новые TimeLearner-опыты запускаются из корневого `Scripts/StructTrain/TimeLearner`. Исходные результаты и числовые таблицы не пересчитаны.
 
 > Историческая процедура PSI. Скрипты этого каталога удалены из текущего дерева при рефакторинге TimeLearner; их исходники доступны в Bin commit `525aafbafe72679b40332eeb7704a922c3c72eee`, прежний путь `Configs/SpikeSamples/StructTrain/SelectivityPresynapticInhib/scripts/`. Полный перечень и SHA — в корневом `Docs/StructTrain/TimeLearner/script_migration.json`; подробности — `PsiToolRetirement.ru.md` рядом с ним. Команды ниже относятся к исходному протоколу, не являются текущими инструкциями запуска. Конфиги, измерения и исходное тело отчёта сохранены; расширение допуска для получения Done не подтверждает сходимость при исходном допуске. Новые задания выполняются через корневой `Scripts/StructTrain/TimeLearner`.
@@ -17,7 +20,7 @@
 | `fire_all` | все 8 fired |
 | **gate PASS** | `target_hit` ∧ ¬`fire_all` ∧ Acc≥4/8 |
 
-Tune: [`run_time_compress.sh`](scripts/run_time_compress.sh) (SyncTol climb + Peak grid; **без early stop** на первом PASS; best-of по Acc среди gate PASS).
+Tune: [`run_time_compress.sh`](https://github.com/aicommunity/Nmsdk-Bin/blob/525aafbafe72679b40332eeb7704a922c3c72eee/Configs/SpikeSamples/StructTrain/SelectivityPresynapticInhib/scripts/run_time_compress.sh) (SyncTol climb + Peak grid; **без early stop** на первом PASS; best-of по Acc среди gate PASS).
 
 ## Anchor recheck (до EXP30 train)
 

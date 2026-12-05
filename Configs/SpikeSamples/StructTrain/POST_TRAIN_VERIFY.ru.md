@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Обновление05.12.2026: команды исторических кампаний ниже сохранены как описание исходного протокола. Удалённые исполняемые исходники доступны в Git Bin `20c044f86286f101f344d3c42b78b6558f105508` по прежним путям; это снимок для извлечения, а не утверждение о коде конкретного прогона. Новые TimeLearner-опыты запускаются из корневого `Scripts/StructTrain/TimeLearner`. Исходные результаты и числовые таблицы не пересчитаны.
 
 # Проверка C++ PostTune — контракт и состояние
@@ -74,7 +77,7 @@ C++ (R01–R05): SampleState / Timeout без Success mid; сброс PostTuneRe
 
 ## Запуск и артефакты
 
-Текущий orchestrator: [scripts/posttune_verify.py](scripts/posttune_verify.py). По умолчанию **не** меняет EXP_* archive — работает в `_repro/runs/<case>_*_work`.
+Текущий orchestrator: [scripts/posttune_verify.py](https://github.com/aicommunity/Nmsdk-Bin/blob/e0036af9665e0b5250a1ef0f0944a3adca61156f/Configs/SpikeSamples/StructTrain/scripts/posttune_verify.py). По умолчанию **не** меняет EXP_* archive — работает в `_repro/runs/<case>_*_work`.
 
 Console/gates используют Linux-путь Bin/Platform/Linux/NeuroModelerConsole через repro_cold_lib.NM. Нужна пересборка именно используемого runtime и сохранение его manifest.
 

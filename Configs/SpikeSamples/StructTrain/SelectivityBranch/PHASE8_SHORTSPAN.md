@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Обновление05.12.2026: команды исторических кампаний ниже сохранены как описание исходного протокола. Удалённые исполняемые исходники доступны в Git Bin `20c044f86286f101f344d3c42b78b6558f105508` по прежним путям; это снимок для извлечения, а не утверждение о коде конкретного прогона. Новые TimeLearner-опыты запускаются из корневого `Scripts/StructTrain/TimeLearner`. Исходные результаты и числовые таблицы не пересчитаны.
 
 # PHASE8 — Branch short-span C1e9 @25/50/100
@@ -81,7 +84,7 @@ Cold Train `NNeuronTimeLearnerBranch` на сжатых спанах (pack A gen
 
 **Repro cold (2026-09):** canonical = **soft-cold** (param L/TipR + links→tip-1; **не** strip Model). Post-train: full `phase8_tiprmin_gate` prepare (`patch_tip_exc_r`). Inject `ResetToUntrainedState=1` if tag missing on Done clone. Stop Train on `Need=0`. See [`_repro/REPRO_COLD_INVESTIGATION.md`](../_repro/REPRO_COLD_INVESTIGATION.md).
 
-**PHASE12 Wave 1 (done 8/9):** cold×2 packA roots via [`../scripts/phase12_validate.py`](../scripts/phase12_validate.py); статусы в [`../PHASE12_VALIDATION.md`](../PHASE12_VALIDATION.md). span25 gen = `VALIDATED` (`REPRO_OK_EXACT` stamp). span100 gen = `done_tipr` (не TipR@Rmin). Wave 2a = B/C matrix-only clones **done** (16 VALIDATED_CLONE; nextseg100 B/C DEFERRED_PARENT_FAIL). Wave 2b = br480 soft-cold **FAIL**×3 (Need≠0 within 4×`-t`600; gold kept — historical tiprmin registry intact).
+**PHASE12 Wave 1 (done 8/9):** cold×2 packA roots via [`../scripts/phase12_validate.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/e0036af9665e0b5250a1ef0f0944a3adca61156f/Configs/SpikeSamples/StructTrain/scripts/phase12_validate.py); статусы в [`../PHASE12_VALIDATION.md`](../PHASE12_VALIDATION.md). span25 gen = `VALIDATED` (`REPRO_OK_EXACT` stamp). span100 gen = `done_tipr` (не TipR@Rmin). Wave 2a = B/C matrix-only clones **done** (16 VALIDATED_CLONE; nextseg100 B/C DEFERRED_PARENT_FAIL). Wave 2b = br480 soft-cold **FAIL**×3 (Need≠0 within 4×`-t`600; gold kept — historical tiprmin registry intact).
 
 **PHASE12 Wave6:** nextseg100 + br480 soft/strip L-stuck probes → ARTIFACT_KEEP; proposals [`../QUALITY_BACKLOG_PROPOSALS.md`](../QUALITY_BACKLOG_PROPOSALS.md) §D–E.
 

@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Историческая процедура PSI. Скрипты этого каталога удалены из текущего дерева при рефакторинге TimeLearner; их исходники доступны в Bin commit `525aafbafe72679b40332eeb7704a922c3c72eee`, прежний путь `Configs/SpikeSamples/StructTrain/SelectivityPresynapticInhib/scripts/`. Полный перечень и SHA — в корневом `Docs/StructTrain/TimeLearner/script_migration.json`; подробности — `PsiToolRetirement.ru.md` рядом с ним. Команды ниже относятся к исходному протоколу, не являются текущими инструкциями запуска. Конфиги, измерения и исходное тело отчёта сохранены; расширение допуска для получения Done не подтверждает сходимость при исходном допуске. Новые задания выполняются через корневой `Scripts/StructTrain/TimeLearner`.
 
 # PSI k-sweep — отчёт
@@ -55,7 +58,7 @@ EXP00–06 **не затирались** при setup EXP07–15.
 
 ### 2.4. Конфиги
 
-Скрипт [`scripts/setup_k_sweep.sh`](scripts/setup_k_sweep.sh) создаёт только новые EXP (не трогает EXP00–06).  
+Скрипт [`scripts/setup_k_sweep.sh`](https://github.com/aicommunity/Nmsdk-Bin/blob/525aafbafe72679b40332eeb7704a922c3c72eee/Configs/SpikeSamples/StructTrain/SelectivityPresynapticInhib/scripts/setup_k_sweep.sh) создаёт только новые EXP (не трогает EXP00–06).\
 `setup_experiments.sh` **не** вызывался.  
 Перед cold-train: `prepare_gui_psi_train.py` + patch `NeuronClassName` в **Parameters и Model** (грязный `TimeNeuronTimeLearner` / `MaxCalculationModelTime=0` иначе даёт ложный «не сошлось» / `amp=0`).
 

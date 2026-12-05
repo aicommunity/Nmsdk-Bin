@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Историческая процедура PSI. Скрипты этого каталога удалены из текущего дерева при рефакторинге TimeLearner; их исходники доступны в Bin commit `525aafbafe72679b40332eeb7704a922c3c72eee`, прежний путь `Configs/SpikeSamples/StructTrain/SelectivityPresynapticInhib/scripts/`. Полный перечень и SHA — в корневом `Docs/StructTrain/TimeLearner/script_migration.json`; подробности — `PsiToolRetirement.ru.md` рядом с ним. Команды ниже относятся к исходному протоколу, не являются текущими инструкциями запуска. Конфиги, измерения и исходное тело отчёта сохранены; расширение допуска для получения Done не подтверждает сходимость при исходном допуске. Новые задания выполняются через корневой `Scripts/StructTrain/TimeLearner`.
 
 # SelectivityPresynapticInhib — Auto LTZ Threshold Report
@@ -89,7 +92,7 @@ Manual sweep на тех же весах: thr ∈ {0.0125, 0.0130, 0.0135, 0.014
 
 ## 4b. EXP02 gui_autothr (follow-up)
 
-Скрипт [`scripts/setup_gui_autothr_exp02.sh`](scripts/setup_gui_autothr_exp02.sh): копия GUI-весов EXP02 + `AutoCalibrateFixedLTZThreshold=1`, без cold reset.
+Скрипт [`scripts/setup_gui_autothr_exp02.sh`](https://github.com/aicommunity/Nmsdk-Bin/blob/525aafbafe72679b40332eeb7704a922c3c72eee/Configs/SpikeSamples/StructTrain/SelectivityPresynapticInhib/scripts/setup_gui_autothr_exp02.sh): копия GUI-весов EXP02 + `AutoCalibrateFixedLTZThreshold=1`, без cold reset.
 
 | Прогон | `-t` sim | iter | Done | Calibrated thr | Test |
 |--------|---------:|-----:|:----:|---------------:|:----:|

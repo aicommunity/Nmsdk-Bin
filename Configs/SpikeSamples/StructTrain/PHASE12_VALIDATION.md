@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Обновление05.12.2026: команды исторических кампаний ниже сохранены как описание исходного протокола. Удалённые исполняемые исходники доступны в Git Bin `20c044f86286f101f344d3c42b78b6558f105508` по прежним путям; это снимок для извлечения, а не утверждение о коде конкретного прогона. Новые TimeLearner-опыты запускаются из корневого `Scripts/StructTrain/TimeLearner`. Исходные результаты и числовые таблицы не пересчитаны.
 
 # PHASE12 — validation manifest (source of truth)
@@ -5,7 +8,7 @@
 **Уточнение аудита 2026-09-22:** таблицы ниже — исторические результаты при указанных pins и gate. Они не доказывают held-out качество текущего HEAD. Каталог PHASE12 содержит 12 VALIDATED (включая две LtzCal-копии) и 20 VALIDATED_CLONE, а не 32 независимых cold-обучения. Известны дефекты окон, strict/last-pulse и inference-mid. [Разбор и актуальный контракт](AUDIT_2026-09-22.md).
 
 
-Живой реестр статусов cold-replay / clone / artifact. Канон и tooling: [`scripts/phase12_validate.py`](scripts/phase12_validate.py), soft-cold harness [`_repro/README.md`](_repro/README.md).  
+Живой реестр статусов cold-replay / clone / artifact. Канон и tooling: [`scripts/phase12_validate.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/e0036af9665e0b5250a1ef0f0944a3adca61156f/Configs/SpikeSamples/StructTrain/scripts/phase12_validate.py), soft-cold harness [`_repro/README.md`](_repro/README.md).\
 **Карта надёжности (подходы / параметры / размер паттерна):** [`RELIABILITY_MAP.ru.md`](RELIABILITY_MAP.ru.md) · [`RELIABILITY_MAP.md`](RELIABILITY_MAP.md).
 
 **Срез:** 2026-09-16 · PulseLib pin `780ffc7` · Wave 1 = Branch short packA roots.

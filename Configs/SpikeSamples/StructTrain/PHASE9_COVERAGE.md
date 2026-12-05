@@ -1,3 +1,6 @@
+> Исторический документ. Архивные ссылки служат для извлечения удалённых файлов.
+> Версия исходного опыта и его выводы сохраняются в описании ниже.
+
 > Обновление05.12.2026: команды исторических кампаний ниже сохранены как описание исходного протокола. Удалённые исполняемые исходники доступны в Git Bin `20c044f86286f101f344d3c42b78b6558f105508` по прежним путям; это снимок для извлечения, а не утверждение о коде конкретного прогона. Новые TimeLearner-опыты запускаются из корневого `Scripts/StructTrain/TimeLearner`. Исходные результаты и числовые таблицы не пересчитаны.
 
 # PHASE9 — coverage journal
@@ -53,7 +56,7 @@ MatrixData sha256 A≡B≡C на каждом span (25/`9d50a7ab1d2a`, 50/`4757f
 
 ## P2 matrix (status)
 
-Helper: [`SelectivityAsymRm/scripts/phase9_preinh_bc_gate.py`](SelectivityAsymRm/scripts/phase9_preinh_bc_gate.py). Old `*_preinh` FAIL kept.
+Helper: [`SelectivityAsymRm/scripts/phase9_preinh_bc_gate.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/e0036af9665e0b5250a1ef0f0944a3adca61156f/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/phase9_preinh_bc_gate.py). Old `*_preinh` FAIL kept.
 
 | EXP | Status | thr |
 |-----|--------|-----|
@@ -88,7 +91,7 @@ Cold Train C1e9 + NextSeg=1; Test shell from packA gen + neuron overlay (full `p
 ## Ссылки
 
 - Helper Branch: [`SelectivityBranch/scripts/phase8_tiprmin_gate.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/SelectivityBranch/scripts/phase8_tiprmin_gate.py)
-- AsymRm clone: [`SelectivityAsymRm/scripts/clone_asymrm_exp.sh`](SelectivityAsymRm/scripts/clone_asymrm_exp.sh)
+- AsymRm clone: [`SelectivityAsymRm/scripts/clone_asymrm_exp.sh`](https://github.com/aicommunity/Nmsdk-Bin/blob/34387285116ee96bb09f99cb2ee95881fd3b9e0a/Configs/SpikeSamples/StructTrain/SelectivityAsymRm/scripts/clone_asymrm_exp.sh)
 - PHASE8 эталон: [`SelectivityBranch/PHASE8_SHORTSPAN.md`](SelectivityBranch/PHASE8_SHORTSPAN.md)
 
 ## P4 quality notes
