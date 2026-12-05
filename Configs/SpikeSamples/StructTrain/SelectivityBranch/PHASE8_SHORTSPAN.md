@@ -1,3 +1,5 @@
+> Обновление05.12.2026: команды исторических кампаний ниже сохранены как описание исходного протокола. Удалённые исполняемые исходники доступны в Git Bin `20c044f86286f101f344d3c42b78b6558f105508` по прежним путям; это снимок для извлечения, а не утверждение о коде конкретного прогона. Новые TimeLearner-опыты запускаются из корневого `Scripts/StructTrain/TimeLearner`. Исходные результаты и числовые таблицы не пересчитаны.
+
 # PHASE8 — Branch short-span C1e9 @25/50/100
 
 Cold Train `NNeuronTimeLearnerBranch` на сжатых спанах (pack A gen + preinh) с рецептом PHASE5/7: C1e9 + TipR@Rmin + mid thr по **`soma_amp_sum`**.
@@ -35,7 +37,7 @@ Cold Train `NNeuronTimeLearnerBranch` на сжатых спанах (pack A gen
 - Train: `NeedTrain=0`, L=`13 11 7 1` (не ждать Ideal TipR / amp-Done).
 - Test hygiene: **overlay Train `<Neuron>`** в Test (шаблон Branch держит tips `85/46/25/1`); Generator → `Dendrite1_{13,11,7,1}`; TipR@Rmin property + tip Exc R; Parameters Matrix/Classes из AsymRm packA @25; Model DatasetMatrix 1-sample; Learner SB Params=`0` / Model=`1`, Neuron SB=`2`.
 - Mid из `soma_amp_sum` при silent thr=1.0; gap мал (~1.2e-4) но mid режет foils.
-- Helper: [`scripts/phase8_tiprmin_gate.py`](scripts/phase8_tiprmin_gate.py).
+- Helper: [`scripts/phase8_tiprmin_gate.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/SelectivityBranch/scripts/phase8_tiprmin_gate.py).
 
 ## S2 notes (span50/100 gen)
 

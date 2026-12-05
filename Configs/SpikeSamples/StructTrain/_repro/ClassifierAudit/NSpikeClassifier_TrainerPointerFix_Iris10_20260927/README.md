@@ -1,3 +1,5 @@
+> Обновление05.12.2026: команды исторических кампаний ниже сохранены как описание исходного протокола. Удалённые исполняемые исходники доступны в Git Bin `20c044f86286f101f344d3c42b78b6558f105508` по прежним путям; это снимок для извлечения, а не утверждение о коде конкретного прогона. Новые TimeLearner-опыты запускаются из корневого `Scripts/StructTrain/TimeLearner`. Исходные результаты и числовые таблицы не пересчитаны.
+
 # Iris end-to-end training and recognition replay
 
 Fresh clone from SpikeIrisClassifier_PostTrainerInitFix_240_20260927_Seed. The three training prototypes remain in `TrainingPatterns`; after the three `NNeuronTrainer` instances finish, `NSpikeClassifier` reads the ten normalized test patterns in `input_data.txt`. Training mode and neuron parameters are unchanged. Recognition runs in the same process because runtime snapshots are not guaranteed to be resumable.

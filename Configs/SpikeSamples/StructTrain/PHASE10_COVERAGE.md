@@ -1,3 +1,5 @@
+> Обновление05.12.2026: команды исторических кампаний ниже сохранены как описание исходного протокола. Удалённые исполняемые исходники доступны в Git Bin `20c044f86286f101f344d3c42b78b6558f105508` по прежним путям; это снимок для извлечения, а не утверждение о коде конкретного прогона. Новые TimeLearner-опыты запускаются из корневого `Scripts/StructTrain/TimeLearner`. Исходные результаты и числовые таблицы не пересчитаны.
+
 # PHASE10 — coverage journal
 
 Журнал после PHASE9 tails. Числа `ok_audit` в этой сводке рассчитаны 2026-09-15 по тогдашней версии gate. С 2026-09-23 `ok_audit_v2` требует `fa_strict=0`, поэтому исторические partial_FA 4–6/8 не являются текущим строгим PASS без пересчёта. См. [аудит исторических 4/8–6/8](../../../../Docs/Audit/TimeLearner-2026-09-26-review/DETECTION_GATE_HISTORICAL_AUDIT_2026-10-17.ru.md).
@@ -18,7 +20,7 @@
 
 ## S0 disk prep
 
-- Script: [`scripts/pack_statistic_logs.py`](scripts/pack_statistic_logs.py)
+- Script: [`scripts/pack_statistic_logs.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/scripts/pack_statistic_logs.py)
 - Archive: [`archives/statisticlog_20260914T161650Z/`](archives/statisticlog_20260914T161650Z/) (MANIFEST 111 ok)
 - Avail `/`: **142G → 308G**; StructTrain **201G → 35G**
 - SelectivityLog / ltz_sweep **not** packed

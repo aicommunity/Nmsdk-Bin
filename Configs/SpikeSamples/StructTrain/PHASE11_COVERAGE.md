@@ -1,3 +1,5 @@
+> Обновление05.12.2026: команды исторических кампаний ниже сохранены как описание исходного протокола. Удалённые исполняемые исходники доступны в Git Bin `20c044f86286f101f344d3c42b78b6558f105508` по прежним путям; это снимок для извлечения, а не утверждение о коде конкретного прогона. Новые TimeLearner-опыты запускаются из корневого `Scripts/StructTrain/TimeLearner`. Исходные результаты и числовые таблицы не пересчитаны.
+
 # PHASE11 — re-audit coverage journal
 
 Повторный аудит TimeLearner + Branch после PHASE10. Критерии кода **не** меняются (`ok_audit`).  
@@ -26,7 +28,7 @@
 | R1 after gates | 302G | — | PSI/PhaseA/FR/foil6 Test reruns |
 | R1 pack `statisticlog_20260915T082250Z` | 302G | 306G | 35× StatisticLog ≥100M ok; StructTrain ~35G |
 
-Script: [`scripts/pack_statistic_logs.py`](scripts/pack_statistic_logs.py).  
+Script: [`scripts/pack_statistic_logs.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/scripts/pack_statistic_logs.py).
 Archives: [`archives/statisticlog_20260915T074209Z/`](archives/statisticlog_20260915T074209Z/) (RD), [`archives/statisticlog_20260915T082250Z/`](archives/statisticlog_20260915T082250Z/) (R1), [`archives/statisticlog_20260915T103702Z/`](archives/statisticlog_20260915T103702Z/) (R2.3).  
 S0 prior: [`archives/statisticlog_20260914T161650Z/`](archives/statisticlog_20260914T161650Z/).
 

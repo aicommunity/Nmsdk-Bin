@@ -1,3 +1,5 @@
+> Обновление05.12.2026: команды исторических кампаний ниже сохранены как описание исходного протокола. Удалённые исполняемые исходники доступны в Git Bin `20c044f86286f101f344d3c42b78b6558f105508` по прежним путям; это снимок для извлечения, а не утверждение о коде конкретного прогона. Новые TimeLearner-опыты запускаются из корневого `Scripts/StructTrain/TimeLearner`. Исходные результаты и числовые таблицы не пересчитаны.
+
 # Глубокий анализ структурного обучения на коротких временных интервалах
 
 > Исторический анализ сохранённой кампании. Приведённые ниже критерии,
@@ -386,7 +388,7 @@ flowchart TD
 
 ### Дополнительно
 
-- [`SelectivityLtzCalibrate/scripts/analyze_separability.py`](scripts/analyze_separability.py)
+- [`SelectivityLtzCalibrate/scripts/analyze_separability.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/SelectivityLtzCalibrate/scripts/analyze_separability.py)
 
 ---
 

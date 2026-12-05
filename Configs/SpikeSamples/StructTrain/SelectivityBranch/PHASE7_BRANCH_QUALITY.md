@@ -1,3 +1,5 @@
+> Обновление05.12.2026: команды исторических кампаний ниже сохранены как описание исходного протокола. Удалённые исполняемые исходники доступны в Git Bin `20c044f86286f101f344d3c42b78b6558f105508` по прежним путям; это снимок для извлечения, а не утверждение о коде конкретного прогона. Новые TimeLearner-опыты запускаются из корневого `Scripts/StructTrain/TimeLearner`. Исходные результаты и числовые таблицы не пересчитаны.
+
 > Historical document: Phase9/Phase10 br480 Python retry launchers have been retired. Retrieve their exact source from Nmsdk-Bin commit `4af17aa240a7da0e30655a62c07cc4832e7253b9` under `Configs/SpikeSamples/StructTrain/SelectivityBranch/scripts/`. See root `Docs/StructTrain/TimeLearner/BranchRetryRetirement.ru.md` and its migration manifest. Commands below describe the historical campaign; no executable wrapper remains. Original observations and criteria are preserved and are not promoted to the current verdict.
 
 # PHASE7 — Branch trainer quality
@@ -28,7 +30,7 @@ Reference: [`../CAMPAIGN_REPORT_2026-08_09.md`](../CAMPAIGN_REPORT_2026-08_09.md
 
 Delta vs audit 2026-09-10: **канон trio без изменений** (demote confirmed). FastSpan после починки Class: честный **fire_all/per_stim**. CSV: `results_pre_recalc_20260913.csv` / `results_pre_fix.csv`.
 
-`rg BranchBranch` → **0**. Скрипт [`../SelectivityLtzCalibrate/scripts/patch_test_model_branch.py`](../SelectivityLtzCalibrate/scripts/patch_test_model_branch.py) — idempotent + repair.
+`rg BranchBranch` → **0**. Скрипт [`../SelectivityLtzCalibrate/scripts/patch_test_model_branch.py`](https://github.com/aicommunity/Nmsdk-Bin/blob/20c044f86286f101f344d3c42b78b6558f105508/Configs/SpikeSamples/StructTrain/SelectivityLtzCalibrate/scripts/patch_test_model_branch.py) — idempotent + repair.
 
 ## Wave 1 — диагноз @480 (клоны)
 
