@@ -1,0 +1,108 @@
+{
+  "kind": "axone_interleaved_training_source_protocol",
+  "schema_version": 1,
+  "protocol_id": "P8-interleaved-training-source-v1",
+  "runtime_execution_allowed": false,
+  "physical_tests_declared": [
+    "AxoneArborInterleavedTrainingCheck.OneManagedRecipientReachesTheFreshPassiveBarrier",
+    "AxoneArborInterleavedTrainingCheck.TwoManagedRecipientsUseTheirDifferentCompletePackets",
+    "AxoneArborInterleavedTrainingCheck.FourManagedRecipientsKeepEveryOriginalReferenceFamily",
+    "AxoneArborInterleavedTrainingCheck.EightManagedRecipientsRetainOnePhysicalArbor",
+    "AxoneArborInterleavedTrainingCheck.SixteenManagedRecipientsKeepTheirOriginalBudgets",
+    "AxoneArborInterleavedTrainingCheck.OneLocalRecipientUsesRealTeacherFeedback",
+    "AxoneArborInterleavedTrainingCheck.TwoLocalRecipientsAlternateDifferentWholePackets",
+    "AxoneArborInterleavedTrainingCheck.FourLocalRecipientsKeepTheirFractionalState",
+    "AxoneArborInterleavedTrainingCheck.EightLocalRecipientsReachJointPassiveReadout",
+    "AxoneArborInterleavedTrainingCheck.SixteenLocalRecipientsRetainAllPhysicalReceivers",
+    "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster",
+    "AxoneArborInterleavedTrainingCheck.ManagedAndLocalAlgorithmsShareOneClosedStepSchedule",
+    "AxoneArborInterleavedTrainingCheck.ActualNsBankWritesAreValidatedBeforeTheLocalPeerResumes",
+    "AxoneArborInterleavedTrainingCheck.ActualRsBankWritesAreValidatedBeforeTheLocalPeerResumes",
+    "AxoneArborInterleavedTrainingCheck.APreparedOrOpenTrainingWindowCannotCrossTheFinalBarrier",
+    "AxoneArborInterleavedTrainingCheck.PartialInterruptionKeepsTheActualPhysicsAndClosesOwnHelpers",
+    "AxoneArborInterleavedTrainingCheck.DuplicateAndUnknownReceiverPlansFailBeforeMutation",
+    "AxoneArborInterleavedTrainingCheck.AForeignMatrixWriteCannotBeAdmittedAsAnOwnedPacketSelection",
+    "AxoneArborInterleavedTrainingCheck.AForeignUnselectedReceiverEditIsRejectedBetweenWindows",
+    "AxoneArborInterleavedTrainingCheck.TheJointBarrierRejectsAReceiverChangeAfterTrainingHelpersAreRemoved"
+  ],
+  "prior_physical_tests_required": 175,
+  "full_next_physical_tests_required": 195,
+  "actual_translation_units_syntax_required": 6,
+  "source_records": [
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxonePeerContinuation.h",
+      "canonical_lf_bytes": 1966,
+      "canonical_lf_sha256": "ea3a93728d6e32dcbdced8bfa5b9f91eb33c61c26c7a12f32294894200aa4936"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneManagedTraining.cpp",
+      "canonical_lf_bytes": 24052,
+      "canonical_lf_sha256": "1c347e3a3e18cf1812dfb1ed2dc97fc3900520b820616b0ba203d2b884afa8ed"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneLocalTraining.cpp",
+      "canonical_lf_bytes": 35789,
+      "canonical_lf_sha256": "5b968546e5c2f7978705fdca70e9d49715b595be9d014402f2a814762985f5b9"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborTrainingBinding.h",
+      "canonical_lf_bytes": 5581,
+      "canonical_lf_sha256": "98b999ccc909907a1b9b1edd5db1bd1970bed20a988fd51fa7fcab7cbeb93712"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborTrainingBinding.cpp",
+      "canonical_lf_bytes": 56758,
+      "canonical_lf_sha256": "cc13ca7c99f3afab899facb192335752b3597b6da020313f07dfc925fc3e9161"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborInterleavedTraining.h",
+      "canonical_lf_bytes": 2749,
+      "canonical_lf_sha256": "fb8d432bbe09d70e02568c22a5b9be6e080fc54b1311a8044c06ac8869593cf2"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborInterleavedTraining.cpp",
+      "canonical_lf_bytes": 22018,
+      "canonical_lf_sha256": "8e07166021eff334c32ded1b79eb602fb1cc889658ea24a000cabc62eabd961e"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.cpp",
+      "canonical_lf_bytes": 55276,
+      "canonical_lf_sha256": "c60d8b34e906fe353f4e9e8c078872a4b517b7759243ec3eab21b79da68769d2"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp",
+      "canonical_lf_bytes": 115392,
+      "canonical_lf_sha256": "4befee9f9ba00c1db419a98c3f23a3b2794b2950b63ed3db1dd45ce747f18a1b"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneArborInterleavedTrainingChecks.inc",
+      "canonical_lf_bytes": 13821,
+      "canonical_lf_sha256": "f16fa7bb2ef98ca519d558a0a39f34585dd37b09513942faa4eba229645fb2ef"
+    }
+  ],
+  "source_generator": "NDatasetMatrix with ordinary NPulseGeneratorTransit",
+  "packet_scope": "Whole complete packet on every path; declared MatrixData changes only between closed steps",
+  "original_reference_barrier_required": true,
+  "fresh_joint_pattern_barrier_required": true,
+  "independent_Cal_Test_required": true,
+  "engineering_fixture_pulses": 2,
+  "engineering_fixture_frequency_hz": 2000,
+  "scientific_pulses_required": 4,
+  "scientific_spans_ms_required": [
+    25,
+    50,
+    100,
+    200,
+    480
+  ],
+  "receiver_counts_required": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "shared_plasticity_implemented": false,
+  "full_P8_completed": false,
+  "models_executed_by_protocol": false
+}
