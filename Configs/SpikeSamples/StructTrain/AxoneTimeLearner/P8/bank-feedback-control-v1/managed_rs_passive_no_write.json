@@ -1,0 +1,85 @@
+{
+  "kind": "axone_bank_feedback_engineering_condition",
+  "schema_version": 1,
+  "condition_id": "managed_rs_passive_no_write",
+  "source_root_commit": "d6856b6892b4a0690b230b39e2d1deb26fa050c0",
+  "runtime_execution_allowed": false,
+  "engineering_only": true,
+  "scientific_M4_replacement": false,
+  "native_test_id": "AxonePrivateMutationManagedCheck.PassiveRsExactDoesNotInventAReceivingBankMutation",
+  "family": "managed",
+  "normalization": "TipResistance",
+  "control": "passive_no_write",
+  "source": {
+    "class": "NPulseGeneratorTransit",
+    "dataset": "NDatasetMatrix",
+    "frequency_hz": 2000,
+    "source_isi_s": [
+      0.01,
+      0.08
+    ],
+    "expected_source_ticks": [
+      20,
+      180
+    ],
+    "amplitude": 1,
+    "pulse_length_s": 0.001,
+    "state_generation": 2,
+    "dataset_delay_s": 2,
+    "loop_samples": false,
+    "advance_sample_after_burst": false,
+    "frequency_deviation": 0,
+    "use_transit_signal": false,
+    "use_pattern_output": false,
+    "whole_packet_on_every_path": true
+  },
+  "actor": {
+    "receiver_ordinal": 0,
+    "threshold_v": 1.0,
+    "feedback_gain": 2,
+    "receiving_capacity_f": 1E-09,
+    "initial_synapses_per_bank": 1,
+    "initial_synapse_resistance_ohm": 86000000.0,
+    "short_cable_length": 1,
+    "path_count": 2,
+    "terminal_nodes": 3,
+    "initial_internode_delay_s": 0.002,
+    "fixed_reference": "last",
+    "amplitude_target": "CapturedPerInput"
+  },
+  "cohort": {
+    "receivers": 1,
+    "peer_threshold_v": 1.0,
+    "peer_training": "absent",
+    "managed_maximum_presentations": 64,
+    "peer_maximum_presentations": 0,
+    "peer_local_learning_presentations": 0
+  },
+  "measurement": {
+    "end_tick": 600,
+    "samples_per_window": 601,
+    "sync_tolerance_s": 0.001,
+    "amplitude_absolute_tolerance_v": 0.0,
+    "amplitude_relative_tolerance": 0.0,
+    "maximum_delay_ticks": 1200,
+    "maximum_synapses": 128,
+    "minimum_resistance_ohm": 8600000.0,
+    "maximum_resistance_ohm": 860000000.0
+  },
+  "expected": {
+    "receiving_bank_write_required": false,
+    "actual_actor_feedback_required": false,
+    "measured_amplitude_error_required": false,
+    "managed_Exact_required": true,
+    "preserve_peer_references_and_history": false,
+    "fresh_joint_readout_required": false,
+    "full_P8_accepted": false
+  },
+  "resources": {
+    "admitted": false,
+    "maximum_wall_seconds": 86400,
+    "maximum_memory_bytes": 8589934592,
+    "maximum_output_bytes": 8589934592,
+    "native_slot_required": true
+  }
+}
