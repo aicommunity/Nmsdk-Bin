@@ -1,0 +1,169 @@
+{
+  "effective_training_contract": {
+    "all_banks_receive_each_training_packet": false,
+    "amplitude_target_policy": "fresh_initial_composite_reference",
+    "branch_overlay": "selected_physical_bank_only_with_exact_restoration",
+    "cal_or_test_used_for_training": false,
+    "candidate_window_policy": "declared-native-envelope-window-v2",
+    "controlled_learning_contrast_requires_separate_reference_and_wave_matching": true,
+    "input_traversal": "sequential",
+    "invalid_window_policy": "advance_rejected_candidate_window",
+    "nominal_and_cal_test_graph_receives_full_packet": true,
+    "only_target_presented": false,
+    "pure_carrier_contrast_eligible": false,
+    "reference_window_policy": "source_onset_minus_1ms_plus_60ms",
+    "supersedes_unexecuted_v1_training_flags": true,
+    "target_and_declared_omit_one_only": true
+  },
+  "evaluation": {
+    "calibration_foils": 16,
+    "diagnostic_evaluation_after_failed_training": true,
+    "fresh_cold_target_replay_windows": 1,
+    "historical_windows": 8,
+    "maximum_calibration_presentations": 51,
+    "test_foil_windows": 256,
+    "test_target_windows": 1,
+    "threshold_frozen_before_test": true
+  },
+  "frequency_policy": {
+    "choose_before_calibration_and_test": true,
+    "cold_start_and_new_references": true,
+    "fallback_hz": 20000,
+    "id": "cold-2000-then-20000-v1",
+    "maximum_frequency_realizations": 2,
+    "preserve_physical_inputs_and_budgets": true,
+    "primary_hz": 2000
+  },
+  "id": "dtl2_branch_span50_c25pf_ns_hetero_s06_b2048_b",
+  "initial_mapping_measured_at_hz": 20000,
+  "initial_state": {
+    "branch_logical_input_aliases": true,
+    "desired_extra_delay_ticks": [
+      530,
+      440,
+      393,
+      0
+    ],
+    "initial_lt_threshold": 1.0,
+    "kind": "hetero_s06",
+    "measured_mapping": [
+      {
+        "axone_delay1_s": 0.0277,
+        "axone_delay1_ticks": 554,
+        "axone_nominal_extra_delay_s": 0.0257,
+        "axone_nominal_mapping_error_s": -0.0007999999999999986,
+        "axone_nominal_minus_measured_m1_s": 6.938893903907228e-18,
+        "desired_extra_delay_s": 0.0265,
+        "desired_extra_delay_ticks": 530,
+        "input_index": 0,
+        "measured_m1_extra_delay_s": 0.025699999999999994,
+        "measured_m1_point_id": "length128_c25pf",
+        "passive_attachment": 128,
+        "passive_mapping_error_s": -0.0008000000000000056
+      },
+      {
+        "axone_delay1_s": 0.0277,
+        "axone_delay1_ticks": 554,
+        "axone_nominal_extra_delay_s": 0.0257,
+        "axone_nominal_mapping_error_s": 0.003700000000000002,
+        "axone_nominal_minus_measured_m1_s": 6.938893903907228e-18,
+        "desired_extra_delay_s": 0.022,
+        "desired_extra_delay_ticks": 440,
+        "input_index": 1,
+        "measured_m1_extra_delay_s": 0.025699999999999994,
+        "measured_m1_point_id": "length128_c25pf",
+        "passive_attachment": 128,
+        "passive_mapping_error_s": 0.003699999999999995
+      },
+      {
+        "axone_delay1_s": 0.0277,
+        "axone_delay1_ticks": 554,
+        "axone_nominal_extra_delay_s": 0.0257,
+        "axone_nominal_mapping_error_s": 0.00605,
+        "axone_nominal_minus_measured_m1_s": 6.938893903907228e-18,
+        "desired_extra_delay_s": 0.01965,
+        "desired_extra_delay_ticks": 393,
+        "input_index": 2,
+        "measured_m1_extra_delay_s": 0.025699999999999994,
+        "measured_m1_point_id": "length128_c25pf",
+        "passive_attachment": 128,
+        "passive_mapping_error_s": 0.006049999999999993
+      },
+      {
+        "axone_delay1_s": 0.002,
+        "axone_delay1_ticks": 40,
+        "axone_nominal_extra_delay_s": 0.0,
+        "axone_nominal_mapping_error_s": 0.0,
+        "axone_nominal_minus_measured_m1_s": 0.0,
+        "desired_extra_delay_s": 0.0,
+        "desired_extra_delay_ticks": 0,
+        "input_index": 3,
+        "measured_m1_extra_delay_s": 0.0,
+        "measured_m1_point_id": "length1_c25pf",
+        "passive_attachment": 1,
+        "passive_mapping_error_s": 0.0
+      }
+    ],
+    "passive_attachments": [
+      128,
+      128,
+      128,
+      1
+    ],
+    "physical_receiving_banks": 2,
+    "resistance_ohm": 86000000.0,
+    "sampler": {
+      "algorithm": "splitmix64-unbiased-three-ticks-descending-v1",
+      "rng_draws": 3,
+      "seed_decimal": "4708598296149492518",
+      "seed_index": 6
+    },
+    "seed_index": 6,
+    "synapses_per_physical_bank": 1
+  },
+  "kind": "dendr_timelearner2_method_condition",
+  "measured_coarse_corpus_reference": null,
+  "method": "branch",
+  "models_executed": false,
+  "native_admission_reference": null,
+  "nominal_span_ms": 50,
+  "normalization": "ns",
+  "observation": {
+    "duration_s": 1.5,
+    "samples_by_frequency": {
+      "2000": 3001,
+      "20000": 30001
+    }
+  },
+  "receiver_capacity_f": 2.5e-11,
+  "runtime_binding": null,
+  "runtime_execution_allowed": false,
+  "schema_version": 1,
+  "scientific_result": null,
+  "source_case_id": "branch_span50_c25pf_ns_hetero_s06_b2048",
+  "source_input_fingerprint_sha256": "468e5c4155737445557b7d41206c738d56f6f13b9fc08b52f60d13553837e37f",
+  "source_input_record": {
+    "blob_sha1": "365dc30a3fb663066df76eba6c23d2ec49836c53",
+    "bytes": 5224,
+    "commit": "90488b88dd1d9a23ac490416fea2928bc72c3593",
+    "path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P4/main-matrix-inputs-v1/branch_span50_c25pf_ns_hetero_s06_b2048.json",
+    "repository": "git@github.com:aicommunity/Nmsdk-Bin.git",
+    "sha256": "e4b7a1e3945f230ca3ee6a0ca60a2c294270eb652b838b0eec7ac9a1d69dcabf",
+    "snapshot_path": "inputs/branch_span50_c25pf_ns_hetero_s06_b2048.json"
+  },
+  "training": {
+    "amplitude_absolute_tolerance": 1e-05,
+    "amplitude_relative_tolerance": 0.0,
+    "final_verification_repeats": 1,
+    "maximum_logical_probes_after_references": 337,
+    "maximum_passive_length": 512,
+    "maximum_search_logical_probes": 337,
+    "packets_per_composite_group": 6,
+    "physical_packet_limit": 2048,
+    "reference_logical_probes": 4,
+    "reserved_final_and_restore_presentations": 0,
+    "synchronization_tolerance_s": 0.0001,
+    "unused_physical_remainder": 2
+  },
+  "variant": "B"
+}
