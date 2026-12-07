@@ -1,0 +1,58 @@
+{
+  "kind": "axone_interleaved_startup_packets_source_protocol",
+  "schema_version": 1,
+  "runtime_execution_allowed": false,
+  "models_executed": false,
+  "full_P8_accepted": false,
+  "source_qualification_required": true,
+  "full_sdk_and_targeted_native_still_required": true,
+  "root_test_baseline": "4860e3b1db0ddcc8705e8ba00d5b626109b4389d",
+  "pulse_baseline_commit": "67de11685dbbdbf6da35a5507b976c165af7474a",
+  "pulse_source_commit": "20ba64b25c398c3c7c57d77d3eebcd8b6073463e",
+  "source": {
+    "dataset_class": "NDatasetMatrix",
+    "generator_class": "NPulseGeneratorTransit",
+    "one_generator": true,
+    "whole_packet_to_every_path": true,
+    "frequency_hz": 2000,
+    "source_isi_s_by_receiver": [[0.01, 0.08], [0.01, 0.07]],
+    "expected_source_ticks_by_receiver": [[20, 180], [20, 160]],
+    "M": 2,
+    "engineering_fixture_only": true
+  },
+  "startup": {
+    "select_declared_packet_before_each_begin_training": true,
+    "advance_model_clock": false,
+    "calculate_or_reset": false,
+    "requested_presentations": 0,
+    "actual_presentations": 0,
+    "completed_observations": 0,
+    "session_restarts": 0,
+    "foreign_packet_write_must_be_rejected": true,
+    "only_declared_matrix_data_may_change": true
+  },
+  "new_native_tests": [
+    "DifferentManagedPacketsAreSelectedBeforeSessionInitialization",
+    "DifferentLocalPacketsAreSelectedBeforeSessionInitialization",
+    "DifferentMixedPacketsAreSelectedBeforeSessionInitialization",
+    "AForeignPacketBeforeStartIsRejectedBeforeControllerAttachment"
+  ],
+  "targeted_existing_native_tests": [
+    "TwoManagedRecipientsUseTheirDifferentCompletePackets",
+    "TwoLocalRecipientsAlternateDifferentWholePackets",
+    "ManagedAndLocalAlgorithmsShareOneClosedStepSchedule",
+    "AForeignMatrixWriteCannotBeAdmittedAsAnOwnedPacketSelection"
+  ],
+  "fixture_suite": "AxoneArborInterleavedTrainingCheck",
+  "expected_interleaved_fixture_count": 24,
+  "source_syntax_units": [
+    "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborInterleavedTraining.cpp",
+    "Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp"
+  ],
+  "scientific_P8_not_replaced": {
+    "M": 4,
+    "spans_ms": [25, 50, 100, 200, 480],
+    "receivers": [1, 2, 4, 8, 16],
+    "independent_cal_test_required": true
+  }
+}
