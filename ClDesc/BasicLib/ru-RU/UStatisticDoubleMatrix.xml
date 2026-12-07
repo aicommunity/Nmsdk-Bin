@@ -3,6 +3,20 @@
 	<Header>статистика по double-матрицам (Rdk-BasicLib)</Header>
 	<Description>**Класс**: `UStatisticDoubleMatrix` — специализированный вариант `UStatisticMatrix&lt;double&gt;` для матриц с плавающей точкой. Собирает и сохраняет статистику по double‑матрицам (среднее, дисперсия, min/max и т.п.).</Description>
 	<Properties>
+		<RecordingFormat>
+			<Header>Формат записи</Header>
+			<Description>0 — прежний текстовый формат; 1 — nmrec-v1 с точным временем и binary64. SaveMode сохраняет прежний смысл текстовой раскладки. Для nmrec необходимы AverageMode=0, NumSkipSteps=0, TimeInterval=0 и выключенный ManualModeEnabled. Reset начинает новое наблюдение в том же запуске. Для штатного закрытия используется FinishRecording; ошибки доступны в RecordingState.</Description>
+			<Type>| ptPubParameter |</Type>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</RecordingFormat>
+		<RecordingState>
+			<Header>Состояние записи</Header>
+			<Description>legacy, recording, closed либо recording_invalid с причиной. Закрытие контейнера не доказывает полноту научного окна или успешное обучение.</Description>
+			<Type>| ptPubState |</Type>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>258</PropertyType>
+		</RecordingState>
 		<Activity>
 			<Header>Активность</Header>
 			<Description>Включает участие компонента в расчёте. При значении false шаг моделирования для узла пропускается.</Description>
