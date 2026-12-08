@@ -2,6 +2,7 @@
   "kind": "axone_retained_receiver_feedback_diagnosis_protocol",
   "schema_version": 1,
   "cases": ["ReceiverDrivenFeedbackNeedsNoTeacherRoster", "TwoLocalRecipientsAlternateDifferentWholePackets"],
+  "initial_delay_ticks": {"r1": [4, 4], "r2": [14, 4]},
   "limits": {"memory_bytes": 3221225472, "maximum_processes": 8, "maximum_wall_seconds": 900},
   "closed_records": {
     "seal_manifest": {"path": "E:/Nmsdk-AxoneTimeLearner-Data/Seals/readiness21-686-n14-01/manifest.json", "bytes": 271222, "sha256": "089559ba3af6f7904bacf8770763c53a40ec85733a5d9bc483840ea1fdd3dcf2"},
@@ -17,6 +18,7 @@
   "cal_or_test_performed": false,
   "original_21_may_be_repeated": false,
   "original_failed_assertion_may_be_promoted": false,
+  "first_reader_negative_must_be_preserved": "Attempt01 closed naturally with process_error1 after both case reads: its final comparison incorrectly required [4,4] for r2 as well. The original cases agree per receiver; r2 starts [14,4]. No model is repeated.",
   "full_P8_accepted": false,
   "required_next_control": "New explicitly declared active ReceiverActivity positive control, with physical receiving response, measured origin/delivery and causal delay update; separate passive ReceiverActivity zero-update control. No hidden teacher and no weakened somatic packet measurement."
 }
