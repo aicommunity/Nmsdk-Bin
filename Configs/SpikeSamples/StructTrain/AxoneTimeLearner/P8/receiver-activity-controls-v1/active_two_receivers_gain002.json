@@ -1,0 +1,94 @@
+{
+  "kind": "axone_receiver_activity_engineering_condition",
+  "schema_version": 1,
+  "condition_id": "active_two_receivers_gain002",
+  "native_test_id": "AxoneArborInterleavedTrainingCheck.TwoActiveReceiversKeepTheirOwnMeasuredFeedbackAndUpdates",
+  "receiver_count": 2,
+  "active_control": true,
+  "frequency_hz": 2000,
+  "window_end_tick": 600,
+  "samples_per_window": 601,
+  "source": {
+    "component": "NDatasetMatrix/NPulseGeneratorTransit",
+    "M": 2,
+    "one_generator_whole_packet_to_all_paths": true,
+    "targets": [
+      {
+        "receiver_id": "r1",
+        "isi_s": [
+          0.01,
+          0.08
+        ],
+        "expected_source_ticks": [
+          20,
+          180
+        ]
+      },
+      {
+        "receiver_id": "r2",
+        "isi_s": [
+          0.01,
+          0.07
+        ],
+        "expected_source_ticks": [
+          20,
+          160
+        ]
+      }
+    ]
+  },
+  "receiver": {
+    "threshold_model_units": 0.0035,
+    "feedback_gain": 0.02,
+    "feedback_gain_paths": [
+      "Dendrite1_1",
+      "Dendrite2_1",
+      "Soma1",
+      "Soma2"
+    ],
+    "actual_readback_required_before_training": true,
+    "potential_units": "arbitrary_model_units"
+  },
+  "local": {
+    "mode": "receiver_activity",
+    "teacher_added": false,
+    "feedback_delay_s": [
+      0.002,
+      0.002
+    ],
+    "trace_time_constant_s": 0.02,
+    "learning_rate_s": 0.005,
+    "desired_lead_s": 0.001,
+    "declared_feedback_latency_s": 0.002,
+    "learning_presentations": 2,
+    "maximum_presentations_per_receiver": 6,
+    "maximum_delay_ticks": 1200,
+    "last_path_fixed_reference": true,
+    "initial_delay_ticks": {
+      "r1": [
+        4,
+        4
+      ],
+      "r2": [
+        14,
+        4
+      ]
+    }
+  },
+  "requirements": {
+    "complete_source_packet": true,
+    "all_native_somatic_observations_valid": true,
+    "actual_feedback_origin_equals_own_physical_output": true,
+    "actual_delivered_events_equal_origin_count": true,
+    "teacher_roster_absent": true,
+    "local_journal_feedback_edges_required": true,
+    "nonzero_first_path_proposal_required": true,
+    "physical_delay_change_per_receiver_required": true,
+    "all_updates_exactly_zero_required": false,
+    "fresh_joint_readouts_required": true,
+    "exact_training_required": false,
+    "classification_evaluated": false,
+    "full_P8_accepted": false
+  },
+  "models_executed": false
+}
