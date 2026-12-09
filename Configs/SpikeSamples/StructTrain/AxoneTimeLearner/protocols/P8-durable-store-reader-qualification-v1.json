@@ -1,0 +1,48 @@
+{
+  "kind": "axone_durable_store_reader_qualification",
+  "schema_version": 1,
+  "expected_tests": 22,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "actual_native_reading_allowed": false,
+  "automatic_native_retry_allowed": false,
+  "full_P8_accepted": false,
+  "compiled_source_records": [
+    {
+      "repository_path": "Libraries/Nmsdk-PulseLib",
+      "commit": "d49712ed16573205f2a53e7b7af88312f5d8dd46",
+      "workspace_path": "Core/TimeLearner/AxoneArborObservationStore.cpp",
+      "bytes": 21040,
+      "sha256": "e2e4c3ac9ddd12d4f9a045ec8d7d26d763e254a400e47308228401fbcd46e837"
+    },
+    {
+      "repository_path": "Libraries/Nmsdk-PulseLib",
+      "commit": "d49712ed16573205f2a53e7b7af88312f5d8dd46",
+      "workspace_path": "Core/TimeLearner/AxoneArborRecognitionCapture.cpp",
+      "bytes": 12551,
+      "sha256": "2c0102c023b7e0fac7335755c141d7e5c8c82d853313ccfd03a1ec8d9c413c23"
+    }
+  ],
+  "limits": {
+    "memory_bytes": 536870912,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 900
+  },
+  "scope": [
+    "bounded_qcompress_and_strict_json",
+    "all_window_file_hashes_and_roster",
+    "independently_declared_requests",
+    "all_complete_native_frames",
+    "tree_receiver_frequency_revision_binding",
+    "partial_capture_retained_without_calibration",
+    "corrupt_cold_copies_rejected"
+  ],
+  "unattested": [
+    "live_physical_ownership",
+    "declaration_call_order",
+    "full_terminal_waveforms",
+    "full_physical_neuron_waveforms",
+    "classification",
+    "full_P8"
+  ]
+}
