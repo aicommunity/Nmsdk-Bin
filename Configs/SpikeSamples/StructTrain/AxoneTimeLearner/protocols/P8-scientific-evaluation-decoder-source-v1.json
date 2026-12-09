@@ -1,0 +1,47 @@
+{
+  "kind": "axone_arbor_evaluation_strict_decoder_source",
+  "schema_version": 1,
+  "source_only": true,
+  "compiler_executed": false,
+  "runtime_execution_allowed": false,
+  "models_executed": false,
+  "scientific_P8_accepted": false,
+  "full_P8_accepted": false,
+  "request_kind": "axone_arbor_independent_evaluation_request",
+  "request_schema_version": 1,
+  "request_fields": [
+    "kind",
+    "schema_version",
+    "run_id",
+    "frequency_hz",
+    "phase",
+    "first_ordinal",
+    "targets",
+    "trials",
+    "calibration_foils",
+    "test_foil_sample_ids",
+    "recipients",
+    "freeze",
+    "limits"
+  ],
+  "required_test_ids": [
+    "AxoneArborEvaluationDecoder.PreservesM4BitsAndPrimaryProjection",
+    "AxoneArborEvaluationDecoder.RejectsUnknownAndMissingFields",
+    "AxoneArborEvaluationDecoder.RejectsUnfinishedCalAndWrongThresholdType",
+    "AxoneArborEvaluationDecoder.RejectsUnknownPhaseAndSeveralColdWindows",
+    "AxoneArborEvaluationDecoder.RejectsRenamedCalibrationPacket",
+    "AxoneArborEvaluationDecoder.RejectsMissingSinkAndFractionalLimits"
+  ],
+  "fixture_scope": "pure_M4_20000Hz_decoder_only_synthetic_ticks_no_physical_model",
+  "external_scientific_case_admission_still_required": true,
+  "real_export_and_Cal_records_still_required": true,
+  "input_panels_do_not_define_all_scientific_conditions": true,
+  "preserve_all_400_input_panels": true,
+  "source_files": [
+    "Core/TimeLearner/AxoneArborEvaluationDecoder.h",
+    "Core/TimeLearner/AxoneArborEvaluationDecoder.cpp",
+    "Tests/Integration/Libraries/Test_PulseLib_AxoneArborEvaluationDecoder.cpp"
+  ],
+  "limits_are_request_inventory_not_OS_quotas": true,
+  "potential_units": "arbitrary_model_units"
+}
