@@ -1,0 +1,202 @@
+{
+  "M": 4,
+  "corpus": {
+    "bin_commit": "e3fffd3f3f25df3fa9905a8de16fc684dc3e96b0",
+    "record": {
+      "bytes": 157442,
+      "sha256": "5ff332532701ae6644b91a8b716cb06e21374350bdaebd0089ba5b5fb78a0da6"
+    },
+    "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span50_f20000.json"
+  },
+  "end_tick": 30000,
+  "frequency_hz": 20000,
+  "full_P8_accepted": false,
+  "id": "p8_training_inputs_span50_r01_cyclic_offset1_hetero_teacher_frozen",
+  "initial": "hetero",
+  "kind": "axone_p8_training_input_binding",
+  "method": "teacher_frozen",
+  "models_executed": false,
+  "outstanding_admission": [
+    "exact_physical_topology_and_all_bindings",
+    "actual_executor_and_window_writer",
+    "scalar_byte_file_count_reservation",
+    "full_scientific_scenario_matrix",
+    "real_model_export_joint_Cal_and_frozen_Test",
+    "independent_scientific_reader"
+  ],
+  "panel": {
+    "record": {
+      "bytes": 4034,
+      "sha256": "35f0e05c97346b81b83d6a8d4376ac6558efcc7f7cf65f8f1f1935acbe9a658b"
+    },
+    "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/common-input-panels-v1/p8_inputs_span50_r01_cyclic_offset1.json"
+  },
+  "physical_and_algorithm_parameters": {
+    "axon": {
+      "initial_internode_delay_s": 0.002,
+      "maximum_internode_delay_s": 0.6,
+      "node_channel_capacity_f": 2.5e-11,
+      "node_integration": true,
+      "node_stabilizer": true,
+      "node_threshold": 0.02,
+      "node_threshold_off": 0.0,
+      "node_time_constant_s": 0.00144,
+      "private_leaf": "NAxoneChainAndDelay",
+      "private_leaf_nodes": 3,
+      "private_paths": 4,
+      "shared_stem": "NAxoneChain",
+      "shared_stem_nodes": 1,
+      "source_packet_routing": "entire unchanged packet on every path"
+    },
+    "feedback_delay_s": 0.002,
+    "initial_delay_ticks": [
+      100,
+      140,
+      220,
+      40
+    ],
+    "learning_presentations": 120,
+    "maximum_delay_ticks": 12000,
+    "maximum_presentations": 128,
+    "normalization_changes_allowed": false,
+    "receiver_reference": {
+      "analysis_manifest_sha256": "a1fe7f6bcf26751b68ae5333d6840af89c91d7d7c7081f757c6d7d69e603c136",
+      "analysis_relative": "Experiments/common-conditions-full-89d084b1-01-kernel-analysis-01",
+      "archive_relative": "NativeChecks/common-conditions-full-89d084b1-01/native-gate/native/AxoneReceiverKernel/independent_c25pf/receiver-archive.json",
+      "archive_sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726",
+      "capacity_f": 2.5e-11,
+      "native_gate_relative": "NativeChecks/common-conditions-full-89d084b1-01",
+      "native_manifest_sha256": "3415e8d02df139c712c18cb7960ac1956aec7835d079dd96d6bd1abbe27937bd",
+      "neuron_class": "AxoneReceiverKernel_independent_c25pf_Neuron",
+      "short_cable_length": 1,
+      "soma_fwhm_s": 0.0016681288881611658,
+      "somas": 4,
+      "synchronization_tolerance_s": 0.0001,
+      "tolerance_rule": "max(2dt,0.05*measured_soma_FWHM)"
+    },
+    "receiving_bank_domain": {
+      "resistance_ohm": [
+        86000000.0
+      ],
+      "synapses": [
+        1
+      ]
+    },
+    "rule": {
+      "declared_feedback_latency_s": 0.002,
+      "desired_lead_s": 0.001,
+      "learning_rate_s": 0.005,
+      "trace_time_constant_s": 0.02
+    },
+    "source": {
+      "amplitude": 1.0,
+      "clock_calibration_and_test": "monotonic with explicit full reset",
+      "clock_train": "rewind before each window",
+      "dataset": "NDatasetMatrix",
+      "frequency_deviation": 0.0,
+      "generator": "NPulseGeneratorTransit",
+      "pulse_width_s": 0.001,
+      "repeat_delay_s": 2.0,
+      "state_generation": 2
+    },
+    "tolerances": {
+      "amplitude_absolute": 0.0,
+      "amplitude_relative": 0.01,
+      "sync_s": 0.0001
+    }
+  },
+  "prototype": {
+    "record": {
+      "bytes": 3867,
+      "sha256": "91c47aa70f44f103e56284febf83b0819edd9b26647a6b4c936e37bc55d56a24"
+    },
+    "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span50_hetero_teacher_frozen.json"
+  },
+  "receiver_count": 1,
+  "receiver_targets": [
+    {
+      "isi_binary64_be": [
+        "3f511114a5538c19",
+        "3f9999999999999a",
+        "3f9111134dba9df6",
+        "3f8111109e88c1b0"
+      ],
+      "learning_presentations": 120,
+      "local_feedback_enabled": true,
+      "maximum_presentations": 128,
+      "original_row": {
+        "expected_relative_ticks": [
+          0,
+          500,
+          834,
+          1000
+        ],
+        "expected_source_ticks": [
+          21,
+          521,
+          855,
+          1021
+        ],
+        "historical_isi_decimal_s": [
+          "0.00104167",
+          "0.025",
+          "0.0166667",
+          "0.00833333"
+        ],
+        "id": "matrix_1",
+        "isi_s": [
+          0.00104167,
+          0.025,
+          0.0166667,
+          0.00833333
+        ],
+        "role": "legacy_foil"
+      },
+      "plasticity_enabled": false,
+      "receiver_id": "R01",
+      "target_historical_index": 1,
+      "target_sample_id": "matrix_1",
+      "teacher_enabled": true,
+      "teacher_first_isi_binary64_be": "3fac6d3b280568dc",
+      "teacher_first_isi_s": 0.055520867
+    }
+  ],
+  "role": "rule_comparison",
+  "runtime_execution_allowed": false,
+  "scheduling": {
+    "budgets_are_per_receiver": true,
+    "extra_measurements_charged_to_same_budget": true,
+    "final_fresh_joint_readout_required": true,
+    "local_trace_policy": "original_algorithm_reset_before_new_presentation",
+    "one_physical_window_open_at_once": true,
+    "round_robin_step": "managed_anchor_input_pair_or_local_epoch_including_ensuing_whole_final_pass",
+    "scheduling_is_external_experimental_control": true,
+    "sessions_restarted_at_switch": false,
+    "supported_coordinators": [
+      "complete_sessions",
+      "safe_step_round_robin"
+    ]
+  },
+  "schema_version": 1,
+  "scientific_case_complete": false,
+  "scientific_training_performed": false,
+  "span_ms": 50,
+  "target_offset": 1,
+  "target_policy": "cyclic_historical_targets",
+  "teacher_timing": {
+    "actual_source_and_teacher_onsets_must_be_recorded": true,
+    "offset_after_last_input_s": 0.004479166999999999,
+    "other_targets_rule": "binary64_left_to_right_sum_of_original_ISI_plus_original_span_offset",
+    "prototype_matrix_0_value_preserved": true,
+    "timing_selected_using_Test": false
+  },
+  "training_input_policy": {
+    "Cal_or_Test_rows_available_to_training": false,
+    "one_ordinary_generator_full_packet_to_every_path": true,
+    "only_selected_receiver_private_delays_may_change": true,
+    "pulse_ordinal_routing": false,
+    "shared_plasticity_requires_separate_coordinated_phase": true,
+    "targets_are_not_independent_training_replicates": true
+  },
+  "unique_target_classes": 1
+}
