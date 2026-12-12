@@ -1,0 +1,307 @@
+<ClassDescription>
+	<ClassName>NArticleNeuron2015</ClassName>
+	<Header>Эталонный нейрон 2015</Header>
+	<Description>Сопоставление моделей нейрона. После изменения параметров выполните сброс. Потенциал CSNM безразмерен. Для физических параметров указаны единицы СИ.</Description>
+	<Properties>
+		<Ns>
+			<Header>Число участков тела</Header>
+			<Description>От 1 до 65536. У точечной модели один участок.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</Ns>
+		<Nd>
+			<Header>Длина дендрита</Header>
+			<Description>Число участков от входа до тела, от нуля. Для IaF равно нулю.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</Nd>
+		<Nsyn>
+			<Header>Число синапсов</Header>
+			<Description>От 1 до 65536. По умолчанию вход общий для всех синапсов.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</Nsyn>
+		<Mode>
+			<Header>Режим расчёта</Header>
+			<Description>0 — сегментная модель, 1 — без разрядов, 2 — интегратор с утечкой, 3 — старт с нижнего порога.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</Mode>
+		<ModelVariant>
+			<Header>Вариант генератора</Header>
+			<Description>0 — начальное состояние фильтра равно потенциалу. 1 — нулевое начальное состояние фильтра по работе 2015 года.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</ModelVariant>
+		<IntegrationMethod>
+			<Header>Метод интегрирования</Header>
+			<Description>0 — Рунге–Кутта четвёртого порядка. 1 — явная схема Эйлера.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</IntegrationMethod>
+		<Substeps>
+			<Header>Внутренние шаги</Header>
+			<Description>От 1 до 65536 за один такт среды.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</Substeps>
+		<UseAveragePotential>
+			<Header>Усреднение по телу</Header>
+			<Description>Делить сумму ионных вкладов на число сегментов тела.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</UseAveragePotential>
+		<UsePresynapticInhibition>
+			<Header>Пресинаптическое торможение</Header>
+			<Description>Учитывать нелинейную зависимость проводимости от концентрации медиатора.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</UsePresynapticInhibition>
+		<UseGeneratorInertia>
+			<Header>Инерция генератора</Header>
+			<Description>Фильтровать потенциал перед пороговым переключением.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</UseGeneratorInertia>
+		<EnableSpikeGeneration>
+			<Header>Разрешить разряды</Header>
+			<Description>В режиме 1 разряды заблокированы независимо от флага.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</EnableSpikeGeneration>
+		<UseInitialPotential>
+			<Header>Явное начальное условие</Header>
+			<Description>Использовать заданный начальный потенциал тела при сбросе.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</UseInitialPotential>
+		<LocateEvents>
+			<Header>Уточнять моменты разрядов</Header>
+			<Description>Делить интервал пополам при смене состояния реле. Иначе переключать на конце шага.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</LocateEvents>
+		<Gain>
+			<Header>Входной коэффициент</Header>
+			<Description>Множитель синаптической проводимости, от нуля.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</Gain>
+		<SecretionTC>
+			<Header>Выделение медиатора</Header>
+			<Description>Постоянная времени, с, больше нуля.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</SecretionTC>
+		<DissociationTC>
+			<Header>Распад медиатора</Header>
+			<Description>Постоянная времени, с, больше нуля.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</DissociationTC>
+		<SynapseResistance>
+			<Header>Сопротивление синапса</Header>
+			<Description>Ом, больше нуля.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</SynapseResistance>
+		<SynapseEMF>
+			<Header>ЭДС синапса</Header>
+			<Description>В. Переводит проводимость в ток интегратора. В уравнении проводимости сегмента сокращается.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</SynapseEMF>
+		<SynapseWeight>
+			<Header>Вес синапса</Header>
+			<Description>Общий безразмерный вес, от нуля.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</SynapseWeight>
+		<InhibitionCoeff>
+			<Header>Коэффициент торможения</Header>
+			<Description>При включённом торможении не менее 0,5.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</InhibitionCoeff>
+		<PulseAmplitude>
+			<Header>Входная амплитуда</Header>
+			<Description>Положительная амплитуда нормировки входа.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</PulseAmplitude>
+		<MembraneResistance>
+			<Header>Сопротивление мембраны</Header>
+			<Description>Ом, больше нуля.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</MembraneResistance>
+		<FeedbackResistance>
+			<Header>Сопротивление перезаряда</Header>
+			<Description>Ом, больше нуля.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</FeedbackResistance>
+		<MembraneCapacity>
+			<Header>Ёмкость мембраны</Header>
+			<Description>Ф, больше нуля.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</MembraneCapacity>
+		<PositiveRestPotential>
+			<Header>Положительный вклад</Header>
+			<Description>Вклад положительного ионного механизма в покое, усл. ед.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</PositiveRestPotential>
+		<NegativeRestPotential>
+			<Header>Отрицательный вклад</Header>
+			<Description>Вклад отрицательного ионного механизма в покое, усл. ед.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</NegativeRestPotential>
+		<InitialPotential>
+			<Header>Начальный потенциал</Header>
+			<Description>Условные единицы. Применяется при явном начальном условии.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</InitialPotential>
+		<ThresholdOn>
+			<Header>Порог включения</Header>
+			<Description>Условные единицы. Должен превышать порог выключения.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</ThresholdOn>
+		<ThresholdOff>
+			<Header>Порог выключения</Header>
+			<Description>Нижний порог реле, усл. ед.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</ThresholdOff>
+		<GeneratorTimeConstant>
+			<Header>Инерция генератора</Header>
+			<Description>Постоянная времени фильтра, с, больше нуля.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</GeneratorTimeConstant>
+		<FeedbackCoefficient>
+			<Header>Обратная связь</Header>
+			<Description>Коэффициент перезаряда, от нуля.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</FeedbackCoefficient>
+		<OutputAmplitude>
+			<Header>Амплитуда выхода</Header>
+			<Description>Положительный уровень выходного импульса.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</OutputAmplitude>
+		<IaFTauM>
+			<Header>Постоянная времени IaF</Header>
+			<Description>Секунды, больше нуля.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</IaFTauM>
+		<IaFCm>
+			<Header>Ёмкость IaF</Header>
+			<Description>Фарады, больше нуля.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</IaFCm>
+		<IaFRestPotential>
+			<Header>Потенциал покоя IaF</Header>
+			<Description>Вольты.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</IaFRestPotential>
+		<IaFResetPotential>
+			<Header>Потенциал сброса IaF</Header>
+			<Description>Вольты, ниже порога.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</IaFResetPotential>
+		<IaFThreshold>
+			<Header>Порог IaF</Header>
+			<Description>Вольты, выше потенциала сброса.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</IaFThreshold>
+		<IaFRestCurrent>
+			<Header>Фоновый ток IaF</Header>
+			<Description>Амперы.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</IaFRestCurrent>
+		<SynapseSites>
+			<Header>Адреса синапсов</Header>
+			<Description>Пустой вектор задаёт синхронные входы на первом участке. Иначе по адресу на каждый столбец. Нумерация с 1 от конца дендрита, затем тело. Минус задаёт тормозной вход.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</SynapseSites>
+		<Input>
+			<Header>Вход</Header>
+			<Description>Строка амплитуд от нуля до PulseAmplitude.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>273</PropertyType>
+		</Input>
+		<Output>
+			<Header>Ответ нейрона</Header>
+			<Description>Потенциал в конце такта в условных единицах, признак события, время первого события от начала такта в с или −1.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>274</PropertyType>
+		</Output>
+		<ReturnInput>
+			<Header>Возвратный вход</Header>
+			<Description>Второй скалярный сигнал при двух явных адресах SynapseSites. Отрицательный адрес задаёт тормозное действие.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>273</PropertyType>
+		</ReturnInput>
+		<Signal>
+			<Header>Выходной импульс</Header>
+			<Description>Уровень реле для обратной связи.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>274</PropertyType>
+		</Signal>
+		<Channels>
+			<Header>Ионные механизмы</Header>
+			<Description>Вклады участков в условных единицах. Сначала отрицательные, затем положительные.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>274</PropertyType>
+		</Channels>
+		<Transmitter>
+			<Header>Концентрация медиатора</Header>
+			<Description>Доля доступного медиатора каждого независимого входа.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>274</PropertyType>
+		</Transmitter>
+		<Conductance>
+			<Header>Проводимости</Header>
+			<Description>Суммарная проводимость по каждому ионному механизму, См.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>274</PropertyType>
+		</Conductance>
+		<GeneratorPotential>
+			<Header>Сигнал генератора</Header>
+			<Description>Потенциал перед пороговым элементом, усл. ед.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>258</PropertyType>
+		</GeneratorPotential>
+		<MembraneTau>
+			<Header>Постоянная времени в покое</Header>
+			<Description>Произведение сопротивления и ёмкости либо постоянная IaF, с.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>258</PropertyType>
+		</MembraneTau>
+		<EventCount>
+			<Header>Число разрядов</Header>
+			<Description>Число включений генератора в текущем такте.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>258</PropertyType>
+		</EventCount>
+		<ConfigurationValid>
+			<Header>Состояние настройки</Header>
+			<Description>Признак корректной инициализации модели.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>258</PropertyType>
+		</ConfigurationValid>
+	</Properties>
+</ClassDescription>
