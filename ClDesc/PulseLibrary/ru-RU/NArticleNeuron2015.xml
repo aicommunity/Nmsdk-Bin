@@ -1,7 +1,7 @@
 <ClassDescription>
 	<ClassName>NArticleNeuron2015</ClassName>
 	<Header>Эталонный нейрон 2015</Header>
-	<Description>Сопоставление моделей нейрона. После изменения параметров выполните сброс. Потенциал CSNM безразмерен. Для физических параметров указаны единицы СИ.</Description>
+	<Description>Сопоставление моделей нейрона. После изменения параметров выполните сброс. Потенциал CSNM безразмерен. Для физических параметров указаны единицы СИ. В N01 параметры заданы в масштабе исходной схемы, амплитуда логической единицы нормирована.</Description>
 	<Properties>
 		<DendriteCapacity>
 			<Header>Ёмкость участка дендрита</Header>
@@ -43,8 +43,8 @@
 			<PropertyType>257</PropertyType>
 		</Mode>
 		<ModelVariant>
-			<Header>Вариант генератора</Header>
-			<Description>0 — начальное состояние фильтра равно потенциалу. 1 — нулевое начальное состояние фильтра по работе 2015 года.</Description>
+			<Header>Вариант модели</Header>
+			<Description>0 — начальное состояние фильтра равно потенциалу. 1 — нулевое начальное состояние фильтра по работе 2015 года. 2 — разветвлённый дендрит и нелинейный ионный механизм N01. В этом режиме Nd = 4, Ns = 1 или 2, Mode = 0 или 1.</Description>
 			<DataSelectionType>0</DataSelectionType>
 			<PropertyType>257</PropertyType>
 		</ModelVariant>
@@ -248,7 +248,7 @@
 		</IaFRestCurrent>
 		<SynapseSites>
 			<Header>Адреса синапсов</Header>
-			<Description>Пустой вектор задаёт синхронные входы на первом участке. Иначе по адресу на каждый столбец. Нумерация с 1 от конца дендрита, затем тело. Минус задаёт тормозной вход.</Description>
+			<Description>Пустой вектор задаёт синхронные входы на первом участке. Иначе по адресу на каждый столбец. Нумерация с 1 от конца дендрита, затем тело. Минус задаёт тормозной вход. В N01 участки 1 и 2 образуют длинную ветвь. Участок 3 образует короткую ветвь. Их выходы сходятся на участке 4.</Description>
 			<DataSelectionType>0</DataSelectionType>
 			<PropertyType>257</PropertyType>
 		</SynapseSites>
@@ -294,6 +294,12 @@
 			<DataSelectionType>0</DataSelectionType>
 			<PropertyType>274</PropertyType>
 		</Conductance>
+		<GeneratorTrace>
+			<Header>Вход порогового элемента</Header>
+			<Description>Матрица 1 × 1 для графика. Потенциал после фильтра генератора, если он включён, в условных единицах.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>274</PropertyType>
+		</GeneratorTrace>
 		<GeneratorPotential>
 			<Header>Сигнал генератора</Header>
 			<Description>Потенциал перед пороговым элементом, усл. ед.</Description>
