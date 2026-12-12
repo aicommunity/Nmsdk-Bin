@@ -1,0 +1,24 @@
+{
+ "kind":"axone_P8_conduction_retention_followup_preparation","schema_version":1,
+ "Native_allowed":false,"models_allowed":false,"scientific_dispatch_admitted":false,
+ "new_claims_allowed":false,"new_reservations_allowed":false,
+ "diagnostic_only":true,"scientific_case_completion_attested":false,
+ "source_routing":"entire unchanged packet on every path",
+ "frequency_hz":20000,"end_tick":30000,
+ "common_pattern_spans_ms":[25,50,100,200,480],
+ "baseline_attempts":["p8-local596-n8-span50-r01-hetero-teacher-plastic-01","p8-local596-n8-span50-r01-hetero-teacher-frozen-01"],
+ "closed_diagnosis_root":"7f4d64daf1c9ca5537d9acd3d7c3ff57cf3f3dd7",
+ "controls":[
+  {"id":"D0","scope":"existing closed data only","new_model_execution_required":false},
+  {"id":"D1","scope":"passively instrumented first reference window","required_before_interpretation":"all450015common_scalars_and_original_events_bit_equal"},
+  {"id":"D2","scope":"same graph with teacher source amplitude zero","requires":"accepted D1"},
+  {"id":"D3","scope":"fresh source and same axon tree without receiver/helpers","requires":"accepted D1 and explicit graph delta"},
+  {"id":"D4","scope":"first count-changing regenerative section alone and in original chain","requires":"localization from D1-D3"}
+ ],
+ "proposed_limits_not_runtime_admission":{
+  "native":{"memory_bytes":2147483648,"maximum_processes":16,"maximum_wall_seconds":3600},
+  "owner":{"memory_bytes":4294967296,"maximum_processes":32,"maximum_wall_seconds":5400},
+  "maximum_primary_bytes":536870912,"maximum_log_bytes":67108864
+ },
+ "required_before_new_execution":["published exact source and runtime config","artifact and runtime qualification","fresh resource check","existing quantity capacity check","separate diagnostic ticket and first claim","explicit lineage to original first window"]
+}
