@@ -3,6 +3,21 @@
 	<Header>Эталонный нейрон </Header>
 	<Description>Сопоставление моделей нейрона. После изменения параметров выполните сброс. Потенциал CSNM безразмерен. Для физических параметров указаны единицы СИ.</Description>
 	<Properties>
+		<DendriteCapacity>
+			<Header>Ёмкость участка дендрита</Header>
+			<Description>В фарадах. При нуле используется MembraneCapacity, отрицательные значения запрещены.</Description>
+			<DataSelectionType>0</DataSelectionType>
+		</DendriteCapacity>
+		<DendriteTau>
+			<Header>Постоянная времени дендрита</Header>
+			<Description>Произведение сопротивления и ёмкости участка в покое, с. При отсутствии дендрита равно нулю.</Description>
+			<DataSelectionType>0</DataSelectionType>
+		</DendriteTau>
+		<MaskInhibitionCoefficients>
+			<Header>Коэффициенты отдельных синапсов NeuroMatlab</Header>
+			<Description>Пустой вектор сохраняет общий коэффициент. Для опыта N05 задайте положительные значения по порядку входов, в том числе 0,2 для мотонейрона. Включите пресинаптическое торможение. При нескольких входах заполните SynapseSites.</Description>
+			<DataSelectionType>0</DataSelectionType>
+		</MaskInhibitionCoefficients>
 		<Ns>
 			<Header>Число участков тела</Header>
 			<Description>От 1 до 65536. У точечной модели один участок.</Description>
