@@ -59,7 +59,7 @@
 		</Mode>
 		<ModelVariant>
 			<Header>Вариант модели</Header>
-			<Description>0 — начальное состояние фильтра равно потенциалу. 1 — нулевое начальное состояние фильтра по работе 2015 года. 2 — разветвлённый дендрит и нелинейный ионный механизм N01. В этом режиме Nd = 4, Ns = 1 или 2, Mode = 0 или 1. 3 — разветвлённый дендрит N02. Участки 1 и 2 передают среднее значение на участок 3, далее сигнал проходит через участок 4 к телу. Требуются Nd = 4, Ns = 1, Mode = 0 или 1.</Description>
+			<Description>0 — начальное состояние фильтра равно потенциалу. 1 — нулевое начальное состояние фильтра по работе 2015 года. 2 — разветвлённый дендрит и нелинейный ионный механизм N01. В этом режиме Nd = 4, Ns = 1 или 2, Mode = 0 или 1. 3 — разветвлённый дендрит N02. Участки 1 и 2 передают среднее значение на участок 3, далее сигнал проходит через участок 4 к телу. Требуются Nd = 4, Ns = 1, Mode = 0 или 1. 4 — два связанных участка мембраны N02, Nd = 2. 5 — электрическая связь N02, Nd = 0 или 1. Для 4 и 5 нужны Ns = 1, Mode = 0 или 1 и ZeroInitialChannels.</Description>
 			<DataSelectionType>0</DataSelectionType>
 			<PropertyType>257</PropertyType>
 		</ModelVariant>
@@ -285,6 +285,30 @@
 			<DataSelectionType>0</DataSelectionType>
 			<PropertyType>274</PropertyType>
 		</Output>
+		<NegativeInput>
+			<Header>Отрицательный вклад от соседней клетки</Header>
+			<Description>Скаляр в условных единицах. В режиме 5 усредняется с постоянным источником. При отсутствии связи используется ноль.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>273</PropertyType>
+		</NegativeInput>
+		<NegativeOutput>
+			<Header>Отрицательный вклад первого участка</Header>
+			<Description>Выход для связи с одноимённым входом соседней клетки. В условных единицах. При Nd = 0 относится к телу. В режиме IaF равен нулю.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>274</PropertyType>
+		</NegativeOutput>
+		<PositiveInput>
+			<Header>Положительный вклад от соседней клетки</Header>
+			<Description>Скаляр в условных единицах. В режиме 5 усредняется с постоянным источником. При отсутствии связи используется ноль.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>273</PropertyType>
+		</PositiveInput>
+		<PositiveOutput>
+			<Header>Положительный вклад первого участка</Header>
+			<Description>Выход для связи с одноимённым входом соседней клетки. В условных единицах. При Nd = 0 относится к телу. В режиме IaF равен нулю.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>274</PropertyType>
+		</PositiveOutput>
 		<ReturnInput>
 			<Header>Возвратный вход</Header>
 			<Description>Второй скалярный сигнал при двух явных адресах SynapseSites. Отрицательный адрес задаёт тормозное действие.</Description>
