@@ -3,6 +3,21 @@
 	<Header>Эталонный нейрон 2015</Header>
 	<Description>Сопоставление моделей нейрона. После изменения параметров выполните сброс. Потенциал CSNM безразмерен. Для физических параметров указаны единицы СИ. В N01 параметры заданы в масштабе исходной схемы, амплитуда логической единицы нормирована.</Description>
 	<Properties>
+		<DendriteFeedbackDepth>
+			<Header>Глубина обратной связи в дендрите</Header>
+			<Description>Сколько ближайших к телу участков линейного дендрита получают сигнал обратной связи. От 0 до Nd. При нуле обратная связь действует только на тело.</Description>
+			<DataSelectionType>0</DataSelectionType>
+		</DendriteFeedbackDepth>
+		<SomaResistance>
+			<Header>Сопротивление участка тела</Header>
+			<Description>В омах. При нуле используется MembraneResistance. Отрицательные значения запрещены. Во время перезаряда действует FeedbackResistance для моделей с переключением сопротивления.</Description>
+			<DataSelectionType>0</DataSelectionType>
+		</SomaResistance>
+		<AdditionalSomaNegativeOffset>
+			<Header>Смещение отрицательного вклада дополнительных участков тела</Header>
+			<Description>Безразмерное приращение к NegativeRestPotential на участках тела со второго по Ns. При Ns = 1 допускается только ноль.</Description>
+			<DataSelectionType>0</DataSelectionType>
+		</AdditionalSomaNegativeOffset>
 		<DendriteCapacity>
 			<Header>Ёмкость участка дендрита</Header>
 			<Description>В фарадах. При нуле используется MembraneCapacity, отрицательные значения запрещены.</Description>
