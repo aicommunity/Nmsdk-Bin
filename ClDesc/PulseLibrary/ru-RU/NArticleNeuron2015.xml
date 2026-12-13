@@ -5,12 +5,12 @@
 	<Properties>
 		<DendriteFeedbackDepth>
 			<Header>Глубина обратной связи в дендрите</Header>
-			<Description>Сколько ближайших к телу участков линейного дендрита получают сигнал обратной связи. От 0 до Nd. При нуле обратная связь действует только на тело.</Description>
+			<Description>Число ближайших к телу участков дендрита с обратной связью. Для ModelVariant 0 и 1 задайте от 0 до Nd, для остальных вариантов только 0. При нуле обратная связь действует только на тело.</Description>
 			<DataSelectionType>0</DataSelectionType>
 		</DendriteFeedbackDepth>
 		<SomaResistance>
 			<Header>Сопротивление участка тела</Header>
-			<Description>В омах. При нуле используется MembraneResistance. Отрицательные значения запрещены. Во время перезаряда действует FeedbackResistance для моделей с переключением сопротивления.</Description>
+			<Description>Сопротивление участка тела в омах, неотрицательное. При нуле используется MembraneResistance. Для IaF задайте 0. Во время перезаряда в моделях с переключением сопротивления действует FeedbackResistance.</Description>
 			<DataSelectionType>0</DataSelectionType>
 		</SomaResistance>
 		<AdditionalSomaNegativeOffset>
@@ -30,7 +30,7 @@
 		</DendriteTau>
 		<MaskInhibitionCoefficients>
 			<Header>Коэффициенты отдельных синапсов NeuroMatlab</Header>
-			<Description>Пустой вектор сохраняет общий коэффициент. Для опыта N05 задайте положительные значения по порядку входов, в том числе 0,2 для мотонейрона. Включите пресинаптическое торможение. При нескольких входах заполните SynapseSites.</Description>
+			<Description>Пустой вектор сохраняет общий коэффициент. Иначе включите пресинаптическое торможение и задайте Nsyn положительных коэффициентов по порядку входов. При Nsyn больше 1 заполните SynapseSites. В опыте N05 для мотонейрона используется 0,2.</Description>
 			<DataSelectionType>0</DataSelectionType>
 		</MaskInhibitionCoefficients>
 		<Ns>
@@ -41,7 +41,7 @@
 		</Ns>
 		<Nd>
 			<Header>Длина дендрита</Header>
-			<Description>Число участков от входа до тела, от нуля. Для IaF равно нулю.</Description>
+			<Description>От 0 до 65536 участков дендрита. Для IaF требуется Nd = 0.</Description>
 			<DataSelectionType>0</DataSelectionType>
 			<PropertyType>257</PropertyType>
 		</Nd>
@@ -53,7 +53,7 @@
 		</Nsyn>
 		<Mode>
 			<Header>Режим расчёта</Header>
-			<Description>0 — сегментная модель, 1 — без разрядов, 2 — интегратор с утечкой, 3 — старт с нижнего порога.</Description>
+			<Description>0 — сегментная модель, 1 — без разрядов, 2 — интегратор с утечкой (IaF), 3 — старт с нижнего порога при стандартной инициализации. Для IaF задайте Ns = 1, Nd = 0, SomaResistance = 0 и отключите ZeroInitialChannels.</Description>
 			<DataSelectionType>0</DataSelectionType>
 			<PropertyType>257</PropertyType>
 		</Mode>
@@ -89,7 +89,7 @@
 		</UsePresynapticInhibition>
 		<UseGeneratorInertia>
 			<Header>Инерция генератора</Header>
-			<Description>Фильтровать потенциал перед пороговым переключением.</Description>
+			<Description>Фильтровать потенциал перед пороговым переключением. В режиме IaF фильтр не используется.</Description>
 			<DataSelectionType>0</DataSelectionType>
 			<PropertyType>257</PropertyType>
 		</UseGeneratorInertia>
@@ -107,7 +107,7 @@
 		</ZeroInitialChannels>
 		<UseInitialPotential>
 			<Header>Явное начальное условие</Header>
-			<Description>Использовать заданный начальный потенциал тела при сбросе.</Description>
+			<Description>Задать начальный потенциал каждого участка тела или интегратора IaF. Имеет приоритет над начальным условием Mode. Требуется отключить ZeroInitialChannels.</Description>
 			<DataSelectionType>0</DataSelectionType>
 			<PropertyType>257</PropertyType>
 		</UseInitialPotential>
@@ -203,7 +203,7 @@
 		</NegativeRestPotential>
 		<InitialPotential>
 			<Header>Начальный потенциал</Header>
-			<Description>Условные единицы. Применяется при явном начальном условии.</Description>
+			<Description>Безразмерный потенциал в условных единицах. При включённом UseInitialPotential и суммировании по телу начальный потенциал тела равен Ns × InitialPotential.</Description>
 			<DataSelectionType>0</DataSelectionType>
 			<PropertyType>257</PropertyType>
 		</InitialPotential>
@@ -275,13 +275,13 @@
 		</IaFRestCurrent>
 		<SynapseSites>
 			<Header>Адреса синапсов</Header>
-			<Description>Пустой вектор задаёт синхронные входы на первом участке. Иначе по адресу на каждый столбец. Нумерация с 1 от конца дендрита, затем тело. Минус задаёт тормозной вход. В N01 участки 1 и 2 образуют длинную ветвь. Участок 3 образует короткую ветвь. Их выходы сходятся на участке 4.</Description>
+			<Description>Пустой вектор задаёт синхронные входы на первом участке. Иначе укажите Nsyn целых адресов. Номер участка от 1 до Nd + Ns, сначала дендрит, затем тело. Знак минус задаёт тормозной вход. В N01 участки 1 и 2 образуют длинную ветвь, участок 3 — короткую. Их выходы сходятся на участке 4.</Description>
 			<DataSelectionType>0</DataSelectionType>
 			<PropertyType>257</PropertyType>
 		</SynapseSites>
 		<Input>
 			<Header>Вход</Header>
-			<Description>Строка амплитуд от нуля до PulseAmplitude.</Description>
+			<Description>Строка амплитуд от 0 до PulseAmplitude включительно. При пустом SynapseSites подайте один общий сигнал, при заданных адресах — Nsyn сигналов в том же порядке. При подключённом ReturnInput подайте сюда только первый сигнал.</Description>
 			<DataSelectionType>0</DataSelectionType>
 			<PropertyType>273</PropertyType>
 		</Input>
@@ -317,13 +317,13 @@
 		</PositiveOutput>
 		<ReturnInput>
 			<Header>Возвратный вход</Header>
-			<Description>Второй скалярный сигнал при двух явных адресах SynapseSites. Отрицательный адрес задаёт тормозное действие.</Description>
+			<Description>Второй скалярный сигнал от 0 до PulseAmplitude при двух явных адресах SynapseSites и скалярном Input. Для тормозного действия задайте второй адрес со знаком минус.</Description>
 			<DataSelectionType>0</DataSelectionType>
 			<PropertyType>273</PropertyType>
 		</ReturnInput>
 		<Signal>
 			<Header>Выходной импульс</Header>
-			<Description>Уровень реле для обратной связи.</Description>
+			<Description>Уровень реле для обратной связи. В режиме IaF равен OutputAmplitude в такте с одним или несколькими разрядами. В остальных тактах IaF равен нулю.</Description>
 			<DataSelectionType>0</DataSelectionType>
 			<PropertyType>274</PropertyType>
 		</Signal>
@@ -335,19 +335,19 @@
 		</SwitchOffset>
 		<Channels>
 			<Header>Ионные механизмы</Header>
-			<Description>Вклады участков в условных единицах. Сначала отрицательные, затем положительные.</Description>
+			<Description>Для сегментной модели сначала приведены отрицательные ионные вклады, затем положительные, в условных единицах. В каждой группе сначала участки дендрита, затем тела. Для IaF считывайте потенциал из первого столбца Output.</Description>
 			<DataSelectionType>0</DataSelectionType>
 			<PropertyType>274</PropertyType>
 		</Channels>
 		<Transmitter>
 			<Header>Концентрация медиатора</Header>
-			<Description>Доля доступного медиатора каждого независимого входа.</Description>
+			<Description>Нормированная концентрация медиатора. При пустом SynapseSites выводится одно общее значение, иначе Nsyn значений по порядку входов.</Description>
 			<DataSelectionType>0</DataSelectionType>
 			<PropertyType>274</PropertyType>
 		</Transmitter>
 		<Conductance>
 			<Header>Проводимости</Header>
-			<Description>Суммарная проводимость по каждому ионному механизму, См.</Description>
+			<Description>Проводимости в сименсах. Первые Nd + Ns значений соответствуют возбуждающим входам, остальные — тормозным. В каждой группе сначала участки дендрита, затем тела.</Description>
 			<DataSelectionType>0</DataSelectionType>
 			<PropertyType>274</PropertyType>
 		</Conductance>
