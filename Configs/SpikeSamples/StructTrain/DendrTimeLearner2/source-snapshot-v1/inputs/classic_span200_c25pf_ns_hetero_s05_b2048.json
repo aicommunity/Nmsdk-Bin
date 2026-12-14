@@ -1,0 +1,150 @@
+{
+  "kind": "axone_main_matrix_input_condition",
+  "schema_version": 1,
+  "id": "classic_span200_c25pf_ns_hetero_s05_b2048",
+  "status": "declared_input_layer_only",
+  "runtime_execution_allowed": false,
+  "method": "classic",
+  "owner_class": "NNeuronTimeLearner",
+  "nominal_span_ms": 200,
+  "frequency_hz": 20000,
+  "M": 4,
+  "receiver_capacity_f": 2.5e-11,
+  "normalization": "ns",
+  "corpus_record": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span200_f20000.json",
+    "canonical_lf_bytes": 158593,
+    "canonical_lf_sha256": "7c08e2766c8073cd4e049bce3e667b472d562315648af35bf46c3e9cfb72f6f3"
+  },
+  "measured_map_record": {
+    "workspace_path": "Docs/StructTrain/AxoneTimeLearner/PassiveTransferMeasuredMap-20261130.json",
+    "canonical_lf_bytes": 26182,
+    "canonical_lf_sha256": "ce575f57c5ebbce6dfc9252dadde5f52aa898e2a6550e453135026064b60e998"
+  },
+  "source": {
+    "dataset_class": "NDatasetMatrix",
+    "generator_class": "NPulseGeneratorTransit",
+    "amplitude": 1.0,
+    "pulse_width_s": 0.001,
+    "frequency_deviation": 0.0,
+    "one_generator_full_packet_to_every_physical_path": true
+  },
+  "initial_state": {
+    "kind": "hetero_s05",
+    "seed_index": 5,
+    "sampler": {
+      "seed_index": 5,
+      "seed_decimal": "4708598296149494917",
+      "algorithm": "splitmix64-unbiased-three-ticks-descending-v1",
+      "rng_draws": 3
+    },
+    "desired_extra_delay_ticks": [
+      3346,
+      1008,
+      78,
+      0
+    ],
+    "measured_mapping": [
+      {
+        "input_index": 0,
+        "desired_extra_delay_ticks": 3346,
+        "desired_extra_delay_s": 0.1673,
+        "measured_m1_point_id": "length512_c25pf",
+        "passive_attachment": 512,
+        "measured_m1_extra_delay_s": 0.10255,
+        "passive_mapping_error_s": -0.06475,
+        "axone_delay1_ticks": 2091,
+        "axone_delay1_s": 0.10455,
+        "axone_nominal_extra_delay_s": 0.10255,
+        "axone_nominal_mapping_error_s": -0.06475,
+        "axone_nominal_minus_measured_m1_s": 0.0
+      },
+      {
+        "input_index": 1,
+        "desired_extra_delay_ticks": 1008,
+        "desired_extra_delay_s": 0.0504,
+        "measured_m1_point_id": "length256_c25pf",
+        "passive_attachment": 256,
+        "measured_m1_extra_delay_s": 0.05129999999999999,
+        "passive_mapping_error_s": 0.0008999999999999911,
+        "axone_delay1_ticks": 1066,
+        "axone_delay1_s": 0.0533,
+        "axone_nominal_extra_delay_s": 0.0513,
+        "axone_nominal_mapping_error_s": 0.000899999999999998,
+        "axone_nominal_minus_measured_m1_s": 6.938893903907228e-18
+      },
+      {
+        "input_index": 2,
+        "desired_extra_delay_ticks": 78,
+        "desired_extra_delay_s": 0.0039,
+        "measured_m1_point_id": "length16_c25pf",
+        "passive_attachment": 16,
+        "measured_m1_extra_delay_s": 0.0031000000000000003,
+        "passive_mapping_error_s": -0.0007999999999999995,
+        "axone_delay1_ticks": 102,
+        "axone_delay1_s": 0.0051,
+        "axone_nominal_extra_delay_s": 0.0031,
+        "axone_nominal_mapping_error_s": -0.0007999999999999999,
+        "axone_nominal_minus_measured_m1_s": -4.336808689942018e-19
+      },
+      {
+        "input_index": 3,
+        "desired_extra_delay_ticks": 0,
+        "desired_extra_delay_s": 0.0,
+        "measured_m1_point_id": "length1_c25pf",
+        "passive_attachment": 1,
+        "measured_m1_extra_delay_s": 0.0,
+        "passive_mapping_error_s": 0.0,
+        "axone_delay1_ticks": 40,
+        "axone_delay1_s": 0.002,
+        "axone_nominal_extra_delay_s": 0.0,
+        "axone_nominal_mapping_error_s": 0.0,
+        "axone_nominal_minus_measured_m1_s": 0.0
+      }
+    ],
+    "passive_attachments": [
+      512,
+      256,
+      16,
+      1
+    ],
+    "physical_receiving_banks": 4,
+    "branch_logical_input_aliases": false,
+    "synapses_per_physical_bank": 1,
+    "resistance_ohm": 86000000.0,
+    "initial_lt_threshold": 1.0
+  },
+  "axon_recipe": null,
+  "training": {
+    "maximum_actual_presentations": 2048,
+    "all_characterization_reference_omit_recovery_and_final_windows_count": true,
+    "only_target_presented": true,
+    "post_tune": false,
+    "inhibition": false,
+    "c_trim": false,
+    "amplitude_absolute_tolerance": 1e-05,
+    "amplitude_relative_tolerance": 0.0,
+    "synchronization_tolerance_s": 0.0001
+  },
+  "evaluation": {
+    "maximum_calibration_presentations": 51,
+    "calibration_foils": 16,
+    "test_target_windows": 1,
+    "test_foil_windows": 256,
+    "historical_windows": 8,
+    "fresh_cold_target_replay_windows": 1,
+    "threshold_frozen_before_test": true,
+    "diagnostic_evaluation_after_failed_training": true
+  },
+  "unbound_execution_requirements": [
+    "accepted_native_adapters_and_scope",
+    "fresh_measured_reference_windows",
+    "candidate_structural_and_amplitude_bounds",
+    "model_window_and_reset_policy",
+    "controller_versions_and_all_actual_probe_counters",
+    "per_condition_wall_memory_primary_budget_and_batch_storage_reservation"
+  ],
+  "models_executed": false,
+  "scientific_result": null,
+  "input_fingerprint_sha256": "957b6094a80d01980ac49cca819b53dcb6362d6c92d7bcec9a0a1ee7b4e6df6a"
+}
