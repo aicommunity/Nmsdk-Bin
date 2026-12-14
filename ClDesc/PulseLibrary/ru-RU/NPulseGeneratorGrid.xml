@@ -1,0 +1,68 @@
+<ClassDescription>
+	<ClassName>NPulseGeneratorGrid</ClassName>
+	<Header>Генератор на сетке интегрирования</Header>
+	<Description>Задержка, длительность серии и история импульсов используют время от сброса по тактам компонента. Подходит для экспериментов с дробным числом микросекунд на такт. При пропуске вызова время компонента не продвигается.</Description>
+	<Properties>
+		<Delay>
+			<Header>Задержка, с</Header>
+			<Description>Время от сброса до разрешения генерации. Фронт появляется в первом такте, начало которого достигло задержки.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</Delay>
+		<Frequency>
+			<Header>Частота, Гц</Header>
+			<Description>Частота регулярных импульсов при выключенном режиме серии. Ноль прекращает генерацию.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</Frequency>
+		<UseLegacyPulsePause>
+			<Header>Пауза после импульса по правилу 2012 года</Header>
+			<Description>При включении после окончания импульса отсчитывается пауза 1/Frequency с. При выключении (по умолчанию) длительность импульса входит в период. Значение Frequency в режиме паузы задаёт обратную длительность паузы. Для сравнения серий после изменения параметра выполните сброс.</Description>
+			<Type>| ptPubParameter |</Type>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</UseLegacyPulsePause>
+		<PulseLength>
+			<Header>Длительность импульса, с</Header>
+			<Description>Длительность активного уровня. Для точного воспроизведения выберите целое число шагов интегрирования.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</PulseLength>
+		<Amplitude>
+			<Header>Амплитуда</Header>
+			<Description>Значение выходного сигнала при активном импульсе.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</Amplitude>
+		<UseTransitSignal>
+			<Header>Передача входа</Header>
+			<Description>При включении копирует вход на выход вместо генерации.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</UseTransitSignal>
+		<UsePatternOutput>
+			<Header>Генерация серии</Header>
+			<Description>Первый фронт запускает серию. Следующий фронт или истечение заданного времени останавливает её.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</UsePatternOutput>
+		<PatternFrequency>
+			<Header>Частота в серии, Гц</Header>
+			<Description>Частота импульсов в течение серии. Для точного воспроизведения период должен содержать целое число тактов.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</PatternFrequency>
+		<PatternDuration>
+			<Header>Длительность серии, с</Header>
+			<Description>Правая граница интервала исключена. Ноль отключает ограничение длительности. При 20 Гц окно 0,5 с без повторного запуска содержит десять импульсов.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</PatternDuration>
+		<AvgInterval>
+			<Header>Интервал наблюдения, с</Header>
+			<Description>За этот интервал сохраняются моменты начала импульсов в истории генератора.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</AvgInterval>
+	</Properties>
+</ClassDescription>

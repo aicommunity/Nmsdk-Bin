@@ -1,0 +1,25 @@
+<ClassDescription>
+	<ClassName>NPulseChannelGrid</ClassName>
+	<Header>NPulseChannelGrid</Header>
+	<Description>Сегментный канал. Синхронный шаг Эйлера для одной цепочки. Сначала рассчитываются синапсы и предыдущий участок, затем канал. Проводимость и вход предыдущего участка берутся с начала шага.</Description>
+	<Properties>
+		<RestContribution>
+			<Header>Вклад в покое</Header>
+			<Description>Условные единицы. Для отрицательного механизма −1, для положительного 0,93.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</RestContribution>
+		<InitialContribution>
+			<Header>Вклад после сброса</Header>
+			<Description>Условные единицы. Начальное значение выхода данного механизма.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</InitialContribution>
+		<UpstreamSegment>
+			<Header>Есть предшествующий участок</Header>
+			<Description>Включайте только для звена цепочки с одним входом от предшествующего участка. Для первой мембраны используется вклад в покое.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</UpstreamSegment>
+	</Properties>
+</ClassDescription>
