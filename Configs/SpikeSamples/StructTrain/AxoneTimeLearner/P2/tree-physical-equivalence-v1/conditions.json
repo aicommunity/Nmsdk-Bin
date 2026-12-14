@@ -1,0 +1,1118 @@
+{
+  "kind": "axone_tree_physical_equivalence_conditions",
+  "schema_version": 1,
+  "condition_generator": "Scripts/StructTrain/AxoneTimeLearner/generate_tree_physical_contract.py",
+  "historical_header_canonical_lf_sha256": "14d7b1959d469d7262d3bc6a787df03d87116f880516a9b1bdbacefa5123820f",
+  "node_capacity_f": 2.5e-11,
+  "node_lt_time_constant_s": 0.00144,
+  "node_lt_threshold": 0.02,
+  "node_lt_threshold_off": 0.0,
+  "node_lt_pulse_amplitude": 1.0,
+  "node_lt_integrate": true,
+  "node_lt_stabilize": true,
+  "node_membrane_base_class": "NPMembraneBio",
+  "node_lt_base_class": "NPLTZone",
+  "source_dataset_class": "NDatasetMatrix",
+  "source_generator_class": "NPulseGeneratorTransit",
+  "source_state_generation": 2,
+  "source_amplitude": 1.0,
+  "source_width_s": 0.001,
+  "source_repeat_delay_s": 2.0,
+  "source_frequency_deviation": 0.0,
+  "duration_s": 1.5,
+  "source_routing": "the same entire pulse packet on both graphs; no ordinal routing",
+  "clock_reset": "rewind and explicitly reset the whole graph before each window",
+  "comparison": "binary64 bits for every recorded membrane, LT, delay, node and terminal pair at every tick",
+  "growth": "only Left grows 3 to 7, after a complete quiet window; preserve old nodes and port endpoints",
+  "nontriviality": "every section must have a nonzero terminal response; actual front counts are retained without asserting packet identity",
+  "independent_training_replicates": 0,
+  "training_performed": false,
+  "classification_evaluated": false,
+  "cases": [
+    {
+      "id": "chain_span25_f20000",
+      "topology_kind": "chain",
+      "span_ms": 25,
+      "frequency_hz": 20000,
+      "grow_left": false,
+      "source_isi_s": [
+        0.000520833,
+        0.00416667,
+        0.00833333,
+        0.0125
+      ],
+      "historical_recipe_sha256": "86af76c0ca28df2378e21cf1d50e5d13c0527697a6523d049fa5747ab4d3b5ad",
+      "samples_per_window": 30001,
+      "windows": 1,
+      "topology_before": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChain",
+            "segments": 2,
+            "attach_segment": 0
+          },
+          {
+            "id": "Left",
+            "parent": "Root",
+            "carrier": "NAxoneChain",
+            "segments": 3,
+            "attach_segment": 1
+          },
+          {
+            "id": "Right",
+            "parent": "Root",
+            "carrier": "NAxoneChain",
+            "segments": 2,
+            "attach_segment": 2
+          }
+        ],
+        "ports": {
+          "left": "Left",
+          "main": "Left",
+          "right": "Right",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      },
+      "first_delay1_overrides_s": {}
+    },
+    {
+      "id": "chain_span25_f40000",
+      "topology_kind": "chain",
+      "span_ms": 25,
+      "frequency_hz": 40000,
+      "grow_left": false,
+      "source_isi_s": [
+        0.000520833,
+        0.00416667,
+        0.00833333,
+        0.0125
+      ],
+      "historical_recipe_sha256": "86af76c0ca28df2378e21cf1d50e5d13c0527697a6523d049fa5747ab4d3b5ad",
+      "samples_per_window": 60001,
+      "windows": 1,
+      "topology_before": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChain",
+            "segments": 2,
+            "attach_segment": 0
+          },
+          {
+            "id": "Left",
+            "parent": "Root",
+            "carrier": "NAxoneChain",
+            "segments": 3,
+            "attach_segment": 1
+          },
+          {
+            "id": "Right",
+            "parent": "Root",
+            "carrier": "NAxoneChain",
+            "segments": 2,
+            "attach_segment": 2
+          }
+        ],
+        "ports": {
+          "left": "Left",
+          "main": "Left",
+          "right": "Right",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      },
+      "first_delay1_overrides_s": {}
+    },
+    {
+      "id": "chain_span480_f20000",
+      "topology_kind": "chain",
+      "span_ms": 480,
+      "frequency_hz": 20000,
+      "grow_left": false,
+      "source_isi_s": [
+        0.01,
+        0.08,
+        0.16,
+        0.24
+      ],
+      "historical_recipe_sha256": "f268d6bb64ad086a9727407c85b930bc04d2c25a41eed2a183baadbe159567c2",
+      "samples_per_window": 30001,
+      "windows": 1,
+      "topology_before": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChain",
+            "segments": 2,
+            "attach_segment": 0
+          },
+          {
+            "id": "Left",
+            "parent": "Root",
+            "carrier": "NAxoneChain",
+            "segments": 3,
+            "attach_segment": 1
+          },
+          {
+            "id": "Right",
+            "parent": "Root",
+            "carrier": "NAxoneChain",
+            "segments": 2,
+            "attach_segment": 2
+          }
+        ],
+        "ports": {
+          "left": "Left",
+          "main": "Left",
+          "right": "Right",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      },
+      "first_delay1_overrides_s": {}
+    },
+    {
+      "id": "chain_span480_f40000",
+      "topology_kind": "chain",
+      "span_ms": 480,
+      "frequency_hz": 40000,
+      "grow_left": false,
+      "source_isi_s": [
+        0.01,
+        0.08,
+        0.16,
+        0.24
+      ],
+      "historical_recipe_sha256": "f268d6bb64ad086a9727407c85b930bc04d2c25a41eed2a183baadbe159567c2",
+      "samples_per_window": 60001,
+      "windows": 1,
+      "topology_before": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChain",
+            "segments": 2,
+            "attach_segment": 0
+          },
+          {
+            "id": "Left",
+            "parent": "Root",
+            "carrier": "NAxoneChain",
+            "segments": 3,
+            "attach_segment": 1
+          },
+          {
+            "id": "Right",
+            "parent": "Root",
+            "carrier": "NAxoneChain",
+            "segments": 2,
+            "attach_segment": 2
+          }
+        ],
+        "ports": {
+          "left": "Left",
+          "main": "Left",
+          "right": "Right",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      },
+      "first_delay1_overrides_s": {}
+    },
+    {
+      "id": "chain_delay_span25_f20000",
+      "topology_kind": "chain_delay",
+      "span_ms": 25,
+      "frequency_hz": 20000,
+      "grow_left": false,
+      "source_isi_s": [
+        0.000520833,
+        0.00416667,
+        0.00833333,
+        0.0125
+      ],
+      "historical_recipe_sha256": "86af76c0ca28df2378e21cf1d50e5d13c0527697a6523d049fa5747ab4d3b5ad",
+      "samples_per_window": 30001,
+      "windows": 1,
+      "topology_before": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 2,
+            "attach_segment": 0,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Left",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Right",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 2,
+            "attach_segment": 2,
+            "internode_delay_s": 0.002
+          }
+        ],
+        "ports": {
+          "left": "Left",
+          "main": "Left",
+          "right": "Right",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      },
+      "first_delay1_overrides_s": {
+        "Root": 0.002,
+        "Left": 0.002,
+        "Right": 0.002
+      }
+    },
+    {
+      "id": "chain_delay_span25_f40000",
+      "topology_kind": "chain_delay",
+      "span_ms": 25,
+      "frequency_hz": 40000,
+      "grow_left": false,
+      "source_isi_s": [
+        0.000520833,
+        0.00416667,
+        0.00833333,
+        0.0125
+      ],
+      "historical_recipe_sha256": "86af76c0ca28df2378e21cf1d50e5d13c0527697a6523d049fa5747ab4d3b5ad",
+      "samples_per_window": 60001,
+      "windows": 1,
+      "topology_before": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 2,
+            "attach_segment": 0,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Left",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Right",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 2,
+            "attach_segment": 2,
+            "internode_delay_s": 0.002
+          }
+        ],
+        "ports": {
+          "left": "Left",
+          "main": "Left",
+          "right": "Right",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      },
+      "first_delay1_overrides_s": {
+        "Root": 0.002,
+        "Left": 0.002,
+        "Right": 0.002
+      }
+    },
+    {
+      "id": "chain_delay_span480_f20000",
+      "topology_kind": "chain_delay",
+      "span_ms": 480,
+      "frequency_hz": 20000,
+      "grow_left": false,
+      "source_isi_s": [
+        0.01,
+        0.08,
+        0.16,
+        0.24
+      ],
+      "historical_recipe_sha256": "f268d6bb64ad086a9727407c85b930bc04d2c25a41eed2a183baadbe159567c2",
+      "samples_per_window": 30001,
+      "windows": 1,
+      "topology_before": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 2,
+            "attach_segment": 0,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Left",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Right",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 2,
+            "attach_segment": 2,
+            "internode_delay_s": 0.002
+          }
+        ],
+        "ports": {
+          "left": "Left",
+          "main": "Left",
+          "right": "Right",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      },
+      "first_delay1_overrides_s": {
+        "Root": 0.002,
+        "Left": 0.002,
+        "Right": 0.002
+      }
+    },
+    {
+      "id": "chain_delay_span480_f40000",
+      "topology_kind": "chain_delay",
+      "span_ms": 480,
+      "frequency_hz": 40000,
+      "grow_left": false,
+      "source_isi_s": [
+        0.01,
+        0.08,
+        0.16,
+        0.24
+      ],
+      "historical_recipe_sha256": "f268d6bb64ad086a9727407c85b930bc04d2c25a41eed2a183baadbe159567c2",
+      "samples_per_window": 60001,
+      "windows": 1,
+      "topology_before": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 2,
+            "attach_segment": 0,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Left",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Right",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 2,
+            "attach_segment": 2,
+            "internode_delay_s": 0.002
+          }
+        ],
+        "ports": {
+          "left": "Left",
+          "main": "Left",
+          "right": "Right",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      },
+      "first_delay1_overrides_s": {
+        "Root": 0.002,
+        "Left": 0.002,
+        "Right": 0.002
+      }
+    },
+    {
+      "id": "mixed_span25_f20000",
+      "topology_kind": "mixed",
+      "span_ms": 25,
+      "frequency_hz": 20000,
+      "grow_left": false,
+      "source_isi_s": [
+        0.000520833,
+        0.00416667,
+        0.00833333,
+        0.0125
+      ],
+      "historical_recipe_sha256": "86af76c0ca28df2378e21cf1d50e5d13c0527697a6523d049fa5747ab4d3b5ad",
+      "samples_per_window": 30001,
+      "windows": 1,
+      "topology_before": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChain",
+            "segments": 1,
+            "attach_segment": 0
+          },
+          {
+            "id": "Leaf1",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Leaf2",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Leaf3",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Leaf4",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          }
+        ],
+        "ports": {
+          "main": "Leaf4",
+          "p1": "Leaf1",
+          "p2": "Leaf2",
+          "p3": "Leaf3",
+          "p4": "Leaf4",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      },
+      "first_delay1_overrides_s": {
+        "Leaf1": 0.027,
+        "Leaf2": 0.02275,
+        "Leaf3": 0.01465,
+        "Leaf4": 0.002
+      }
+    },
+    {
+      "id": "mixed_span25_f40000",
+      "topology_kind": "mixed",
+      "span_ms": 25,
+      "frequency_hz": 40000,
+      "grow_left": false,
+      "source_isi_s": [
+        0.000520833,
+        0.00416667,
+        0.00833333,
+        0.0125
+      ],
+      "historical_recipe_sha256": "86af76c0ca28df2378e21cf1d50e5d13c0527697a6523d049fa5747ab4d3b5ad",
+      "samples_per_window": 60001,
+      "windows": 1,
+      "topology_before": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChain",
+            "segments": 1,
+            "attach_segment": 0
+          },
+          {
+            "id": "Leaf1",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Leaf2",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Leaf3",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Leaf4",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          }
+        ],
+        "ports": {
+          "main": "Leaf4",
+          "p1": "Leaf1",
+          "p2": "Leaf2",
+          "p3": "Leaf3",
+          "p4": "Leaf4",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      },
+      "first_delay1_overrides_s": {
+        "Leaf1": 0.027,
+        "Leaf2": 0.02275,
+        "Leaf3": 0.01465,
+        "Leaf4": 0.002
+      }
+    },
+    {
+      "id": "mixed_span480_f20000",
+      "topology_kind": "mixed",
+      "span_ms": 480,
+      "frequency_hz": 20000,
+      "grow_left": false,
+      "source_isi_s": [
+        0.01,
+        0.08,
+        0.16,
+        0.24
+      ],
+      "historical_recipe_sha256": "f268d6bb64ad086a9727407c85b930bc04d2c25a41eed2a183baadbe159567c2",
+      "samples_per_window": 30001,
+      "windows": 1,
+      "topology_before": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChain",
+            "segments": 1,
+            "attach_segment": 0
+          },
+          {
+            "id": "Leaf1",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Leaf2",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Leaf3",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Leaf4",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          }
+        ],
+        "ports": {
+          "main": "Leaf4",
+          "p1": "Leaf1",
+          "p2": "Leaf2",
+          "p3": "Leaf3",
+          "p4": "Leaf4",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      },
+      "first_delay1_overrides_s": {
+        "Leaf1": 0.027,
+        "Leaf2": 0.02275,
+        "Leaf3": 0.01465,
+        "Leaf4": 0.002
+      }
+    },
+    {
+      "id": "mixed_span480_f40000",
+      "topology_kind": "mixed",
+      "span_ms": 480,
+      "frequency_hz": 40000,
+      "grow_left": false,
+      "source_isi_s": [
+        0.01,
+        0.08,
+        0.16,
+        0.24
+      ],
+      "historical_recipe_sha256": "f268d6bb64ad086a9727407c85b930bc04d2c25a41eed2a183baadbe159567c2",
+      "samples_per_window": 60001,
+      "windows": 1,
+      "topology_before": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChain",
+            "segments": 1,
+            "attach_segment": 0
+          },
+          {
+            "id": "Leaf1",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Leaf2",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Leaf3",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Leaf4",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          }
+        ],
+        "ports": {
+          "main": "Leaf4",
+          "p1": "Leaf1",
+          "p2": "Leaf2",
+          "p3": "Leaf3",
+          "p4": "Leaf4",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      },
+      "first_delay1_overrides_s": {
+        "Leaf1": 0.027,
+        "Leaf2": 0.02275,
+        "Leaf3": 0.01465,
+        "Leaf4": 0.002
+      }
+    },
+    {
+      "id": "chain_growth_span25_f20000",
+      "topology_kind": "chain",
+      "span_ms": 25,
+      "frequency_hz": 20000,
+      "grow_left": true,
+      "source_isi_s": [
+        0.000520833,
+        0.00416667,
+        0.00833333,
+        0.0125
+      ],
+      "historical_recipe_sha256": "86af76c0ca28df2378e21cf1d50e5d13c0527697a6523d049fa5747ab4d3b5ad",
+      "samples_per_window": 30001,
+      "windows": 2,
+      "topology_before": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChain",
+            "segments": 2,
+            "attach_segment": 0
+          },
+          {
+            "id": "Left",
+            "parent": "Root",
+            "carrier": "NAxoneChain",
+            "segments": 3,
+            "attach_segment": 1
+          },
+          {
+            "id": "Right",
+            "parent": "Root",
+            "carrier": "NAxoneChain",
+            "segments": 2,
+            "attach_segment": 2
+          }
+        ],
+        "ports": {
+          "left": "Left",
+          "main": "Left",
+          "right": "Right",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      },
+      "first_delay1_overrides_s": {},
+      "topology_after": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChain",
+            "segments": 2,
+            "attach_segment": 0
+          },
+          {
+            "id": "Left",
+            "parent": "Root",
+            "carrier": "NAxoneChain",
+            "segments": 7,
+            "attach_segment": 1
+          },
+          {
+            "id": "Right",
+            "parent": "Root",
+            "carrier": "NAxoneChain",
+            "segments": 2,
+            "attach_segment": 2
+          }
+        ],
+        "ports": {
+          "left": "Left",
+          "main": "Left",
+          "right": "Right",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      }
+    },
+    {
+      "id": "chain_growth_span25_f40000",
+      "topology_kind": "chain",
+      "span_ms": 25,
+      "frequency_hz": 40000,
+      "grow_left": true,
+      "source_isi_s": [
+        0.000520833,
+        0.00416667,
+        0.00833333,
+        0.0125
+      ],
+      "historical_recipe_sha256": "86af76c0ca28df2378e21cf1d50e5d13c0527697a6523d049fa5747ab4d3b5ad",
+      "samples_per_window": 60001,
+      "windows": 2,
+      "topology_before": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChain",
+            "segments": 2,
+            "attach_segment": 0
+          },
+          {
+            "id": "Left",
+            "parent": "Root",
+            "carrier": "NAxoneChain",
+            "segments": 3,
+            "attach_segment": 1
+          },
+          {
+            "id": "Right",
+            "parent": "Root",
+            "carrier": "NAxoneChain",
+            "segments": 2,
+            "attach_segment": 2
+          }
+        ],
+        "ports": {
+          "left": "Left",
+          "main": "Left",
+          "right": "Right",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      },
+      "first_delay1_overrides_s": {},
+      "topology_after": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChain",
+            "segments": 2,
+            "attach_segment": 0
+          },
+          {
+            "id": "Left",
+            "parent": "Root",
+            "carrier": "NAxoneChain",
+            "segments": 7,
+            "attach_segment": 1
+          },
+          {
+            "id": "Right",
+            "parent": "Root",
+            "carrier": "NAxoneChain",
+            "segments": 2,
+            "attach_segment": 2
+          }
+        ],
+        "ports": {
+          "left": "Left",
+          "main": "Left",
+          "right": "Right",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      }
+    },
+    {
+      "id": "chain_delay_growth_span25_f20000",
+      "topology_kind": "chain_delay",
+      "span_ms": 25,
+      "frequency_hz": 20000,
+      "grow_left": true,
+      "source_isi_s": [
+        0.000520833,
+        0.00416667,
+        0.00833333,
+        0.0125
+      ],
+      "historical_recipe_sha256": "86af76c0ca28df2378e21cf1d50e5d13c0527697a6523d049fa5747ab4d3b5ad",
+      "samples_per_window": 30001,
+      "windows": 2,
+      "topology_before": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 2,
+            "attach_segment": 0,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Left",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Right",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 2,
+            "attach_segment": 2,
+            "internode_delay_s": 0.002
+          }
+        ],
+        "ports": {
+          "left": "Left",
+          "main": "Left",
+          "right": "Right",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      },
+      "first_delay1_overrides_s": {
+        "Root": 0.002,
+        "Left": 0.002,
+        "Right": 0.002
+      },
+      "topology_after": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 2,
+            "attach_segment": 0,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Left",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 7,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Right",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 2,
+            "attach_segment": 2,
+            "internode_delay_s": 0.002
+          }
+        ],
+        "ports": {
+          "left": "Left",
+          "main": "Left",
+          "right": "Right",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      }
+    },
+    {
+      "id": "chain_delay_growth_span25_f40000",
+      "topology_kind": "chain_delay",
+      "span_ms": 25,
+      "frequency_hz": 40000,
+      "grow_left": true,
+      "source_isi_s": [
+        0.000520833,
+        0.00416667,
+        0.00833333,
+        0.0125
+      ],
+      "historical_recipe_sha256": "86af76c0ca28df2378e21cf1d50e5d13c0527697a6523d049fa5747ab4d3b5ad",
+      "samples_per_window": 60001,
+      "windows": 2,
+      "topology_before": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 2,
+            "attach_segment": 0,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Left",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 3,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Right",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 2,
+            "attach_segment": 2,
+            "internode_delay_s": 0.002
+          }
+        ],
+        "ports": {
+          "left": "Left",
+          "main": "Left",
+          "right": "Right",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      },
+      "first_delay1_overrides_s": {
+        "Root": 0.002,
+        "Left": 0.002,
+        "Right": 0.002
+      },
+      "topology_after": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "Root",
+            "parent": "",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 2,
+            "attach_segment": 0,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Left",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 7,
+            "attach_segment": 1,
+            "internode_delay_s": 0.002
+          },
+          {
+            "id": "Right",
+            "parent": "Root",
+            "carrier": "NAxoneChainAndDelay",
+            "segments": 2,
+            "attach_segment": 2,
+            "internode_delay_s": 0.002
+          }
+        ],
+        "ports": {
+          "left": "Left",
+          "main": "Left",
+          "right": "Right",
+          "trunk": "Root"
+        },
+        "output_port": "main"
+      }
+    }
+  ],
+  "total_cases": 16,
+  "total_windows": 20,
+  "total_actual_samples_expected": 900020,
+  "scientific_result": null,
+  "models_executed_by_generator": false
+}
