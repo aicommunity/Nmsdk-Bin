@@ -1,0 +1,892 @@
+{
+  "M": 4,
+  "corpus": {
+    "bin_commit": "e3fffd3f3f25df3fa9905a8de16fc684dc3e96b0",
+    "record": {
+      "bytes": 158593,
+      "sha256": "7c08e2766c8073cd4e049bce3e667b472d562315648af35bf46c3e9cfb72f6f3"
+    },
+    "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span200_f20000.json"
+  },
+  "end_tick": 30000,
+  "frequency_hz": 20000,
+  "full_P8_accepted": false,
+  "id": "p8_training_inputs_span200_r16_cyclic_offset5_hetero_teacher_frozen",
+  "initial": "hetero",
+  "kind": "axone_p8_training_input_binding",
+  "method": "teacher_frozen",
+  "models_executed": false,
+  "outstanding_admission": [
+    "exact_physical_topology_and_all_bindings",
+    "actual_executor_and_window_writer",
+    "scalar_byte_file_count_reservation",
+    "full_scientific_scenario_matrix",
+    "real_model_export_joint_Cal_and_frozen_Test",
+    "independent_scientific_reader"
+  ],
+  "panel": {
+    "record": {
+      "bytes": 11185,
+      "sha256": "bf69c98648970e86705f3f3ed66560ed442aa0dd6a4b748025d5a7731ea661f0"
+    },
+    "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/common-input-panels-v1/p8_inputs_span200_r16_cyclic_offset5.json"
+  },
+  "physical_and_algorithm_parameters": {
+    "axon": {
+      "initial_internode_delay_s": 0.002,
+      "maximum_internode_delay_s": 0.6,
+      "node_channel_capacity_f": 2.5e-11,
+      "node_integration": true,
+      "node_stabilizer": true,
+      "node_threshold": 0.02,
+      "node_threshold_off": 0.0,
+      "node_time_constant_s": 0.00144,
+      "private_leaf": "NAxoneChainAndDelay",
+      "private_leaf_nodes": 3,
+      "private_paths": 4,
+      "shared_stem": "NAxoneChain",
+      "shared_stem_nodes": 1,
+      "source_packet_routing": "entire unchanged packet on every path"
+    },
+    "feedback_delay_s": 0.002,
+    "initial_delay_ticks": [
+      100,
+      140,
+      220,
+      40
+    ],
+    "learning_presentations": 120,
+    "maximum_delay_ticks": 12000,
+    "maximum_presentations": 128,
+    "normalization_changes_allowed": false,
+    "receiver_reference": {
+      "analysis_manifest_sha256": "a1fe7f6bcf26751b68ae5333d6840af89c91d7d7c7081f757c6d7d69e603c136",
+      "analysis_relative": "Experiments/common-conditions-full-89d084b1-01-kernel-analysis-01",
+      "archive_relative": "NativeChecks/common-conditions-full-89d084b1-01/native-gate/native/AxoneReceiverKernel/independent_c25pf/receiver-archive.json",
+      "archive_sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726",
+      "capacity_f": 2.5e-11,
+      "native_gate_relative": "NativeChecks/common-conditions-full-89d084b1-01",
+      "native_manifest_sha256": "3415e8d02df139c712c18cb7960ac1956aec7835d079dd96d6bd1abbe27937bd",
+      "neuron_class": "AxoneReceiverKernel_independent_c25pf_Neuron",
+      "short_cable_length": 1,
+      "soma_fwhm_s": 0.0016681288881611658,
+      "somas": 4,
+      "synchronization_tolerance_s": 0.0001,
+      "tolerance_rule": "max(2dt,0.05*measured_soma_FWHM)"
+    },
+    "receiving_bank_domain": {
+      "resistance_ohm": [
+        86000000.0
+      ],
+      "synapses": [
+        1
+      ]
+    },
+    "rule": {
+      "declared_feedback_latency_s": 0.002,
+      "desired_lead_s": 0.001,
+      "learning_rate_s": 0.005,
+      "trace_time_constant_s": 0.02
+    },
+    "source": {
+      "amplitude": 1.0,
+      "clock_calibration_and_test": "monotonic with explicit full reset",
+      "clock_train": "rewind before each window",
+      "dataset": "NDatasetMatrix",
+      "frequency_deviation": 0.0,
+      "generator": "NPulseGeneratorTransit",
+      "pulse_width_s": 0.001,
+      "repeat_delay_s": 2.0,
+      "state_generation": 2
+    },
+    "tolerances": {
+      "amplitude_absolute": 0.0,
+      "amplitude_relative": 0.01,
+      "sync_s": 0.0001
+    }
+  },
+  "prototype": {
+    "record": {
+      "bytes": 3868,
+      "sha256": "1a8ce2a76f7e2b3be54fc471cdb96434d5250d71e47106b57d0d31ac20e600cf"
+    },
+    "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span200_hetero_teacher_frozen.json"
+  },
+  "receiver_count": 16,
+  "receiver_targets": [
+    {
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3fb999999999999a",
+        "3fb7777806a1dab1",
+        "3f8111109e88c1b0"
+      ],
+      "learning_presentations": 120,
+      "local_feedback_enabled": true,
+      "maximum_presentations": 128,
+      "original_row": {
+        "expected_relative_ticks": [
+          0,
+          2000,
+          3833,
+          4000
+        ],
+        "expected_source_ticks": [
+          84,
+          2084,
+          3917,
+          4084
+        ],
+        "historical_isi_decimal_s": [
+          "0.00416667",
+          "0.1",
+          "0.0916667",
+          "0.00833333"
+        ],
+        "id": "matrix_5",
+        "isi_s": [
+          0.00416667,
+          0.1,
+          0.0916667,
+          0.00833333
+        ],
+        "role": "legacy_foil"
+      },
+      "plasticity_enabled": false,
+      "receiver_id": "R01",
+      "target_historical_index": 5,
+      "target_sample_id": "matrix_5",
+      "teacher_enabled": true,
+      "teacher_first_isi_binary64_be": "3fcab4e8639af3d1",
+      "teacher_first_isi_s": 0.208645867
+    },
+    {
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3f9111134dba9df6",
+        "3f9111134dba9df6",
+        "3fc5555821294574"
+      ],
+      "learning_presentations": 120,
+      "local_feedback_enabled": true,
+      "maximum_presentations": 128,
+      "original_row": {
+        "expected_relative_ticks": [
+          0,
+          333,
+          667,
+          4000
+        ],
+        "expected_source_ticks": [
+          84,
+          417,
+          751,
+          4084
+        ],
+        "historical_isi_decimal_s": [
+          "0.00416667",
+          "0.0166667",
+          "0.0166667",
+          "0.166667"
+        ],
+        "id": "matrix_6",
+        "isi_s": [
+          0.00416667,
+          0.0166667,
+          0.0166667,
+          0.166667
+        ],
+        "role": "legacy_foil"
+      },
+      "plasticity_enabled": false,
+      "receiver_id": "R02",
+      "target_historical_index": 6,
+      "target_sample_id": "matrix_6",
+      "teacher_enabled": true,
+      "teacher_first_isi_binary64_be": "3fcab4eb7e2c9a82",
+      "teacher_first_isi_s": 0.208646237
+    },
+    {
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3fc5555821294574",
+        "3f9111134dba9df6",
+        "3f9111134dba9df6"
+      ],
+      "learning_presentations": 120,
+      "local_feedback_enabled": true,
+      "maximum_presentations": 128,
+      "original_row": {
+        "expected_relative_ticks": [
+          0,
+          3333,
+          3667,
+          4000
+        ],
+        "expected_source_ticks": [
+          84,
+          3417,
+          3751,
+          4084
+        ],
+        "historical_isi_decimal_s": [
+          "0.00416667",
+          "0.166667",
+          "0.0166667",
+          "0.0166667"
+        ],
+        "id": "matrix_7",
+        "isi_s": [
+          0.00416667,
+          0.166667,
+          0.0166667,
+          0.0166667
+        ],
+        "role": "legacy_foil"
+      },
+      "plasticity_enabled": false,
+      "receiver_id": "R03",
+      "target_historical_index": 7,
+      "target_sample_id": "matrix_7",
+      "teacher_enabled": true,
+      "teacher_first_isi_binary64_be": "3fcab4eb7e2c9a82",
+      "teacher_first_isi_s": 0.208646237
+    },
+    {
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3fa1110ff2bc4a9f",
+        "3fb11111a03b744a",
+        "3fb999999999999a"
+      ],
+      "learning_presentations": 120,
+      "local_feedback_enabled": true,
+      "maximum_presentations": 128,
+      "original_row": {
+        "expected_relative_ticks": [
+          0,
+          666,
+          2000,
+          4000
+        ],
+        "expected_source_ticks": [
+          84,
+          750,
+          2084,
+          4084
+        ],
+        "historical_isi_decimal_s": [
+          "0.00416667",
+          "0.0333333",
+          "0.0666667",
+          "0.1"
+        ],
+        "id": "matrix_0",
+        "isi_s": [
+          0.00416667,
+          0.0333333,
+          0.0666667,
+          0.1
+        ],
+        "role": "target"
+      },
+      "plasticity_enabled": false,
+      "receiver_id": "R04",
+      "target_historical_index": 0,
+      "target_sample_id": "matrix_0",
+      "teacher_enabled": true,
+      "teacher_first_isi_binary64_be": "3fcab4e8232e472a",
+      "teacher_first_isi_s": 0.208645837
+    },
+    {
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3fb999999999999a",
+        "3fb11111a03b744a",
+        "3fa1110ff2bc4a9f"
+      ],
+      "learning_presentations": 120,
+      "local_feedback_enabled": true,
+      "maximum_presentations": 128,
+      "original_row": {
+        "expected_relative_ticks": [
+          0,
+          2000,
+          3333,
+          4000
+        ],
+        "expected_source_ticks": [
+          84,
+          2084,
+          3417,
+          4084
+        ],
+        "historical_isi_decimal_s": [
+          "0.00416667",
+          "0.1",
+          "0.0666667",
+          "0.0333333"
+        ],
+        "id": "matrix_1",
+        "isi_s": [
+          0.00416667,
+          0.1,
+          0.0666667,
+          0.0333333
+        ],
+        "role": "legacy_foil"
+      },
+      "plasticity_enabled": false,
+      "receiver_id": "R05",
+      "target_historical_index": 1,
+      "target_sample_id": "matrix_1",
+      "teacher_enabled": true,
+      "teacher_first_isi_binary64_be": "3fcab4e8232e472a",
+      "teacher_first_isi_s": 0.208645837
+    },
+    {
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3fb11111a03b744a",
+        "3fa1110ff2bc4a9f",
+        "3fb999999999999a"
+      ],
+      "learning_presentations": 120,
+      "local_feedback_enabled": true,
+      "maximum_presentations": 128,
+      "original_row": {
+        "expected_relative_ticks": [
+          0,
+          1333,
+          2000,
+          4000
+        ],
+        "expected_source_ticks": [
+          84,
+          1417,
+          2084,
+          4084
+        ],
+        "historical_isi_decimal_s": [
+          "0.00416667",
+          "0.0666667",
+          "0.0333333",
+          "0.1"
+        ],
+        "id": "matrix_2",
+        "isi_s": [
+          0.00416667,
+          0.0666667,
+          0.0333333,
+          0.1
+        ],
+        "role": "legacy_foil"
+      },
+      "plasticity_enabled": false,
+      "receiver_id": "R06",
+      "target_historical_index": 2,
+      "target_sample_id": "matrix_2",
+      "teacher_enabled": true,
+      "teacher_first_isi_binary64_be": "3fcab4e8232e472a",
+      "teacher_first_isi_s": 0.208645837
+    },
+    {
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3fb11111a03b744a",
+        "3fb11111a03b744a",
+        "3fb11111a03b744a"
+      ],
+      "learning_presentations": 120,
+      "local_feedback_enabled": true,
+      "maximum_presentations": 128,
+      "original_row": {
+        "expected_relative_ticks": [
+          0,
+          1333,
+          2667,
+          4000
+        ],
+        "expected_source_ticks": [
+          84,
+          1417,
+          2751,
+          4084
+        ],
+        "historical_isi_decimal_s": [
+          "0.00416667",
+          "0.0666667",
+          "0.0666667",
+          "0.0666667"
+        ],
+        "id": "matrix_3",
+        "isi_s": [
+          0.00416667,
+          0.0666667,
+          0.0666667,
+          0.0666667
+        ],
+        "role": "legacy_foil"
+      },
+      "plasticity_enabled": false,
+      "receiver_id": "R07",
+      "target_historical_index": 3,
+      "target_sample_id": "matrix_3",
+      "teacher_enabled": true,
+      "teacher_first_isi_binary64_be": "3fcab4e8f9eddc00",
+      "teacher_first_isi_s": 0.208645937
+    },
+    {
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3f8111109e88c1b0",
+        "3fb7777806a1dab1",
+        "3fb999999999999a"
+      ],
+      "learning_presentations": 120,
+      "local_feedback_enabled": true,
+      "maximum_presentations": 128,
+      "original_row": {
+        "expected_relative_ticks": [
+          0,
+          166,
+          2000,
+          4000
+        ],
+        "expected_source_ticks": [
+          84,
+          250,
+          2084,
+          4084
+        ],
+        "historical_isi_decimal_s": [
+          "0.00416667",
+          "0.00833333",
+          "0.0916667",
+          "0.1"
+        ],
+        "id": "matrix_4",
+        "isi_s": [
+          0.00416667,
+          0.00833333,
+          0.0916667,
+          0.1
+        ],
+        "role": "legacy_foil"
+      },
+      "plasticity_enabled": false,
+      "receiver_id": "R08",
+      "target_historical_index": 4,
+      "target_sample_id": "matrix_4",
+      "teacher_enabled": true,
+      "teacher_first_isi_binary64_be": "3fcab4e8639af3d1",
+      "teacher_first_isi_s": 0.208645867
+    },
+    {
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3fb999999999999a",
+        "3fb7777806a1dab1",
+        "3f8111109e88c1b0"
+      ],
+      "learning_presentations": 120,
+      "local_feedback_enabled": true,
+      "maximum_presentations": 128,
+      "original_row": {
+        "expected_relative_ticks": [
+          0,
+          2000,
+          3833,
+          4000
+        ],
+        "expected_source_ticks": [
+          84,
+          2084,
+          3917,
+          4084
+        ],
+        "historical_isi_decimal_s": [
+          "0.00416667",
+          "0.1",
+          "0.0916667",
+          "0.00833333"
+        ],
+        "id": "matrix_5",
+        "isi_s": [
+          0.00416667,
+          0.1,
+          0.0916667,
+          0.00833333
+        ],
+        "role": "legacy_foil"
+      },
+      "plasticity_enabled": false,
+      "receiver_id": "R09",
+      "target_historical_index": 5,
+      "target_sample_id": "matrix_5",
+      "teacher_enabled": true,
+      "teacher_first_isi_binary64_be": "3fcab4e8639af3d1",
+      "teacher_first_isi_s": 0.208645867
+    },
+    {
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3f9111134dba9df6",
+        "3f9111134dba9df6",
+        "3fc5555821294574"
+      ],
+      "learning_presentations": 120,
+      "local_feedback_enabled": true,
+      "maximum_presentations": 128,
+      "original_row": {
+        "expected_relative_ticks": [
+          0,
+          333,
+          667,
+          4000
+        ],
+        "expected_source_ticks": [
+          84,
+          417,
+          751,
+          4084
+        ],
+        "historical_isi_decimal_s": [
+          "0.00416667",
+          "0.0166667",
+          "0.0166667",
+          "0.166667"
+        ],
+        "id": "matrix_6",
+        "isi_s": [
+          0.00416667,
+          0.0166667,
+          0.0166667,
+          0.166667
+        ],
+        "role": "legacy_foil"
+      },
+      "plasticity_enabled": false,
+      "receiver_id": "R10",
+      "target_historical_index": 6,
+      "target_sample_id": "matrix_6",
+      "teacher_enabled": true,
+      "teacher_first_isi_binary64_be": "3fcab4eb7e2c9a82",
+      "teacher_first_isi_s": 0.208646237
+    },
+    {
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3fc5555821294574",
+        "3f9111134dba9df6",
+        "3f9111134dba9df6"
+      ],
+      "learning_presentations": 120,
+      "local_feedback_enabled": true,
+      "maximum_presentations": 128,
+      "original_row": {
+        "expected_relative_ticks": [
+          0,
+          3333,
+          3667,
+          4000
+        ],
+        "expected_source_ticks": [
+          84,
+          3417,
+          3751,
+          4084
+        ],
+        "historical_isi_decimal_s": [
+          "0.00416667",
+          "0.166667",
+          "0.0166667",
+          "0.0166667"
+        ],
+        "id": "matrix_7",
+        "isi_s": [
+          0.00416667,
+          0.166667,
+          0.0166667,
+          0.0166667
+        ],
+        "role": "legacy_foil"
+      },
+      "plasticity_enabled": false,
+      "receiver_id": "R11",
+      "target_historical_index": 7,
+      "target_sample_id": "matrix_7",
+      "teacher_enabled": true,
+      "teacher_first_isi_binary64_be": "3fcab4eb7e2c9a82",
+      "teacher_first_isi_s": 0.208646237
+    },
+    {
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3fa1110ff2bc4a9f",
+        "3fb11111a03b744a",
+        "3fb999999999999a"
+      ],
+      "learning_presentations": 120,
+      "local_feedback_enabled": true,
+      "maximum_presentations": 128,
+      "original_row": {
+        "expected_relative_ticks": [
+          0,
+          666,
+          2000,
+          4000
+        ],
+        "expected_source_ticks": [
+          84,
+          750,
+          2084,
+          4084
+        ],
+        "historical_isi_decimal_s": [
+          "0.00416667",
+          "0.0333333",
+          "0.0666667",
+          "0.1"
+        ],
+        "id": "matrix_0",
+        "isi_s": [
+          0.00416667,
+          0.0333333,
+          0.0666667,
+          0.1
+        ],
+        "role": "target"
+      },
+      "plasticity_enabled": false,
+      "receiver_id": "R12",
+      "target_historical_index": 0,
+      "target_sample_id": "matrix_0",
+      "teacher_enabled": true,
+      "teacher_first_isi_binary64_be": "3fcab4e8232e472a",
+      "teacher_first_isi_s": 0.208645837
+    },
+    {
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3fb999999999999a",
+        "3fb11111a03b744a",
+        "3fa1110ff2bc4a9f"
+      ],
+      "learning_presentations": 120,
+      "local_feedback_enabled": true,
+      "maximum_presentations": 128,
+      "original_row": {
+        "expected_relative_ticks": [
+          0,
+          2000,
+          3333,
+          4000
+        ],
+        "expected_source_ticks": [
+          84,
+          2084,
+          3417,
+          4084
+        ],
+        "historical_isi_decimal_s": [
+          "0.00416667",
+          "0.1",
+          "0.0666667",
+          "0.0333333"
+        ],
+        "id": "matrix_1",
+        "isi_s": [
+          0.00416667,
+          0.1,
+          0.0666667,
+          0.0333333
+        ],
+        "role": "legacy_foil"
+      },
+      "plasticity_enabled": false,
+      "receiver_id": "R13",
+      "target_historical_index": 1,
+      "target_sample_id": "matrix_1",
+      "teacher_enabled": true,
+      "teacher_first_isi_binary64_be": "3fcab4e8232e472a",
+      "teacher_first_isi_s": 0.208645837
+    },
+    {
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3fb11111a03b744a",
+        "3fa1110ff2bc4a9f",
+        "3fb999999999999a"
+      ],
+      "learning_presentations": 120,
+      "local_feedback_enabled": true,
+      "maximum_presentations": 128,
+      "original_row": {
+        "expected_relative_ticks": [
+          0,
+          1333,
+          2000,
+          4000
+        ],
+        "expected_source_ticks": [
+          84,
+          1417,
+          2084,
+          4084
+        ],
+        "historical_isi_decimal_s": [
+          "0.00416667",
+          "0.0666667",
+          "0.0333333",
+          "0.1"
+        ],
+        "id": "matrix_2",
+        "isi_s": [
+          0.00416667,
+          0.0666667,
+          0.0333333,
+          0.1
+        ],
+        "role": "legacy_foil"
+      },
+      "plasticity_enabled": false,
+      "receiver_id": "R14",
+      "target_historical_index": 2,
+      "target_sample_id": "matrix_2",
+      "teacher_enabled": true,
+      "teacher_first_isi_binary64_be": "3fcab4e8232e472a",
+      "teacher_first_isi_s": 0.208645837
+    },
+    {
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3fb11111a03b744a",
+        "3fb11111a03b744a",
+        "3fb11111a03b744a"
+      ],
+      "learning_presentations": 120,
+      "local_feedback_enabled": true,
+      "maximum_presentations": 128,
+      "original_row": {
+        "expected_relative_ticks": [
+          0,
+          1333,
+          2667,
+          4000
+        ],
+        "expected_source_ticks": [
+          84,
+          1417,
+          2751,
+          4084
+        ],
+        "historical_isi_decimal_s": [
+          "0.00416667",
+          "0.0666667",
+          "0.0666667",
+          "0.0666667"
+        ],
+        "id": "matrix_3",
+        "isi_s": [
+          0.00416667,
+          0.0666667,
+          0.0666667,
+          0.0666667
+        ],
+        "role": "legacy_foil"
+      },
+      "plasticity_enabled": false,
+      "receiver_id": "R15",
+      "target_historical_index": 3,
+      "target_sample_id": "matrix_3",
+      "teacher_enabled": true,
+      "teacher_first_isi_binary64_be": "3fcab4e8f9eddc00",
+      "teacher_first_isi_s": 0.208645937
+    },
+    {
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3f8111109e88c1b0",
+        "3fb7777806a1dab1",
+        "3fb999999999999a"
+      ],
+      "learning_presentations": 120,
+      "local_feedback_enabled": true,
+      "maximum_presentations": 128,
+      "original_row": {
+        "expected_relative_ticks": [
+          0,
+          166,
+          2000,
+          4000
+        ],
+        "expected_source_ticks": [
+          84,
+          250,
+          2084,
+          4084
+        ],
+        "historical_isi_decimal_s": [
+          "0.00416667",
+          "0.00833333",
+          "0.0916667",
+          "0.1"
+        ],
+        "id": "matrix_4",
+        "isi_s": [
+          0.00416667,
+          0.00833333,
+          0.0916667,
+          0.1
+        ],
+        "role": "legacy_foil"
+      },
+      "plasticity_enabled": false,
+      "receiver_id": "R16",
+      "target_historical_index": 4,
+      "target_sample_id": "matrix_4",
+      "teacher_enabled": true,
+      "teacher_first_isi_binary64_be": "3fcab4e8639af3d1",
+      "teacher_first_isi_s": 0.208645867
+    }
+  ],
+  "role": "rule_comparison",
+  "runtime_execution_allowed": false,
+  "scheduling": {
+    "budgets_are_per_receiver": true,
+    "extra_measurements_charged_to_same_budget": true,
+    "final_fresh_joint_readout_required": true,
+    "local_trace_policy": "original_algorithm_reset_before_new_presentation",
+    "one_physical_window_open_at_once": true,
+    "round_robin_step": "managed_anchor_input_pair_or_local_epoch_including_ensuing_whole_final_pass",
+    "scheduling_is_external_experimental_control": true,
+    "sessions_restarted_at_switch": false,
+    "supported_coordinators": [
+      "complete_sessions",
+      "safe_step_round_robin"
+    ]
+  },
+  "schema_version": 1,
+  "scientific_case_complete": false,
+  "scientific_training_performed": false,
+  "span_ms": 200,
+  "target_offset": 5,
+  "target_policy": "cyclic_historical_targets",
+  "teacher_timing": {
+    "actual_source_and_teacher_onsets_must_be_recorded": true,
+    "offset_after_last_input_s": 0.004479167000000006,
+    "other_targets_rule": "binary64_left_to_right_sum_of_original_ISI_plus_original_span_offset",
+    "prototype_matrix_0_value_preserved": true,
+    "timing_selected_using_Test": false
+  },
+  "training_input_policy": {
+    "Cal_or_Test_rows_available_to_training": false,
+    "one_ordinary_generator_full_packet_to_every_path": true,
+    "only_selected_receiver_private_delays_may_change": true,
+    "pulse_ordinal_routing": false,
+    "shared_plasticity_requires_separate_coordinated_phase": true,
+    "targets_are_not_independent_training_replicates": true
+  },
+  "unique_target_classes": 8
+}

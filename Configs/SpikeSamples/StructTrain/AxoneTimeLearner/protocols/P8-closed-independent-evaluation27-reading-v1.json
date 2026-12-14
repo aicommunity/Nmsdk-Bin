@@ -1,0 +1,227 @@
+{
+  "kind": "axone_closed_independent_evaluation27_physical_reader",
+  "schema_version": 1,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "automatic_native_retry_allowed": false,
+  "full_P8_accepted": false,
+  "native_producer_root": "9c0606211a05c1c4899074348b0d6f1c66686a7d",
+  "native_producer_bin": "6014192d32bcc5e4a3396626331733d409136aaa",
+  "original_controller": {
+    "bytes": 25638,
+    "path": "C:\\Projects\\nmsdk-axone-control\\run-evaluation-native440.py",
+    "sha256": "e7a39e413852ca66ebe7df31ad7aef77ff0658f1ef10f75c40e7475f5024a717"
+  },
+  "native_owner": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\evaluation-native440-owner-01\\result.json",
+    "bytes": 2717,
+    "sha256": "0cd43ab48322431cf3a4ed70825bdefdd89c6fe48e9ef3bdf9ea0187e5e1c874"
+  },
+  "native_proof": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\independent-eval27-dbb6-c63c-n15-01\\result.json",
+    "bytes": 6072,
+    "sha256": "889bd32f8502b435941fc3b4dd42fa30a0245beeb04cadbe72f58adcd433dbe6"
+  },
+  "native_pointer": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\independent-eval27-dbb6-c63c-n15-01\\pointer.archive.json",
+    "bytes": 1066,
+    "sha256": "dda9c765561ee17e86b097e515a0c787e7b87bb347bd5ae03d686b5e31de1bd0"
+  },
+  "permanent_claim": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\evaluation-native440-first-native-claims-v1\\independent-eval27-dbb6-c63c-n15-01\\claim.json",
+    "bytes": 7004,
+    "sha256": "8794d3bac64db6dbef0afbdd01e987602a1e3fc9610ebab05d460088206a1f35"
+  },
+  "native_pid": 18420,
+  "native_creation_filetime": "134412976935165062",
+  "archive_primitive_root": "3ac76dc98329add901a867baf29ae702ead54c88",
+  "archive_primitive_functions": [
+    "need",
+    "private",
+    "record",
+    "read",
+    "bound",
+    "member",
+    "snapshot",
+    "allocation"
+  ],
+  "limits": {
+    "maximum_wall_seconds": 1800,
+    "maximum_processes": 16,
+    "memory_bytes": 2147483648
+  },
+  "expected_mutation_controls": 6,
+  "engineering_design": {
+    "run_id": "independent_evaluation_engineering",
+    "source_M": 2,
+    "frequency_hz": 2000,
+    "end_tick": 600,
+    "soma_channels": 2,
+    "targets": [
+      "target0",
+      "target1"
+    ],
+    "trials": [
+      {
+        "source_ticks": [
+          20,
+          180
+        ],
+        "pattern_isi": [
+          0.01,
+          0.08
+        ],
+        "sample_id": "target0"
+      },
+      {
+        "source_ticks": [
+          20,
+          200
+        ],
+        "pattern_isi": [
+          0.01,
+          0.09
+        ],
+        "sample_id": "target1"
+      },
+      {
+        "source_ticks": [
+          20,
+          240
+        ],
+        "pattern_isi": [
+          0.01,
+          0.11
+        ],
+        "sample_id": "test_foil"
+      }
+    ]
+  },
+  "physical_cases": {
+    "AxoneArborIndependentEvaluationCheck.TwoRecipientsCaptureFullPacketsWithoutThresholdEdits": {
+      "receivers": 2,
+      "phase": "IndependentTest",
+      "stored_ordinals": [
+        0,
+        1,
+        2
+      ],
+      "declared_ordinals": [
+        0,
+        1,
+        2
+      ],
+      "summary": "evaluation-summary.json",
+      "partial": false,
+      "cold_archive": false,
+      "refusal_cause_evidence": "not_applicable"
+    },
+    "AxoneArborIndependentEvaluationCheck.SixteenRecipientsShareOneCalculationPerTick": {
+      "receivers": 16,
+      "phase": "IndependentTest",
+      "stored_ordinals": [
+        0,
+        1,
+        2
+      ],
+      "declared_ordinals": [
+        0,
+        1,
+        2
+      ],
+      "summary": "evaluation-summary.json",
+      "partial": false,
+      "cold_archive": false,
+      "refusal_cause_evidence": "not_applicable"
+    },
+    "AxoneArborIndependentEvaluationCheck.RejectsForeignFrozenReceiverBeforeCalculation": {
+      "receivers": 2,
+      "phase": "IndependentTest",
+      "stored_ordinals": [],
+      "declared_ordinals": [],
+      "summary": null,
+      "partial": false,
+      "cold_archive": false,
+      "refusal_cause_evidence": "compiled_source_and_junit_only"
+    },
+    "AxoneArborIndependentEvaluationCheck.RejectsThresholdMutationBetweenWindows": {
+      "receivers": 2,
+      "phase": "IndependentTest",
+      "stored_ordinals": [
+        0
+      ],
+      "declared_ordinals": [
+        0
+      ],
+      "summary": null,
+      "partial": false,
+      "cold_archive": false,
+      "refusal_cause_evidence": "compiled_source_and_junit_only"
+    },
+    "AxoneArborIndependentEvaluationCheck.RequiresWholeRootResetAfterQueue": {
+      "receivers": 2,
+      "phase": "IndependentTest",
+      "stored_ordinals": [],
+      "declared_ordinals": [
+        0
+      ],
+      "summary": null,
+      "partial": false,
+      "cold_archive": false,
+      "refusal_cause_evidence": "compiled_source_and_junit_only"
+    },
+    "AxoneArborIndependentEvaluationCheck.PersistsPartialWindowWithoutAdvancingThePhase": {
+      "receivers": 2,
+      "phase": "IndependentTest",
+      "stored_ordinals": [
+        0
+      ],
+      "declared_ordinals": [
+        0
+      ],
+      "summary": "partial-evaluation-summary.json",
+      "partial": true,
+      "cold_archive": false,
+      "refusal_cause_evidence": "compiled_source_and_junit_only"
+    },
+    "AxoneArborIndependentEvaluationCheck.RejectsSwappedSourcePacketBeforeCapture": {
+      "receivers": 2,
+      "phase": "IndependentTest",
+      "stored_ordinals": [],
+      "declared_ordinals": [
+        0
+      ],
+      "summary": null,
+      "partial": false,
+      "cold_archive": false,
+      "refusal_cause_evidence": "compiled_source_and_junit_only"
+    },
+    "AxoneArborIndependentEvaluationCheck.RejectsChangedGeneratorAmplitude": {
+      "receivers": 2,
+      "phase": "IndependentTest",
+      "stored_ordinals": [],
+      "declared_ordinals": [],
+      "summary": null,
+      "partial": false,
+      "cold_archive": false,
+      "refusal_cause_evidence": "compiled_source_and_junit_only"
+    },
+    "AxoneArborIndependentEvaluationCheck.ColdImportUsesNewBindingsAndTheSameFrozenImages": {
+      "receivers": 2,
+      "phase": "ColdTargetReplay",
+      "stored_ordinals": [
+        0
+      ],
+      "declared_ordinals": [
+        0
+      ],
+      "summary": "cold-evaluation-summary.json",
+      "partial": false,
+      "cold_archive": true,
+      "refusal_cause_evidence": "compiled_source_and_junit_only_for_old_binding_refusal"
+    }
+  },
+  "potential_units": "arbitrary_model_units",
+  "first_full_scientific400_executed": false,
+  "external_kernel_handle_retained_by_this_reader": false
+}

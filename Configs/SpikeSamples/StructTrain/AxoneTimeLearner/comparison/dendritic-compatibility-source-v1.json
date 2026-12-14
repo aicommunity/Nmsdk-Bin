@@ -1,0 +1,48 @@
+{
+  "kind": "axone_dendritic_compatibility_source_declaration",
+  "schema_version": 1,
+  "id": "common_legacy480_existing_observations_v1",
+  "runtime_execution_allowed": false,
+  "new_training_allowed": false,
+  "new_native_model_execution_allowed": false,
+  "comparison_deferred_until_both_research_plans_complete": true,
+  "scope": "future_descriptive_comparison_of_existing_complete_observations_not_an_isolated_learning_site_experiment",
+  "axone_root_commit": "0f7f2bb4e33810430d3fa6b85685240fca847656",
+  "dendritic_root_commit": "26980c551bf90c6c1500427bee4e154a30431bc4",
+  "axone_bin_commit": "4bd4c3bf7d1b41fb8cda1ffd2037c122912d2ace",
+  "dendritic_bin_commit": "e0036af9665e0b5250a1ef0f0944a3adca61156f",
+  "source_audit_workspace_path": "Docs/StructTrain/AxoneTimeLearner/DendriticComparabilityAudit-20261201.json",
+  "axone_corpus_workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span480_f20000.json",
+  "axone_corpus_subset": "historical_matrix",
+  "dendritic_matrix_workspace_path": "Configs/SpikeSamples/StructTrain/SelectivityPhaseA/EXP00_baseline/Test/Parameters_00.xml",
+  "historical_pattern_count": 8,
+  "M": 4,
+  "target_isi_s": [0.01, 0.08, 0.16, 0.24],
+  "observation_window_from_trial_begin_s": [0.0, 1.5],
+  "reset_policy": "reset_per_trial",
+  "threshold_policy": "retain_each_observed_threshold_and_disclose_its_selection_inputs_and_confirmation",
+  "response_views": [
+    {"anchor": "first_actual_stimulus", "begin_offset_s": 0.0, "end": "common_observation_end", "foil_rule": "any_output_in_common_full_window_is_false_positive"},
+    {"anchor": "last_actual_stimulus", "begin_offset_s": 0.0, "end": "common_observation_end", "reject_target_outside_response_window": true, "foil_rule": "any_output_in_common_full_window_is_false_positive"}
+  ],
+  "clock_policy": {
+    "axone_frequency_hz": 20000,
+    "dendritic_frequency_hz": 2000,
+    "matched_frequency_claim_allowed": false,
+    "interpolating_or_decimating_old_traces_is_not_a_new_model_evaluation": true
+  },
+  "calibration_protocols_equal": false,
+  "receiver_profiles_equal": false,
+  "new_axone_cal16_test256_observed_by_dendritic_study": false,
+  "modern_paired_short_target_training_available": false,
+  "required_future_inputs": [
+    "specific_closed_Train_and_model_archive_for_each_state",
+    "genuine_closed_native_observations_and_independent_audits",
+    "all_actual_source_and_output_events_in_complete_common_window",
+    "complete_comparator_trace_and_effective_physics",
+    "frozen_threshold_and_its_original_calibration_provenance"
+  ],
+  "on_missing_inputs": "report_missing_no_imputation_no_automatic_model_or_training_rerun",
+  "original_classifications_rewritten": false,
+  "scientific_result": null
+}

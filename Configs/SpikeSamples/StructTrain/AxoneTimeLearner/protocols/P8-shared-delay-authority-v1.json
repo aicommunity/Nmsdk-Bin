@@ -1,0 +1,91 @@
+{
+  "kind": "axone_shared_delay_authority_contract",
+  "schema_version": 1,
+  "protocol_id": "P8-shared-delay-authority-v1",
+  "test_target": "Test_PulseLib_StorageComponents",
+  "runtime_execution_allowed": true,
+  "native_execution_performed": false,
+  "scientific_result": null,
+  "expected_test_ids": [
+    "AxoneTimeLearner.FactoryHasNoPhysicalChildrenAndRejectsMissingBindings",
+    "AxoneTimeLearner.ManagedTerminalAlignmentRequiresFreshVerification",
+    "AxoneTimeLearner.RejectsForeignTerminalConsumer",
+    "AxoneTimeLearner.TerminalDelayLeaseIsExclusiveAndReleasedByCancellation",
+    "AxoneTimeLearner.SharedAuthorityAndTrainerUseTheSameRegistry",
+    "AxoneTimeLearner.SharedAuthorityAcquiresAllOrNone",
+    "AxoneTimeLearner.SharedAuthorityTokensCannotAliasThroughTheSameOwner",
+    "AxoneTimeLearner.SharedAuthorityResetAndIdenticalReacquisitionPreserveTheClaim",
+    "AxoneTimeLearner.SharedAuthorityStaleDelayCannotEraseItsNewOwner",
+    "AxoneTimeLearner.SharedAuthorityStaleOwnerRequiresAFreshToken",
+    "AxoneTimeLearner.SharedAuthorityRejectsMalformedScopesWithoutChangingItsCurrentClaim",
+    "AxoneTimeLearner.SharedAuthorityLifetimeLeavesPhysicsAndClockUnchanged",
+    "AxoneTimeLearner.RequiresExternalResetAndRejectsResetInsideObservation",
+    "AxoneTimeLearner.RejectsSourceProfileMutationDuringObservation",
+    "AxoneTimeLearner.DelayUnInitCannotPreserveAuthorityThroughIdenticalReadback",
+    "AxoneTimeLearner.SourceOwnerRoundTripCannotRestoreAnOldBinding",
+    "AxoneTimeLearner.ReceivingSynapseOwnerRoundTripRequiresRebinding",
+    "AxoneTimeLearner.NativeDetachAndReattachRevokesDelayBinding",
+    "AxoneTimeLearner.ResetPreservesLeaseButUnInitAllowsExplicitNewController",
+    "AxoneTimeLearner.PresentationBudgetTerminatesBeforeAnotherPhysicalRun",
+    "AxoneTimeLearner.RejectsUnsupportedVersionAndSubTickDelayLimit",
+    "AxoneLocalPhysicalCheck.LocalAndTerminalControllersUseTheSameExclusiveLeaseRegistry"
+  ],
+  "source_records": [
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneTimeLearner.cpp",
+      "canonical_lf_bytes": 28064,
+      "canonical_lf_sha256": "a716a79d8f28930d47038b24fa2f438d29438171f496ca8b2b243cff95b94c73"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneLocalTraining.cpp",
+      "canonical_lf_bytes": 24207,
+      "canonical_lf_sha256": "b85d1fb723aacff918fa44e54595949c5e97c0265307bf24ef222e25c44bb6c8"
+    },
+    {
+      "workspace_path": "CMakeLists.txt",
+      "canonical_lf_bytes": 5539,
+      "canonical_lf_sha256": "738f59efd948305b7a9db30cf737fb87a1180c93ecda06bd06f8800c2b4fe3de"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/CMakeLists.txt",
+      "canonical_lf_bytes": 2160,
+      "canonical_lf_sha256": "7b882dc35bd38bf0d3cf38225ffd59ceb901190995cd0c8440e0ac12760188d6"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.h",
+      "canonical_lf_bytes": 3381,
+      "canonical_lf_sha256": "9e7f4b3fcfceb9bbf1281f5c70a63110ae26d68ede4df402288a0253fb567bd6"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.cpp",
+      "canonical_lf_bytes": 46359,
+      "canonical_lf_sha256": "09e034f51b6d002997c6e4a61f38896d78c8ac4b33cc4a263e5d40bbb07b82f5"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneDelayAuthority.h",
+      "canonical_lf_bytes": 1225,
+      "canonical_lf_sha256": "50265d06d9b4a23194f72ef4e605862afdb563db757ff54fa9cfa43b23f40804"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneDelayAuthority.cpp",
+      "canonical_lf_bytes": 3598,
+      "canonical_lf_sha256": "fac6234b34c7b01fc92aa5b62707782a624ee071e39ea79180b95b7d48cd2e18"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+      "canonical_lf_bytes": 24431,
+      "canonical_lf_sha256": "240b0c784e685f53c7cc47f5dd893a57bc5dc737e08e4dcf72d8ee6fe013efce"
+    }
+  ],
+  "maximum_wall_seconds": 1800,
+  "maximum_memory_bytes": 4294967296,
+  "maximum_expected_primary_bytes": 536870912,
+  "training_algorithm_changed": false,
+  "scope": "Common delay-permission registry and existing controller/lifecycle regressions; no shared-plasticity or multiple-recipient result.",
+  "before_scientific_use": [
+    "Compile and pass all 22 declared native cases with a captured closed Windows Job.",
+    "Read every authority report and preserve every negative native outcome.",
+    "Recheck the accepted M=4 control against its saved physical traces after this production refactor.",
+    "Implement actual dependency discovery, attachment and shared-edit rollback before the full P8 study."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "kind": "axone_feedback_first_reference_reader_protocol",
+  "schema_version": 1,
+  "protocol_id": "P8-feedback-first-reference-reader-v1",
+  "models_executed": false,
+  "runtime_execution_allowed": false,
+  "source_gain_protocol": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/feedback-first-reference-gain-v1/protocol.json",
+  "expected_conditions": 7,
+  "expected_gains": [
+    0,
+    0.005,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.5
+  ],
+  "expected_samples_per_condition": 601,
+  "potential_units": "arbitrary_model_units",
+  "maximum_file_bytes": 1048576,
+  "required_data_files": [
+    "feasibility.json",
+    "probe0.json",
+    "probe0.csv"
+  ],
+  "source_onset_ticks": [
+    20,
+    180
+  ],
+  "terminal_onset_ticks": [
+    32,
+    192
+  ],
+  "required_receiver_gain_paths": [
+    "$.Dendrite1_1",
+    "$.Dendrite2_1",
+    "$.Soma1",
+    "$.Soma2"
+  ],
+  "required_capacity": 1e-9,
+  "required_exc_synapse_resistance": 86000000,
+  "required_initial_exc_synapses": 1,
+  "receiver_threshold": 0.0035,
+  "allowed_between_condition_changes": [
+    "four FeedbackGain canonical values",
+    "declared class-image namespace prefix"
+  ],
+  "native_wave_policy": "ordered_whole_burst",
+  "native_peak_selection": "assigned_burst_wave",
+  "native_wave_potential_checked_against_csv": true,
+  "full_source_and_terminal_waveforms_must_match": true,
+  "numeric_extrema_never_replace_native_verdict": true,
+  "automatic_profile_selection": false,
+  "synthetic_fault_tests": 19,
+  "retained_baseline_windows": 2,
+  "retained_baseline_gain": 2,
+  "qualification_limits": {
+    "memory_bytes": 1073741824,
+    "maximum_processes": 8,
+    "maximum_wall_seconds": 900
+  },
+  "execution_attestation_requires_separate_sealed_native7_archive": true,
+  "full_P8_accepted": false
+}
