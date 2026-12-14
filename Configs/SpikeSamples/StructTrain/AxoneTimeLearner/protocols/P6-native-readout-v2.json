@@ -1,0 +1,164 @@
+{
+  "kind": "axone_native_readout_v2_contract",
+  "schema_version": 1,
+  "protocol_id": "P6-native-readout-v2",
+  "status": "source_prepared",
+  "test_target": "Test_PulseLib_StorageComponents",
+  "expected_test_ids": [
+    "AxoneNativeProbeCheck.CapturesCompletePacketsAndMeasuredWavesWithoutRoutingOrOwnershipEdits",
+    "AxoneNativeProbeCheck.FreshPhysicalVerificationRejectsUnsynchronizedSelectedResponses",
+    "AxoneNativeProbeCheck.RejectsReceiverBankConnectedToUpstreamSource",
+    "AxoneNativeProbeCheck.DetectsDatasetPatternMutationDuringTrial",
+    "AxoneNativeProbeCheck.DetectsActualTreeParameterMutationDuringTrial",
+    "AxoneNativeProbeCheck.DetectsRootResetInsideAnArmedTrial",
+    "AxoneNativeProbeCheck.DuplicateAndSkippedSamplesCannotBecomeCompleteObservations",
+    "AxoneNativeProbeCheck.RejectsWrongProtocolAndReusedTrialBeforeObservation",
+    "AxoneNativeProbeCheck.IncompleteWindowAndSinkFailureCannotEstablishReference",
+    "AxoneNativeProbeCheck.ReportsSharedChannelIntegrationBoundsForBothPilotCapacities",
+    "AxoneReadoutCheck.CapturesThreeSourceEventsAcrossTwoFrozenLearnedPaths",
+    "AxoneReadoutCheck.SilentReceiverIsACompleteObservationWithNoRecognitionClaim",
+    "AxoneReadoutCheck.RejectsChangedFrozenReceiverBeforeObservation",
+    "AxoneReadoutCheck.DetectsPatternMutationDuringReadout",
+    "AxoneReadoutCheck.DetectsFrozenAxonEditDuringReadout",
+    "AxoneReadoutCheck.DetectsMissingTickAndRootReset",
+    "AxoneReadoutCheck.IncompleteWindowSinkFailureAndReusedTrialRemainInvalid"
+  ],
+  "source_records": [
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp",
+      "canonical_lf_bytes": 25700,
+      "canonical_lf_sha256": "967341404efce12b0ab9e8a789d9553e7681c71e5f6c9fcb16800eed432f70e6"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/CMakeLists.txt",
+      "canonical_lf_bytes": 16808,
+      "canonical_lf_sha256": "ee95d29694e7bc48ddd978483ce9cea2c26815f910893650b09a03e185973a0a"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.h",
+      "canonical_lf_bytes": 2116,
+      "canonical_lf_sha256": "fa33142b7238d9539ecbf66e390397e51a6fdde633105dfedbd17118e72d3e17"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeReadout.cpp",
+      "canonical_lf_bytes": 15350,
+      "canonical_lf_sha256": "1d6803ae913e7468bb8a27b33d2ca1f03d26d49dbacbff873f47987b78faca04"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeProbe.h",
+      "canonical_lf_bytes": 2744,
+      "canonical_lf_sha256": "1110bbdef73f3c8a115c3ca887bef51bacdf412a11209db675b3c9d780c62837"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeProbe.cpp",
+      "canonical_lf_bytes": 21826,
+      "canonical_lf_sha256": "66d5314638501679f621c40acb0fe43082d77e565cc480d9d14193a78d0d88b8"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.cpp",
+      "canonical_lf_bytes": 31885,
+      "canonical_lf_sha256": "05f681169d956ff848932d3a4e2b221083716e48a4d1a964b838d61a0e19f814"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelBuilder.cpp",
+      "canonical_lf_bytes": 39014,
+      "canonical_lf_sha256": "1a28d9dcf7023c1aea1997e7a6ac59c8b0b49b870e04892e74b156e8654d467f"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/StorageProfiles.cpp",
+      "canonical_lf_bytes": 15184,
+      "canonical_lf_sha256": "fe78363d4f3739cff6c6d00f0e90d274f0240f726d1f54e8975b3515ee8771f7"
+    }
+  ],
+  "readout_checks": 7,
+  "training_probe_regressions": 10,
+  "readout_fixture": {
+    "frequency_hz": 2000,
+    "end_tick": 600,
+    "samples": 601,
+    "source_class": "NPulseGeneratorTransit",
+    "dataset_class": "NDatasetMatrix",
+    "source_isi_s": [
+      0.01,
+      0.04,
+      0.08
+    ],
+    "source_amplitude": 1.0,
+    "source_width_s": 0.001,
+    "source_expected_ticks": [
+      20,
+      100,
+      260
+    ],
+    "whole_stream_to_all_paths": true,
+    "paths": 2,
+    "short_receiver_lengths": [
+      1,
+      1
+    ],
+    "receiver_capacity_f": 1e-09,
+    "receiver_threshold": 1.0,
+    "silent_control_threshold": 100.0,
+    "feedback_gain": 2.0,
+    "synapses": [
+      1,
+      1
+    ],
+    "resistance_ohm": [
+      86000000.0,
+      86000000.0
+    ],
+    "stem_carrier": "NAxoneChain",
+    "stem_nodes": 1,
+    "private_carrier": "NAxoneChainAndDelay",
+    "private_nodes": 3,
+    "initial_internode_delay_s": 0.002,
+    "axon_capacity_f": 1e-09,
+    "axon_lt_time_constant_s": 0.00144,
+    "scope": "Sparse engineering fixture inherited from the accepted external probe; not the qualified C25 pF/20 kHz main M=4 carrier."
+  },
+  "captures": {
+    "directory": "AxoneNativeProbe",
+    "complete_cases": [
+      "three_source_two_paths",
+      "silent_receiver"
+    ],
+    "raw_columns": [
+      "tick",
+      "time",
+      "source",
+      "path1",
+      "path2",
+      "soma1",
+      "soma2",
+      "lt_input",
+      "neuron_output"
+    ],
+    "invalid_cases": [
+      "pattern_mutation",
+      "axon_edit",
+      "missing_tick",
+      "unexpected_reset",
+      "partial_window",
+      "sink_failure"
+    ],
+    "native_assertions_only": [
+      "frozen receiver changed before Begin",
+      "trial ID reuse",
+      "unchanged training-probe dimensional admission"
+    ]
+  },
+  "maximum_wall_seconds": 5400,
+  "maximum_memory_bytes": 2147483648,
+  "maximum_expected_primary_bytes": 67108864,
+  "native_execution_performed": false,
+  "scientific_result": null,
+  "training": false,
+  "classification": false,
+  "limitations": [
+    "Engineering admission only, no completed P6 independent recognition series.",
+    "Readout v1 requires the three passive roots; archive lineage before removing the trainer.",
+    "Finite complete observations may contain silent, lost, additional or censored responses.",
+    "No frozen threshold calibration, model export, continuity protocol or coupled-receiver acceptance is supplied."
+  ]
+}

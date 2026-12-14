@@ -1,0 +1,30 @@
+{
+  "kind": "axone_corrected_analysis_continuation",
+  "schema_version": 1,
+  "native_source_commit": "5381810580e5bc600682898a8d28a9b2c6d36b70",
+  "summary_id": "corrected-engineering-53818105-02",
+  "native_dependencies_sha256": "1c9ff78bec989be2b6e04f1822f2008a7803583d1191059472a4675ce4f78ef2",
+  "calibration_analysis_suffix": "02",
+  "entries": [
+    {
+      "role": "calibration",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15ThresholdCalibration.py",
+      "stage_file": "Analyze-Server15ThresholdCalibration-clock-v3.py",
+      "sha256": "59eb1cfe60db16724cb3d76ff3a0922efcd1ebfd3922d49582e36915a0c69cba"
+    },
+    {
+      "role": "controller",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Validate-Server15CorrectedEngineeringStages.ps1",
+      "stage_file": "Validate-Server15CorrectedEngineeringStages-v2.ps1",
+      "sha256": "a3e1bdeb9e805dfca8113741d613f4607c7bfabc6653263d55a08eb0311b26f0"
+    }
+  ],
+  "prerequisites": [
+    "threshold-calibration-full-53818105-01",
+    "threshold-calibration-full-53818105-01-learned-analysis-01",
+    "threshold-calibration-full-53818105-01-archive-analysis-01",
+    "threshold-calibration-full-53818105-01-readout-analysis-01",
+    "threshold-calibration-full-53818105-01-probe-analysis-01"
+  ],
+  "scope": "Repeat only the calibration analysis after matching native 32-epsilon endpoint semantics, exact actual first/last frames and three rejected missed-tick/incomplete-window controls. No calibration model rerun. Four successful prior audits retained; after the corrected audit, execute the not-yet-started clean cost group 13."
+}

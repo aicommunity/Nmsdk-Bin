@@ -1,0 +1,116 @@
+{
+  "kind": "axone_terminal_controller_contract",
+  "schema_version": 1,
+  "protocol_id": "P2-terminal-controller-v5",
+  "status": "source_prepared",
+  "supersedes_source_declaration": "P2-terminal-controller-v4; observe the source driver lifecycle while allowing the dataset's native generator one-shot Reset",
+  "test_target": "Test_PulseLib_StorageComponents",
+  "source_records": [
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneTimeLearner.cpp",
+      "canonical_lf_bytes": 16251,
+      "canonical_lf_sha256": "a26094e8d2bc6f2a034a6ced7c448cbebca55d1817842a983ddb4470ebc5f144"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.h",
+      "canonical_lf_bytes": 2408,
+      "canonical_lf_sha256": "6eeae91b230f42d4fe2e5a28c40e28446c447045ba03f23df63c8c9ebf440de6"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.cpp",
+      "canonical_lf_bytes": 32288,
+      "canonical_lf_sha256": "06b30df96f387f376c49a303e80c5ea678190e2b74324573a23c0431ee5bb056"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NPulseLTZoneCommon.h",
+      "canonical_lf_bytes": 8169,
+      "canonical_lf_sha256": "28a641762f796acc5da1f8ff744887c661f039b4c10801c8197cb71eb3b60f82"
+    }
+  ],
+  "expected_test_ids": [
+    "AxoneTimeLearner.FactoryHasNoPhysicalChildrenAndRejectsMissingBindings",
+    "AxoneTimeLearner.ManagedTerminalAlignmentRequiresFreshVerification",
+    "AxoneTimeLearner.RejectsForeignTerminalConsumer",
+    "AxoneTimeLearner.TerminalDelayLeaseIsExclusiveAndReleasedByCancellation",
+    "AxoneTimeLearner.RequiresExternalResetAndRejectsResetInsideObservation",
+    "AxoneTimeLearner.RejectsSourceProfileMutationDuringObservation",
+    "AxoneTimeLearner.PresentationBudgetTerminatesBeforeAnotherPhysicalRun",
+    "AxoneTimeLearner.RejectsUnsupportedVersionAndSubTickDelayLimit"
+  ],
+  "frequency_hz": 2000,
+  "window_s": 0.3,
+  "source_isi_s": [
+    0.01,
+    0.08
+  ],
+  "expected_source_ticks": [
+    20,
+    180
+  ],
+  "source": {
+    "dataset_class": "NDatasetMatrix",
+    "generator_class": "NPulseGeneratorTransit",
+    "amplitude": 1,
+    "pulse_width_s": 0.001,
+    "frequency_deviation": 0,
+    "state_generation": 1,
+    "time_generation_s": 1,
+    "delay_s": 2,
+    "loop": false,
+    "advance_sample_after_burst": false
+  },
+  "source_lifecycle": "The top-level source driver must be externally reset between presentations and remain current within one. Its ordinary generator may be reset by NDatasetBase.FireOneShot; actual edges and widths are validated.",
+  "tree": {
+    "fixed_stem": {
+      "carrier": "NAxoneChain",
+      "segments": 1
+    },
+    "private_leaves": 2,
+    "leaf_carrier": "NAxoneChainAndDelay",
+    "leaf_segments": 3,
+    "initial_internode_delay_s": 0.002,
+    "editable_internode": 1,
+    "ltzone": {
+      "base_image": "NPLTZone",
+      "threshold": 0.02,
+      "threshold_off": 0,
+      "UseSpikeStabilizer": true,
+      "UseLTZIntegtation": true,
+      "TimeConstant_s": 0.00144,
+      "pulse_amplitude": 1
+    }
+  },
+  "receiver": {
+    "base_image": "NSPNeuronGen",
+    "soma_parts": 2,
+    "dendrite_lengths": [
+      1,
+      1
+    ],
+    "synapses_per_terminal": 1,
+    "threshold": 0.0117,
+    "exc_capacity": 1e-09,
+    "inh_capacity": 1e-09,
+    "exc_resistance": 10000000.0,
+    "inh_resistance": 100000000.0,
+    "synapse_resistance": 86000000.0
+  },
+  "controller": {
+    "class": "NNeuronAxoneTimeLearner",
+    "version": 1,
+    "objective": "terminal_onset_diagnostic",
+    "maximum_presentations": 2048,
+    "maximum_internode_delay_s": 0.6,
+    "alignment_tolerance_ticks": 2,
+    "reference_path": "last",
+    "edit": "bounded managed terminal Delay1, unchanged reference",
+    "normalization": "not_implemented",
+    "is_trained": false
+  },
+  "artifact_subdirectory": "AxoneTimeLearner",
+  "maximum_wall_seconds": 1800,
+  "maximum_memory_bytes": 2147483648,
+  "native_execution_performed": false,
+  "scientific_result": null,
+  "claim_scope": "Ownership, scheduler, guarded parameter edit, all-event terminal alignment, fresh verification and invalidation after edits. Not full neuronal learning, local plasticity, classification or a final carrier choice."
+}

@@ -1,0 +1,94 @@
+{
+  "kind": "axone_measured_verification_contract",
+  "schema_version": 1,
+  "protocol_id": "P2-measured-verification-v1",
+  "status": "source_prepared",
+  "test_target": "Test_PulseLib_StorageComponents",
+  "expected_test_ids": [
+    "AxoneMeasuredVerification.UsesSharedAssignedPeaksReferencesAndFreshVerification",
+    "AxoneMeasuredVerification.ProtocolCodecPreservesFamilyAndRejectsDendriticRelabelling",
+    "AxoneMeasuredVerification.MissingAssignedWaveCannotBecomeGlobalMaximumReference",
+    "AxoneMeasuredVerification.RequiresExplicitOrderedFullBurstSchema",
+    "AxoneMeasuredVerification.LegacyOwnerBoundAdaptersRejectAxonalRoutingBeforeTakingControl",
+    "TimeLearnerClock.FinalMeasurementCoverageUsesAbsoluteEndpoints",
+    "FinalVerification.OneRecordedVertexCannotCertifyDifferentAssignedImpulses",
+    "FinalVerification.SharedPlateauCannotBeRelabelledBySplittingItsEndpoints",
+    "FinalVerification.EqualTimesOnDifferentChannelsAreIndependentMeasurements",
+    "FinalVerification.SharedVertexCannotEnterReferencesOrFinalCertificate",
+    "FinalVerification.RequiresEveryInputAndMeasuredReferenceForDimensionsOneThroughSix",
+    "FinalVerification.NativeSourcePhysicsCannotChangeBetweenReferencesAndVerification",
+    "FinalVerification.LocalSuccessDoesNotReplaceFreshGlobalSweep",
+    "FinalVerification.UsesFreshAnchorTimingAndPreservesSignedTimingResiduals",
+    "FinalVerification.DoesNotReplaceOriginalTolerancesWithPercentOrOneTimeStep",
+    "FinalVerification.CapturedPerInputUsesRawPotentialNotChangedBaselineDeviation",
+    "FinalVerification.PlateauUncertaintyCannotBeHiddenBySelectingItsFirstSample",
+    "FinalVerification.ModelChangeInvalidatesAllInputsEvenWhenSameHashIsRestored",
+    "FinalVerification.CertificateBindsReferencesCriteriaEpochAndSoloState",
+    "FinalVerification.ExternalStopAndBudgetExhaustionCannotIssueExact",
+    "FinalVerification.BoundedRecoveryUsesANewTrialAndNeverTheRejectedMeasurement",
+    "FinalVerification.DoesNotTrustValidFlagForMalformedNumericsOrSchema",
+    "FinalVerification.CapturingReferencesRequiresAllInputsAndOneInitialModel",
+    "FinalVerification.WholeBurstPolicyBindsReferencesAndCertificate",
+    "FinalVerification.Schema3RequiresOwnPhysicalChannelAndCompleteModelDimensions",
+    "FinalVerification.AssignedPolicyBindsReferencesAndCertificateAndRejectsPolicyChanges",
+    "FinalVerification.Schema3BranchRequiresActualSelectedInputBeforeArming",
+    "FinalVerification.UnknownOrChangedRuntimeContextInvalidatesPreviouslyVerifiedInputs"
+  ],
+  "source_records": [
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneMeasuredVerification.cpp",
+      "canonical_lf_bytes": 7103,
+      "canonical_lf_sha256": "81e31afae77f7cb3745bdd68948a3c781697c0c2fd0cecc158dfc0c8850916bb"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_FinalVerification.cpp",
+      "canonical_lf_bytes": 29262,
+      "canonical_lf_sha256": "239d9d99adc7415112bd8d4bc3f31686aea041124721043e7999e081ec29b8d0"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/FinalVerification.h",
+      "canonical_lf_bytes": 13057,
+      "canonical_lf_sha256": "e08e59c85107538f897ccf9499602296c756b554c3151d8c5c0e1a37d751f145"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/FinalVerification.cpp",
+      "canonical_lf_bytes": 39931,
+      "canonical_lf_sha256": "8065962ad45ec44e362cb4afe6a729b5814c6a6584462f4589451350ab1a4511"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/BoundedTraining.cpp",
+      "canonical_lf_bytes": 117901,
+      "canonical_lf_sha256": "e792f5df40e66b7be1553df8285ea640a6bb35b33ed4fe066e44d2e0b213953a"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeProbe.cpp",
+      "canonical_lf_bytes": 31290,
+      "canonical_lf_sha256": "56b041eb3567c7b3f3d106cfca2bff27b91bb35e975269eab50d4a2e4864e200"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ProbeEvidenceJson.cpp",
+      "canonical_lf_bytes": 36502,
+      "canonical_lf_sha256": "2f2f66b1fef7800aafa3054a64b47f4cb983bdfc1c92dfea24b5e8bffd57636d"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ProbeEvidenceDecode.cpp",
+      "canonical_lf_bytes": 10623,
+      "canonical_lf_sha256": "5f4e5b27d09bdf948502864e2d3f73743bc4d5740c0c1d0f1777551d97429117"
+    }
+  ],
+  "routing": "axone_full_burst",
+  "verification_protocol_schema": 3,
+  "wave_assignment": "ordered_whole_burst",
+  "peak_selection": "assigned_burst_wave",
+  "physical_model_executed": false,
+  "training_performed": false,
+  "maximum_wall_seconds": 1800,
+  "maximum_memory_bytes": 2147483648,
+  "scientific_result": null,
+  "claim_scope": "Reuse of shared measured peaks/references/fresh verification with a separate axonal routing discriminator; source fixtures only. Legacy owner-bound probe and dendritic search explicitly reject this routing.",
+  "limitations": [
+    "No axonal native sampler, delay/normalizer search, neuron training or classifier is established by these synthetic traces.",
+    "All existing shared final-verification source cases are included as regressions. Native graph integration remains a separate requirement.",
+    "Ordered whole-burst validation deliberately rejects a merged/missing wave; global maxima cannot fill it."
+  ]
+}

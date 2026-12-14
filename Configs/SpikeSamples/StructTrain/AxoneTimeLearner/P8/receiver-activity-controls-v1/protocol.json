@@ -1,0 +1,41 @@
+{
+  "kind": "axone_receiver_activity_controls_protocol",
+  "schema_version": 1,
+  "scope": "Three engineering conditions only; the original whole21 and first-reference7 are not repeated. The modified quiet test requires measured zero feedback and exact zero updates; two genuinely new active controls require physical own-output feedback, valid whole-burst observations and actual delay changes. Independent scientific Cal/Test and full P8 remain required.",
+  "conditions": [
+    {
+      "condition_id": "quiet_two_receivers_original_gain2",
+      "path": "quiet_two_receivers_original_gain2.json",
+      "native_test_id": "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster"
+    },
+    {
+      "condition_id": "active_one_receiver_gain002",
+      "path": "active_one_receiver_gain002.json",
+      "native_test_id": "AxoneArborInterleavedTrainingCheck.ActiveReceiverFeedbackCausesPhysicalDelayUpdatesWithoutTeacher"
+    },
+    {
+      "condition_id": "active_two_receivers_gain002",
+      "path": "active_two_receivers_gain002.json",
+      "native_test_id": "AxoneArborInterleavedTrainingCheck.TwoActiveReceiversKeepTheirOwnMeasuredFeedbackAndUpdates"
+    }
+  ],
+  "selection_evidence": {
+    "path": "E:/Nmsdk-AxoneTimeLearner-Data/Experiments/first-reference7-ae208e34-n15-01-analysis347-01/result.json",
+    "bytes": 54690,
+    "sha256": "a1243ec887412dffd53cefc7b9ffd325b6608fcddf26e33931abe7822522fed5",
+    "condition_gain": 0.02,
+    "threshold_model_units": 0.0035,
+    "selection_rule": "Smallest measured nonzero gain with a valid first whole-burst reference in the retained seven-condition TRAIN-side engineering series; one output onset at tick42. No claim for further references or learning yet."
+  },
+  "quiet_diagnosis": {
+    "path": "E:/Nmsdk-AxoneTimeLearner-Data/Reviews/receiver-feedback378-02/verification.json",
+    "bytes": 1951,
+    "sha256": "4eec86329cbbc1b504bbb67e43a273d67b02d759fbeb8bb232a4ab2d933268df"
+  },
+  "new_runtime_required": true,
+  "new_native_executions_required": 3,
+  "compiled_new_joint_calibration_component_still_required": true,
+  "original_negative_outcomes_preserved": true,
+  "models_executed": false,
+  "full_P8_accepted": false
+}

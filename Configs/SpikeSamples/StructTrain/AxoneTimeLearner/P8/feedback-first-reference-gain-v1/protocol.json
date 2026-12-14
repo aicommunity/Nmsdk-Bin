@@ -1,0 +1,110 @@
+{
+  "kind": "axone_feedback_first_reference_feasibility_contract",
+  "schema_version": 1,
+  "protocol_id": "P8-feedback-first-reference-gain-v1",
+  "runtime_execution_allowed": false,
+  "source_only_declaration": true,
+  "potential_units": "arbitrary_model_units",
+  "calibrated_SI_potential_scale": false,
+  "expected_test_ids": [
+    "AxoneFeedbackGain0000Check.Gain0FirstReference",
+    "AxoneFeedbackGain0005Check.Gain0p005FirstReference",
+    "AxoneFeedbackGain0020Check.Gain0p02FirstReference",
+    "AxoneFeedbackGain0050Check.Gain0p05FirstReference",
+    "AxoneFeedbackGain0100Check.Gain0p1FirstReference",
+    "AxoneFeedbackGain0200Check.Gain0p2FirstReference",
+    "AxoneFeedbackGain0500Check.Gain0p5FirstReference"
+  ],
+  "gains": [
+    0,
+    0.005,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.5
+  ],
+  "baseline": {
+    "gain": 2,
+    "native_repeated": false,
+    "compiled_root": "4429c5d86a709e7a4d0b319f7756944dc9347958",
+    "reader_root": "9d2b1d6d096b57d7a34ddfa5021f41e63046d108",
+    "proof": "E:/Nmsdk-AxoneTimeLearner-Data/Reviews/bank13-diagnostics325-02/verification.json",
+    "proof_record": {
+      "bytes": 67459,
+      "sha256": "6b3449566c242f94b1ff340ff54f99a97bcbda963a1b95fd96b70a05869d9cca"
+    },
+    "scope": "retained first-window traces; not a new presentation or a completed bank normalization"
+  },
+  "controlled_factor": {
+    "name": "FeedbackGain",
+    "location": "four_receiving_membranes",
+    "applied_before_storage_profile_registration": true,
+    "axonal_gain_changed": false
+  },
+  "membrane_paths": [
+    "Dendrite1_1",
+    "Dendrite2_1",
+    "Soma1",
+    "Soma2"
+  ],
+  "frequency_hz": 2000,
+  "source_M": 2,
+  "source_isi_s": [
+    0.01,
+    0.08
+  ],
+  "pulse_length_s": 0.001,
+  "source_amplitude": 1,
+  "end_tick": 600,
+  "samples_per_window": 601,
+  "receiver_threshold": 0.0035,
+  "receiving_capacitance": 1e-9,
+  "synapse_resistance": 86000000,
+  "initial_axonal_delay_s": 0.002,
+  "source_components": [
+    "NDatasetMatrix",
+    "NPulseGeneratorTransit"
+  ],
+  "whole_packet_on_every_branch": true,
+  "pulse_router_used": false,
+  "wave_assignment": "OrderedWholeBurst",
+  "peak_selection": "AssignedBurstWave",
+  "sync_tolerance_s": 0.001,
+  "amplitude_absolute_tolerance": 1e-8,
+  "amplitude_relative_tolerance": 0.0001,
+  "first_presentation": {
+    "purpose": "CapturingReferences",
+    "input_index": 0,
+    "maximum_actual_presentations": 1,
+    "full_training": false,
+    "bank_writes": false,
+    "delay_writes": false
+  },
+  "positive_harness_requires": [
+    "complete physical capture",
+    "preserved whole packet",
+    "actual readback of all four gains and threshold",
+    "one actual source packet",
+    "no private mutation receipts or delay edits"
+  ],
+  "scientific_validity_from_native_observation": true,
+  "invalid_wave_assignment_is_retained": true,
+  "all_seven_gains_executed_before_selecting_a_profile": true,
+  "primary_outputs": [
+    "probe0.json",
+    "probe0.csv",
+    "feasibility.json"
+  ],
+  "required_independent_reading": [
+    "all601 samples and source/terminal events",
+    "output events and somatic extrema in arbitrary model units",
+    "native ordered whole-burst verdict and reasons",
+    "actual receiver identities and unchanged parameters"
+  ],
+  "future_runtime_admission_required": true,
+  "new_full_build_and_linked_inventory_required": true,
+  "applies_to_main_M4_matrix": false,
+  "independent_Cal_Test_executed": false,
+  "full_P8_accepted": false
+}

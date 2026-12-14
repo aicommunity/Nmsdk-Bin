@@ -1,0 +1,59 @@
+{
+  "kind": "axone_archived_wiring_audit_protocol",
+  "schema_version": 1,
+  "protocol_id": "P8-archived-axon-wiring-v1",
+  "role": "technical_registration_of_completed_read_only_audit",
+  "runtime_execution_allowed": false,
+  "models_executed": false,
+  "source_producer_root": "ba58598a0d4ed304febd942d39cf68ea3d492dd8",
+  "source_bin_commit": "dac86a070a17d1d320fab585c3715d84154b1b85",
+  "input_index": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-axone-evaluation-index.json",
+    "git_bytes": 101098,
+    "git_sha256": "56a832958df454fabfa92680767135b4793e4a72987c68b36650b4227d6db6ab",
+    "conditions": 260
+  },
+  "implementation": {
+    "auditor": "Scripts/StructTrain/AxoneTimeLearner/archived_axone_wiring.py",
+    "fault_tests": "Scripts/StructTrain/AxoneTimeLearner/test_archived_axone_wiring.py",
+    "first_run_entry": "Scripts/StructTrain/AxoneTimeLearner/Operations/axon-wiring-281/audit-axon-wiring-281.py",
+    "canonical_hash_dependency_sdk": "3fad74364933325d415c4dc6bfb25d9ec74f8eb8"
+  },
+  "profile": {
+    "archive_kind": "axone_network_archive",
+    "archive_schema_version": 1,
+    "segment_class": "NAxoneSegment",
+    "membrane_class": "NPMembraneBio",
+    "synapse_class": "NPSynapseBio",
+    "excitatory_contacts_per_segment": 1,
+    "inhibitory_contacts_per_segment": 1,
+    "synaptic_inputs_must_be_disconnected": ["Input", "WeightInput"],
+    "saved_zero_fields": ["Input", "WeightInput", "Output", "OutInCopy", "PreOutput", "InputPulseSignal"],
+    "internal_trainer_class_name": "",
+    "check_semantic_and_native_xml_wiring": true,
+    "check_aliases_into_internal_synapses": true
+  },
+  "execution_limits": {
+    "maximum_memory_bytes": 1073741824,
+    "maximum_wall_seconds": 1800,
+    "maximum_processes": 8,
+    "maximum_decoded_archive_bytes": 33554432,
+    "archive_read_mode": "serial"
+  },
+  "reproduction": {
+    "data_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+    "archive_references": "training_binding.archive of each frozen input configuration",
+    "require_exact_stored_and_raw_hashes": true,
+    "use_fresh_output_and_owner_names": true,
+    "original_archives_must_remain_unchanged": true,
+    "execute_training_or_calculate": false
+  },
+  "limits_of_inference": [
+    "saved_rest_state_and_wiring_only",
+    "not_a_dynamic_checkpoint",
+    "not_a_native_loader_replacement",
+    "not_a_training_or_classification_attestation",
+    "does_not_prove_equivalence_after_synapse_deletion",
+    "does_not_cover_other_P5_or_P8_archive_populations"
+  ]
+}

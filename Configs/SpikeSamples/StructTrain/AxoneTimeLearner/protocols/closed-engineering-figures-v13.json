@@ -1,0 +1,46 @@
+{
+  "kind": "axone_closed_engineering_figure_recipe",
+  "schema_version": 1,
+  "native_source_commit": "89d084b11c34e71a5a66fe378a4541af26be1d5d",
+  "entries": [
+    {
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Plot-Server15ReceiverKernel.py",
+      "stage_file": "Plot-Server15ReceiverKernel-v1.py",
+      "sha256": "f494e15b12a55eef6d808930be3da603d747034f64771ae2a2f35877560a1e51",
+      "role": "kernel"
+    },
+    {
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Render-Server15ClosedEngineeringStages.ps1",
+      "stage_file": "Render-Server15ClosedEngineeringStages-v4.ps1",
+      "sha256": "0b9edb04cb65849989bd00f1c1979f0c12b6ff5b964af6dfeddf70a465350c68",
+      "role": "controller"
+    },
+    {
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "stage_file": "Seal-Server15Attempt-common-conditions-v3.py",
+      "sha256": "2d6b92f237c4e0d2716f2f1b80691e9f87ae2b6d7acdd3512998114d6fa78971",
+      "stage_from_source": true,
+      "role": "seal"
+    }
+  ],
+  "prerequisites": [
+    "common-conditions-full-89d084b1-01",
+    "common-conditions-full-89d084b1-01-input-analysis-02",
+    "common-conditions-full-89d084b1-01-kernel-analysis-01"
+  ],
+  "analysis_producer_sha256": {
+    "kernel": "622bfa2f3d697a2d11c318df079f02a261792693f66b614627af58fa59f56a67"
+  },
+  "views": [
+    {
+      "output_id": "common-conditions-full-89d084b1-01-kernel-figures-01",
+      "analysis_id": "common-conditions-full-89d084b1-01-kernel-analysis-01",
+      "expected_png": 8,
+      "gate_id": "common-conditions-full-89d084b1-01",
+      "role": "kernel"
+    }
+  ],
+  "expected_total_png": 8,
+  "actual_png_review_required": true,
+  "scope": "Four common short-receiver references. Full 400 ms reset range and positive potential axes with half-height width, plus zoom. No training, classification or carrier comparison."
+}

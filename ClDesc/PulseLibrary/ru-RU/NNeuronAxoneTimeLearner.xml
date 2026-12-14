@@ -1,0 +1,25 @@
+<ClassDescription>
+  <ClassName>NNeuronAxoneTimeLearner</ClassName>
+  <Header>Аксонный тренер временных паттернов</Header>
+  <Description>Контроллер над принадлежащими сети обычным генератором, аксонным деревом и принимающим нейроном. ControllerVersion=1: диагностика терминальных фронтов; 2: управляемый поиск задержек и нормализации со свежей общей проверкой; 3: локальные поправки частных задержек по реальным терминальным событиям и доставленной обратной связи, с отдельной свежей проверкой. Версия 2 прошла инженерную проверку M=2; версия 3 подготовлена и ожидает серверной приёмки. TerminalAlignmentVerified относится к диагностике версии 1 и не означает IsTrained. Предъявления и сбросы выполняет внешний координатор корневой модели.</Description>
+  <Properties>
+    <PathBindings>
+      <Header>Терминальные пути и принимающие банки</Header>
+      <Description>Строгий JSON schema_version=1, paths: port, membrane, internode. Каждый путь использует отдельную концевую NAxoneChainAndDelay и отдельную мембрану получателя. Общий ствол не изменяется. Посторонний потребитель терминала или другой владелец интернода запрещает изменение.</Description>
+      <Type>| ptPubParameter |</Type>
+      <PropertyType>257</PropertyType>
+    </PathBindings>
+    <MaximumInternodeDelay>
+      <Header>Граница диагностической задержки, с</Header>
+      <Description>Конечная верхняя граница поиска FIFO-задержки. Не является подтверждённой физиологической длительностью интернода. Эффективное значение округляется вниз до числа тактов модели.</Description>
+      <Type>| ptPubParameter |</Type>
+      <PropertyType>257</PropertyType>
+    </MaximumInternodeDelay>
+    <TerminalAlignmentVerified>
+      <Header>Свежая проверка терминальной синхронизации</Header>
+      <Description>Подтверждено совпадение выбранных терминальных фронтов в отдельной полной презентации. Не подтверждает нормализацию амплитуд, распознавание или завершение обучения нейрона.</Description>
+      <Type>| ptPubState |</Type>
+      <PropertyType>2</PropertyType>
+    </TerminalAlignmentVerified>
+  </Properties>
+</ClassDescription>

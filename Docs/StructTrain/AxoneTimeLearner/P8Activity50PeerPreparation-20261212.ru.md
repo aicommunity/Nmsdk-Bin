@@ -1,0 +1,141 @@
+# P8: подготовка исходной activity50-пары для MINIPC
+
+## Научный scope не меняется
+
+Два прежних случая691: p8s_span50_r01_same_o7_uniform_activity_plastic_seq
+и p8s_span50_r01_same_o7_uniform_activity_frozen_seq, попытки
+p8-activity691-n8-span50-r01-uniform-activity-{plastic,frozen}-01.
+50мс/20кГц/M4/R01/matrix7/uniform/complete_sessions,120learning из128maximum,
+activity feedback без учителя, обычный генератор и вся пачка каждому пути.
+Сохраняются исходные конфиги, tickets, receiver, physical keys, Cal и Test.
+
+Plastic physical47f6ac7eaaf7b31c8642b667b08440fd967c343df22319b64e99d97694a7ff58;
+frozen52ae99d1571a13703ffea10db4e22e3296ef4a954dfcae81554fa4a925a37137.
+Оба claim отсутствуют. Научные50activity пока НЕ начинались. Два уже
+работающих25activity на.15 не повторяются и не переносятся.
+
+## Central readback712 на .15 принят
+
+Actual Root6d15f8bae3c07ddec06a823537ffb058c5c8b402 /
+Binecbb9aa5f383043c5491c1d2d9b7bde484be7753, natural0/valid/allclosed/noforce
+18.21589930006303с; creation134415178987541963→exit134415179169122082,
+Job3c2577cb-823b-41b7-875a-51287d2aef95. Два исходных8GiB allocations691
+прочитаны из настоящего central registry как reserved; ticket/ticket_record
+совпали с исходными, claims не созданы. Canonical scientific pair images
+совпали, receiver reference неизменён, шесть metadata faults отвергнуты.
+Новых резервов, моделей или Native нет. Snapshot .15E Reviews/
+p8-activity50-central712-closed-01, raw Root/Bin Attempts/p8-activity50-central712.
+
+## Inspect713 в фактическом User-сеансе .8 принят
+
+Actual Root3865d3285e53eb7351814c16d903d302ec5ae97b /
+Bin84e7a7bc8b736ffc09da5651b3dd9b631c48a6a4, natural0/valid/allclosed/noforce
+9.487815200001933с; creation134415181676317653→exit134415181770898976,
+Job6acfe079-0eeb-440b-b235-4a30a94b0568. Источники доставлены отдельным Own
+через SSH jump .15, parser/ValidateOnly и finite Git packets приняты.
+
+Y:\Nmsdk-AxoneTimeLearner-Data доступен из нужного User-сеанса: marker417B
+совпал, отдельный195B metadata write/read probe прошёл. Проверены exact
+Git/central712 receipts, оба mapped original tickets, receiver1074213B/
+577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726,
+оба неиспользованных physical claims и неизменённые runtime configurations.
+Центральный SQLite не открывался по фиктивному локальному C:-пути на .8.
+
+Частный runtime580/independent581 и compiled fixture alias579 проверены
+повторно без компиляции и Native; fingerprintc1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c
+совпал. Доступно26557419520B RAM; свободно483596431360B на D: при
+консервативном требовании133143986176B (64GiB floor+48GiB old8lanes+12GiB pair).
+Старый589 owner/Native штатно закрыты; прочие семь scientific Native ранее
+подтверждены живыми и не изменяются. Намеченный отдельный primary root:
+D:\Nmsdk-AxoneTimeLearner-Activity691, пока не создан.
+
+Восемь компактных metadata files+inventory/attributes сохранены в Root/Bin
+Attempts/p8-activity50-inspection713; исходный .8 snapshot C/control/
+p8-activity50-inspection713-closed-01. Точная копия консолидирована на .15E
+Reviews/p8-activity50-inspection713-closed-01, все восемь файлов сверены
+по размеру/SHA-256. Тяжёлые данные не переносились через локальную машину.
+
+## Что ещё необходимо перед Native
+
+Существующий activity executor689/698/699 привязан к server15 paths и
+прямому central DiskCapacity. Его нельзя запустить на .8 как есть или
+подменить там центральный реестр локальным. Нужен отдельный явный peer I/O
+адаптер: неизменяемые научные bytes и validate_case сохраняются, central
+references отображаются через Y:, runtime/receiver copies и primary локальны,
+единственный permanent claim создаётся на central share после реальных
+preclaim/resource/owner checks. Нужны bounded producer, отдельная проверка
+этого адаптера до claim/Native, полный peer archive publisher и independent
+reading с сохранением origin paths. Замена ticket, повтор обучения и
+переименование physical case недопустимы. scientific_dispatch_admitted=false
+остаётся действительным; это подготовка, а не завершённое обучение.
+
+Полная activity20 сейчас2running/18notstarted. ПолнаяP8/P7/цель открыты.
+
+## Fresh central capacity714 и peer adapter
+
+Прямой локальный DiskCapacity на .8 не подменяет central registry .15.
+Добавлен bounded file RPC: каждая qualification/dispatch-заявка получает
+новый nonce и точный SHA request; ответ связывает service Root, original
+case/ticket/configuration и фактическую reserved allocation. Timeout не
+вызывает resend, replacement ticket или повтор модели. Шлюз только читает
+два original691 allocations и проверяет отсутствие permanent claim.
+
+Actual714 Rootb7c6afcb902ddd3a8e878ca30bb2ffebe42fd4bb работает на.15:
+worker10348/creation134415187402969097,
+Job03a3660c-5b46-4b6a-b51f-40909e2d56d5,1GiB/16/90000с,
+максимум86400с ожидания/32requests. Preflight прошёл два настоящих central
+positive checks и шесть искажений; ready2399B/SHA
+bd0a4eed5599d953ce31fac6c1e37829f002883d0aa539832fedece24a003314.
+Live PID/FT проверен отдельно. Source/role/Job/startup snapshot сохранён в
+Attempts/p8-capacity714-startup и .15E Reviews/p8-capacity714-startup-01.
+
+Новый p8_activity_peer_execution.py не меняет прежний server15 executor.
+Научный validate_case переиспользуется без изменения. Полный original691
+admission, включая receiver и ticket, повторно сверяется с Git; canonical
+central references отображаются в Y:, scientific configuration bytes не
+переписываются. Native использует местные receiver/config/runtime copies.
+Fresh capacity RPC, actual owner/Job, SDK/runtime, input hashes и ресурсный
+guard проверяются до единственного central permanent claim.
+
+## Исходный startup отказ715 сохранён
+
+715 (Root9c97246a5d188eb95453903ab4deca63275077de) завершился task return1
+до PeerControl/bootstrap/OwnedWorker: guard импортировался до добавления SDK
+в sys.path, ModuleNotFoundError: Scripts. C output и D scratch отсутствовали;
+models/Native/claims/reserves не создавались. Owner receipt не фабрикуется:
+его нет, поскольку OwnedWorker ещё не был создан. Сохранены настоящий
+stderr429B, task-terminal, launcher/entry/source metadata в Root/Bin
+Attempts/p8-peer715-import-failure и .15E Reviews/p8-peer715-import-failure-01.
+Старый scope не редактировался и не перерегистрировался.
+
+## Реальная preclaim qualification716 на .8 принята
+
+Guard import перенесён после SDK namespace initialization в отдельный716.
+Actual Root46d3de45bc3762d6be193f209f05b4b04ea69baf /
+Bin1b3038ba36f55fb908cfb06d61b67670fe21747c, natural0/valid/allclosed/noforce
+42.73467289999826с; creation134415194722269929→exit134415195149381983,
+Jobc48f9b0c-5457-4c1d-b6cb-7d08878921cc. Оба реальных50activity случая
+дошли до границы permanent claim с actual User owner/Job, неизменными
+runtime/receiver/config bytes и supported gate. Оба получили свежие
+reserved replies714; две настоящие bad-ticket RPC отклонены сервером.
+После каждого случая original claim отсутствовал; Native не исполнялся.
+
+Exact peer executor9976B/SHAdc5ebaf598e30b2cc9a77c180cb66904ddb6ff48c21e8d8426c3c46366528a15,
+RPC3464B/SHA40b6dcc0c421226ce6704c2f96601e46c3be2785ea46ba72f7aa5b6e4a52d7a3,
+неизменённый original executor11102B/SHA21d07ff10c55585b0e40ee10ba9472803d35d36e2b19bdfcf93af3ef6a8c19ab.
+Qualification owner1GiB/16/600с не заменяет будущий production8GiB/32/118800с;
+actual Native gate execution ещё не квалифицирован этим metadata опытом.
+
+18compact metadata files716+inventory/attributes сохранены в Root/Bin
+Attempts/p8-peer716-qualified; исходный .8 C/control/p8-peer716-qualified-metadata-01
+скопирован на .15E Reviews/p8-peer716-qualified-metadata-01 с проверкой всех
+18hashes. Две положительные и две отрицательные wire request/response пары
+сохранены отдельно: Attempts/p8-capacity714-q716-transcripts, .15E Reviews/
+p8-capacity714-q716-transcripts-01. Scientific receiver copies остаются на .8D,
+тяжёлые данные в Git не добавлены.
+
+Следующее: отдельный явно MINIPC peer archive profile (нынешний activity
+archive contract поддерживает только AQUA3060), его metadata/dispatch
+qualification и bounded production wrapper для этой пары. До этого
+scientific_dispatch_admitted=false; новые50Native не запускаются.
+Полная activity20 остаётся2running/18notstarted; полнаяP8/P7/цель открыты.

@@ -1,0 +1,66 @@
+{
+  "kind": "axone_closed_engineering_figure_recipe",
+  "schema_version": 1,
+  "native_source_commit": "5381810580e5bc600682898a8d28a9b2c6d36b70",
+  "entries": [
+    {
+      "role": "cost",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Plot-Server15NativeProbeCost.py",
+      "stage_file": "Plot-Server15NativeProbeCost-corrected-figures-v4.py",
+      "sha256": "252722405e2812d012aa91d6d81c68332970801163432cf0d814659767b09f32"
+    },
+    {
+      "role": "calibration",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Plot-Server15ThresholdCalibration.py",
+      "stage_file": "Plot-Server15ThresholdCalibration-corrected-figures-v2.py",
+      "sha256": "0b4f9db69186f64ec4d012e0d59b634e434d1b108e57a31c6b9c7abd9547124c"
+    },
+    {
+      "role": "controller",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Render-Server15ClosedEngineeringStages.ps1",
+      "stage_file": "Render-Server15ClosedEngineeringStages-v4.ps1",
+      "sha256": "0b9edb04cb65849989bd00f1c1979f0c12b6ff5b964af6dfeddf70a465350c68"
+    },
+    {
+      "role": "seal",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "stage_file": "Seal-Server15Attempt-corrected-v2.py",
+      "sha256": "0350f881ea775469c7591b39dd874a01936e644cfb06f4db4b13eb821be342ed",
+      "stage_from_source": true
+    }
+  ],
+  "prerequisites": [
+    "threshold-calibration-full-53818105-01",
+    "threshold-calibration-full-53818105-01-calibration-analysis-02",
+    "threshold-calibration-full-53818105-01-learned-analysis-01",
+    "threshold-calibration-full-53818105-01-archive-analysis-01",
+    "threshold-calibration-full-53818105-01-readout-analysis-01",
+    "threshold-calibration-full-53818105-01-probe-analysis-01",
+    "native-probe-cost-full-53818105-01",
+    "native-probe-cost-full-53818105-01-cost-analysis-01"
+  ],
+  "analysis_producer_sha256": {
+    "cost": "d6f6bc099bbb263c7be5443c903bce6241675a3c80b484d47e67eb695c850876",
+    "calibration": "59eb1cfe60db16724cb3d76ff3a0922efcd1ebfd3922d49582e36915a0c69cba"
+  },
+  "views": [
+    {
+      "role": "calibration",
+      "gate_id": "threshold-calibration-full-53818105-01",
+      "analysis_id": "threshold-calibration-full-53818105-01-calibration-analysis-02",
+      "output_id": "threshold-calibration-full-53818105-01-figures-01",
+      "expected_png": 12
+    },
+    {
+      "role": "cost",
+      "gate_id": "native-probe-cost-full-53818105-01",
+      "analysis_id": "native-probe-cost-full-53818105-01-cost-analysis-01",
+      "output_id": "native-probe-cost-full-53818105-01-figures-01",
+      "expected_png": 3,
+      "auxiliary_profile": false
+    }
+  ],
+  "expected_total_png": 15,
+  "actual_png_review_required": true,
+  "scope": "Render only after successful clean 63/13 native groups and all six independent analyses. Cost graph uses the clean primary group and corrected annotation/legend placement, not the preliminary auxiliary relink. No model executed. Calibration audit 01 remains failed on binary64 endpoint equality; use declared corrected audit 02 on the same native data. Potential axes explicitly use model units; an SI voltage calibration is not established by the native observation metadata. This revision pins the actual corrected cost producer; v8 was declared but never rendered."
+}

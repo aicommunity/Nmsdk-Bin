@@ -1,0 +1,80 @@
+{
+  "kind": "axone_manual_delay_condition",
+  "schema_version": 1,
+  "protocol_id": "P2-manual-synchronization-v1",
+  "id": "span25_f20000",
+  "status": "prepared_requires_native_composition",
+  "frequency_hz": 20000,
+  "nominal_span_ms": 25,
+  "source": {
+    "dataset_class": "NDatasetMatrix",
+    "generator_class": "NPulseGeneratorTransit",
+    "NumSamples": 1,
+    "NumFeatures": 1,
+    "MaxSpikesPerFeature": 4,
+    "Delay_s": 2,
+    "AdvanceSampleAfterBurst": false,
+    "LoopSamples": false,
+    "StateGeneration": 1,
+    "TimeGeneration_s": 1,
+    "pulse_width_s": 0.001,
+    "amplitude": 1,
+    "frequency_deviation": 0
+  },
+  "source_isi_s": [
+    0.000520833,
+    0.00416667,
+    0.00833333,
+    0.0125
+  ],
+  "calibrated_source_ticks": [
+    11,
+    94,
+    261,
+    511
+  ],
+  "ideal_delay_paths": [
+    {
+      "configured_delay_s": 0.026000000000000002,
+      "desired_delay_ticks": 520,
+      "input_tick": 11,
+      "target_tick": 531
+    },
+    {
+      "configured_delay_s": 0.021850000000000005,
+      "desired_delay_ticks": 437,
+      "input_tick": 94,
+      "target_tick": 531
+    },
+    {
+      "configured_delay_s": 0.013500000000000002,
+      "desired_delay_ticks": 270,
+      "input_tick": 261,
+      "target_tick": 531
+    },
+    {
+      "configured_delay_s": 0.0010000000000000002,
+      "desired_delay_ticks": 20,
+      "input_tick": 511,
+      "target_tick": 531
+    }
+  ],
+  "selected_arrival_tick": 531,
+  "window_s": 1.1,
+  "routing": "One ordinary generator sends every spike to every path.",
+  "carrier": "NAxoneDelay",
+  "receiver_present": false,
+  "training": false,
+  "native_delay_execution_performed": false,
+  "scientific_result": null,
+  "provenance": {
+    "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+    "source_commit": "4ea5b91bd833b6ae0efb774221eb40a516bf98eb",
+    "source_archive_manifest_relative": "Seals/source-clock-4ea5b91b-01/manifest.json",
+    "source_archive_manifest_sha256": "943d67d63d4470e3c9adde6c3684f14b653e14e96dea7991542b445fb1b3bf16",
+    "measurement_relative": "NativeChecks/source-clock-4ea5b91b-01/native-gate/native/AxoneHistoricalSourceClock/span25_f20000.json",
+    "measurement_sha256": "1dc58071a08d0abc8d244259eb42f218e656e5c61450e963779c163deb0a7592",
+    "source_protocol_sha256": "6576be99b8016b8bedb43fa4515ddc536083b6fedd2ca27786de4a53fa47e49b",
+    "historical_recipe_canonical_lf_sha256": "86af76c0ca28df2378e21cf1d50e5d13c0527697a6523d049fa5747ab4d3b5ad"
+  }
+}

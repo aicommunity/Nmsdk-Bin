@@ -1,0 +1,231 @@
+{
+  "kind": "axone_shared_m4_engineering_condition",
+  "schema_version": 1,
+  "id": "span480_ns_r16_uniform",
+  "M": 4,
+  "frequency_hz": 20000,
+  "span_ms": 480,
+  "recipients": 16,
+  "normalization": "synapse_count",
+  "source_corpus_record": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span480_f20000.json",
+    "canonical_lf_bytes": 157048,
+    "canonical_lf_sha256": "1bc3576f3616aac59b493ca57f8277775f000738c369ad9139ebb6e1dc8092dc"
+  },
+  "trials": [
+    {
+      "id": "matrix_0",
+      "split": "calibration",
+      "isi_s": [
+        0.01,
+        0.08,
+        0.16,
+        0.24
+      ],
+      "source_ticks": [
+        200,
+        1800,
+        5000,
+        9800
+      ]
+    },
+    {
+      "id": "matrix_1",
+      "split": "calibration",
+      "isi_s": [
+        0.01,
+        0.24,
+        0.16,
+        0.08
+      ],
+      "source_ticks": [
+        200,
+        5000,
+        8200,
+        9800
+      ]
+    },
+    {
+      "id": "matrix_2",
+      "split": "calibration",
+      "isi_s": [
+        0.01,
+        0.16,
+        0.08,
+        0.24
+      ],
+      "source_ticks": [
+        200,
+        3400,
+        5000,
+        9800
+      ]
+    },
+    {
+      "id": "matrix_3",
+      "split": "calibration",
+      "isi_s": [
+        0.01,
+        0.16,
+        0.16,
+        0.16
+      ],
+      "source_ticks": [
+        200,
+        3400,
+        6600,
+        9800
+      ]
+    },
+    {
+      "id": "matrix_4",
+      "split": "calibration",
+      "isi_s": [
+        0.01,
+        0.02,
+        0.22,
+        0.24
+      ],
+      "source_ticks": [
+        200,
+        600,
+        5000,
+        9800
+      ]
+    },
+    {
+      "id": "matrix_5",
+      "split": "calibration",
+      "isi_s": [
+        0.01,
+        0.24,
+        0.22,
+        0.02
+      ],
+      "source_ticks": [
+        200,
+        5000,
+        9400,
+        9800
+      ]
+    },
+    {
+      "id": "matrix_6",
+      "split": "calibration",
+      "isi_s": [
+        0.01,
+        0.04,
+        0.04,
+        0.4
+      ],
+      "source_ticks": [
+        200,
+        1000,
+        1800,
+        9800
+      ]
+    },
+    {
+      "id": "matrix_7",
+      "split": "calibration",
+      "isi_s": [
+        0.01,
+        0.4,
+        0.04,
+        0.04
+      ],
+      "source_ticks": [
+        200,
+        8200,
+        9000,
+        9800
+      ]
+    }
+  ],
+  "receiver_target_policy": "cycle_historical_matrix",
+  "receiving_banks": [
+    {
+      "synapses": 2,
+      "resistance_ohm": 86000000.0
+    },
+    {
+      "synapses": 3,
+      "resistance_ohm": 86000000.0
+    },
+    {
+      "synapses": 4,
+      "resistance_ohm": 86000000.0
+    },
+    {
+      "synapses": 1,
+      "resistance_ohm": 86000000.0
+    }
+  ],
+  "search_mode": "uniform",
+  "end_tick": 30000,
+  "source": {
+    "class_name": "NPulseGeneratorTransit",
+    "dataset_class": "NDatasetMatrix",
+    "amplitude": 1.0,
+    "pulse_width_s": 0.001,
+    "repeat_delay_s": 2.0,
+    "whole_packet_on_every_branch": true
+  },
+  "receiver": {
+    "profile": "NSPNeuronGen_derived_asymRm_D001_C1e9",
+    "initial_threshold": 1.0,
+    "channel_capacity_f": 1e-09,
+    "feedback_gain": 2.0,
+    "receiving_cable_lengths": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "axon": {
+    "stem_carrier": "NAxoneChain",
+    "stem_nodes": 1,
+    "leaf_carrier": "NAxoneChainAndDelay",
+    "leaf_nodes": 3,
+    "node_capacity_f": 2.5e-11,
+    "node_threshold": 0.02,
+    "node_lt_time_constant_s": 0.00144,
+    "initial_internode_delay_s": 0.002,
+    "editable_paths": [
+      "Leaf1.Delay1",
+      "Leaf2.Delay1"
+    ],
+    "minimum_delay_ticks": 1,
+    "maximum_delay_ticks": 12000,
+    "step_ticks": [
+      1
+    ]
+  },
+  "search": {
+    "maximum_candidates": 2,
+    "maximum_commits": 1,
+    "maximum_reserved_samples": 960032,
+    "samples_per_calibration_pair": 480016,
+    "response_anchor": "last_stimulus",
+    "response_begin_offset_s": 0.0,
+    "response_end_offset_s": 0.1,
+    "reject_target_outside_window": true
+  },
+  "samples_per_window": 30001,
+  "maximum_calibration_windows": 32,
+  "fresh_live_windows": 8,
+  "maximum_total_native_samples": 1200040,
+  "maximum_wall_seconds": 86400,
+  "maximum_memory_bytes": 8589934592,
+  "maximum_primary_bytes": 8589934592,
+  "raw_format": "TSV_full_joint_samples_with_per_receiver_native_source_and_spike_histories",
+  "independent_training_replicates": false,
+  "receiving_normalizers_frozen_during_shared_search": true,
+  "axonal_synapses_trained": false,
+  "private_training_performed": false,
+  "independent_Cal_Test_performed": false,
+  "classification_attested": false,
+  "full_P8_accepted": false,
+  "engineering_configuration_is_not_runtime_or_resource_admission": true
+}

@@ -1,0 +1,163 @@
+{
+  "M": 4,
+  "corpus": {
+    "bin_commit": "e3fffd3f3f25df3fa9905a8de16fc684dc3e96b0",
+    "record": {
+      "bytes": 157442,
+      "sha256": "5ff332532701ae6644b91a8b716cb06e21374350bdaebd0089ba5b5fb78a0da6"
+    },
+    "workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span50_f20000.json"
+  },
+  "end_tick": 30000,
+  "evaluation": {
+    "maximum_complete_global_windows": 322,
+    "maximum_receiver_sample_vectors": 19320644,
+    "maximum_root_samples": 9660322,
+    "per_receiver_calibration_does_not_use_other_receivers_positive_windows": true,
+    "reset_all_physics_before_every_complete_window": true,
+    "scalar_inventory_and_primary_byte_admission_still_required": true,
+    "test_used_for_selection": false,
+    "thresholds_change_only_between_closed_windows": true
+  },
+  "frequency_hz": 20000,
+  "id": "p8_inputs_span50_r02_cyclic_offset7",
+  "input_fingerprint_is_not_model_or_experiment_identity": true,
+  "input_roster_fingerprint_sha256": "b24dcb810dfdc78fe33611ab88c87bf945002ad2947a6f500bb917f7f78f49b6",
+  "interpretation": {
+    "duplicate_targets_are_not_new_classes": true,
+    "full_P8_accepted": false,
+    "panels_are_not_experiments": true,
+    "shared_target_rosters_do_not_prove_feasibility_or_conflict": true,
+    "training_calibration_test_and_historical_metrics_separate": true
+  },
+  "kind": "axone_p8_common_input_panel",
+  "phases": {
+    "calibration": {
+      "foil_count": 16,
+      "foil_group": "calibration_foils",
+      "maximum_global_windows": 54,
+      "maximum_passes": 3,
+      "per_receiver_selection": "own_target_plus_original_sixteen_foils",
+      "target_historical_indices": [
+        0,
+        7
+      ]
+    },
+    "cold_target_replay": {
+      "global_windows": 2,
+      "target_historical_indices": [
+        0,
+        7
+      ]
+    },
+    "historical_readout": {
+      "global_windows": 8,
+      "group": "historical_matrix",
+      "independent_if_used_in_shared_training": false,
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "separate_from_test_phase": true
+    },
+    "independent_test": {
+      "foil_count": 256,
+      "foil_group": "independent_test_foils",
+      "global_windows": 258,
+      "model_and_threshold_freeze_required": true,
+      "per_receiver_selection": "own_target_plus_original_256_foils",
+      "target_historical_indices": [
+        0,
+        7
+      ]
+    },
+    "private_training": {
+      "cal_or_test_foils_available": false,
+      "selected_receiver_target_only": true
+    },
+    "shared_training_probe": {
+      "group": "historical_matrix",
+      "independent_test": false,
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  },
+  "receiver_count": 2,
+  "receivers": [
+    {
+      "calibration_foil_pool_range": [
+        2,
+        18
+      ],
+      "cold_target_windows": 1,
+      "historical_windows": 8,
+      "id": "R01",
+      "matches_original_p4_target": false,
+      "maximum_primary_calibration_windows": 51,
+      "primary_test_windows": 257,
+      "selected_target_pool_index": 1,
+      "target_historical_index": 7,
+      "target_id": "matrix_7",
+      "test_foil_pool_range": [
+        2,
+        258
+      ]
+    },
+    {
+      "calibration_foil_pool_range": [
+        2,
+        18
+      ],
+      "cold_target_windows": 1,
+      "historical_windows": 8,
+      "id": "R02",
+      "matches_original_p4_target": true,
+      "maximum_primary_calibration_windows": 51,
+      "primary_test_windows": 257,
+      "selected_target_pool_index": 0,
+      "target_historical_index": 0,
+      "target_id": "matrix_0",
+      "test_foil_pool_range": [
+        2,
+        258
+      ]
+    }
+  ],
+  "runtime_execution_allowed": false,
+  "schema_version": 1,
+  "scientific_training_performed": false,
+  "source": {
+    "advance_sample_after_burst": false,
+    "amplitude": 1,
+    "dataset_class": "NDatasetMatrix",
+    "frequency_deviation": 0,
+    "generator_class": "NPulseGeneratorTransit",
+    "labels_for_external_observation_only": true,
+    "loop_samples": false,
+    "one_generator_full_packet_to_every_physical_path": true,
+    "pulse_ordinal_routing": false,
+    "pulse_width_s": 0.001,
+    "source_delay_ticks_lower_bound": 30002,
+    "state_generation": 2,
+    "use_pattern_output": false,
+    "use_transit_signal": false
+  },
+  "span_ms": 50,
+  "target_offset": 7,
+  "target_policy": "cyclic_historical_targets",
+  "unique_target_classes": 2
+}

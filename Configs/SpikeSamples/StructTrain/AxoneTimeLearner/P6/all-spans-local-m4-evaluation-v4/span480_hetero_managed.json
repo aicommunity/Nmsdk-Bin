@@ -1,0 +1,286 @@
+{
+  "kind": "axone_all_spans_local_m4_evaluation_condition",
+  "schema_version": 1,
+  "implementation_recovery": {
+    "implementation_revision": "strict-lineage-and-external-calibration-journal-v4",
+    "previous_protocol_id": "P6-all-spans-local-m4-evaluation-v3",
+    "previous_group_seal": "local-p6-native-d72d40bf-span25-01",
+    "previous_group_manifest_sha256": "a43dfa3dfe445660199a1652a2fc5e54df2dd752f2f1196128816736606594e0",
+    "failed_native_cases": 10,
+    "post_calibration_lineage_failures": 8,
+    "allocation_failures": 2,
+    "complete_predecessor_calibrations": 8,
+    "partial_predecessor_calibrations": 2,
+    "predecessor_calibration_analysis_manifest_sha256": "f9408dc14bf277ebc31341905424a5f00c40f098560ec874c30f187a4aac6061",
+    "previous_test_started": false,
+    "previous_claims_retained": true,
+    "fresh_calibration_required": true,
+    "previous_calibration_counted_as_new_execution": false,
+    "repeat_training": false,
+    "scientific_design_changed": false
+  },
+  "id": "span480_hetero_managed",
+  "span_ms": 480,
+  "method": "managed",
+  "role": "rule_comparison",
+  "plasticity_enabled": true,
+  "runtime_execution_allowed": true,
+  "frequency_hz": 20000,
+  "end_tick": 30000,
+  "M": 4,
+  "source_isi_s": [
+    0.01,
+    0.08,
+    0.16,
+    0.24
+  ],
+  "expected_source_ticks": [
+    200,
+    1800,
+    5000,
+    9800
+  ],
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "data_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+  "training_source_configuration_record": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span480_hetero_managed.json",
+    "canonical_lf_bytes": 3837,
+    "canonical_lf_sha256": "098db26d51f25ca3c176233c2638942b092127c6bbb1d49e929263ff3102cf74"
+  },
+  "training_condition_record": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-runtime-v1/span480_hetero_managed.json",
+    "canonical_lf_bytes": 4998,
+    "canonical_lf_sha256": "81044fdbf35dc14188111b6bf3386753af9a06a9f9a5551ec4cd0a2ccdef4782"
+  },
+  "training_condition_sha256": "81044fdbf35dc14188111b6bf3386753af9a06a9f9a5551ec4cd0a2ccdef4782",
+  "training_inputs_record": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v4/inputs/span480.json",
+    "canonical_lf_bytes": 15755,
+    "canonical_lf_sha256": "94727598cec25fd6458b0d5324487a88679e6f85443ae3b49bc924b40cebcc36"
+  },
+  "training_inputs_workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-v4/inputs/span480.json",
+  "corpus_record": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span480_f20000.json",
+    "canonical_lf_bytes": 157048,
+    "canonical_lf_sha256": "1bc3576f3616aac59b493ca57f8277775f000738c369ad9139ebb6e1dc8092dc"
+  },
+  "corpus_workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span480_f20000.json",
+  "corpus_sha256": "1bc3576f3616aac59b493ca57f8277775f000738c369ad9139ebb6e1dc8092dc",
+  "maximum_calibration_presentations": 51,
+  "minimum_threshold": 1e-09,
+  "maximum_threshold": 1.0,
+  "response_window": {
+    "anchor": "last_stimulus",
+    "begin_offset_s": 0.0,
+    "end_offset_s": null,
+    "reject_target_outside_window": true
+  },
+  "test_windows": 257,
+  "historical_windows": 8,
+  "cold_target_replay_windows": 1,
+  "test_used_for_selection": false,
+  "evaluate_failed_training_as_diagnostic": true,
+  "training_attestation_transferred": false,
+  "models_executed": false,
+  "scientific_result": null,
+  "source_prototype_record": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span480_hetero_managed.json",
+    "canonical_lf_bytes": 3062,
+    "canonical_lf_sha256": "47a81420badb2f5d4561168e5ec1cadc5f9b66bb0d2ed0be88d54b9eb1fc9527"
+  },
+  "binding_source_commit": "f7fd5c1efa3e217e652997831732f3a4b00bb38c",
+  "execution_limits": {
+    "maximum_wall_seconds": 52467,
+    "maximum_memory_bytes": 1073741824,
+    "maximum_primary_bytes": 3221225472,
+    "maximum_log_bytes": 67108864,
+    "minimum_free_bytes": 68719476736,
+    "guard_poll_seconds": 1.0,
+    "uncapped_wall_forecast_seconds": 52467,
+    "wall_forecast_capped": false,
+    "raw_forecast_primary_bytes": "2221080254.138972809667673716",
+    "resource_rule": "canonical-whole-process-proxy-wall3-plus900-bytes8-plus1GiB-P6-317-v1-ten-worker-memory-v1-observed-ten-process-wall-v1",
+    "forecast_is_measurement_of_current_condition": false,
+    "primary_limit_semantics": "sampled_stop_threshold_not_atomic_byte_ceiling",
+    "maximum_evaluation_windows": 317,
+    "maximum_evaluation_samples": 9510317
+  },
+  "resource_forecast_basis": {
+    "native_manifest_sha256": "e12032f69ae1e2f8a599e0691344b63d16ca91bb4ad9fcaee5f4d9850234ee02",
+    "complete_windows": 331,
+    "whole_process_wall_seconds": 6501.389836499991,
+    "peak_job_memory_bytes": 1271873536,
+    "total_bytes": 149751191,
+    "whole_process_includes_engineering_and_io_overhead": true,
+    "current_condition_per_window_latency_measured": false,
+    "basis_capacity_f": 2.5e-11,
+    "basis_amplitude_relative_tolerance": 0.01,
+    "main_amplitude_absolute_tolerance": 1e-05,
+    "concurrent_whole_process_observation": {
+      "kind": "axone_p6_concurrent_whole_process_wall_forecast",
+      "schema_version": 1,
+      "observed_protocol_id": "P6-all-spans-local-m4-evaluation-v3",
+      "observed_span_ms": 25,
+      "observed_concurrent_processes": 10,
+      "source_calibration_manifest_sha256": "f9408dc14bf277ebc31341905424a5f00c40f098560ec874c30f187a4aac6061",
+      "observations": [
+        {
+          "case_id": "span25_hetero_activity_frozen",
+          "complete_windows": 17,
+          "whole_process_wall_seconds": 1382.694643200026,
+          "process_record_sha256": "84e71eb068719a20d14b60ee2e45a6ccf5e9f21587bdad6f111bc7b2e7151f32",
+          "native_manifest_sha256": "52fdeef5055af03aa0d3a9db460f67bddf223e6e231153def4198e0190c4ad17"
+        },
+        {
+          "case_id": "span25_hetero_activity_plastic",
+          "complete_windows": 17,
+          "whole_process_wall_seconds": 1355.4976499000331,
+          "process_record_sha256": "67e4122dcdf1c48610b8d8b645f0c0fa34bf41a65bd026c223c6f30e063171f1",
+          "native_manifest_sha256": "a1e6de1ff22432cb8c775ea2e68524f883f87d3d7e230f0a9a6b34503f1fa4aa"
+        },
+        {
+          "case_id": "span25_hetero_teacher_frozen",
+          "complete_windows": 17,
+          "whole_process_wall_seconds": 1363.3538375000353,
+          "process_record_sha256": "692849526bf8ec660054ff9c5680142ea2770d6594e047df7806dfafda556b47",
+          "native_manifest_sha256": "7f18ef868050a7c353666d54954e8d3a0718d1708dcf0bbd67f773193998b343"
+        },
+        {
+          "case_id": "span25_hetero_teacher_plastic",
+          "complete_windows": 17,
+          "whole_process_wall_seconds": 1372.1156128000002,
+          "process_record_sha256": "64c6481ce569a3e49108c83473182273a41f1a2dc1ad72d203fa9d7ccb58cca5",
+          "native_manifest_sha256": "7f95545452c535c054beb9d1ec499e45d7a3dbf8a2e54ce9d5c2440e6040815b"
+        },
+        {
+          "case_id": "span25_uniform_activity_frozen",
+          "complete_windows": 17,
+          "whole_process_wall_seconds": 1353.9436804000288,
+          "process_record_sha256": "755797faa832078bbcf57391ff7d376fb1252dd64547f5acc4666f809e382523",
+          "native_manifest_sha256": "57094d0b1d12652cb05be70fc64c7d93c624e59799a77d1df5dd8882e9bfe6e2"
+        },
+        {
+          "case_id": "span25_uniform_activity_plastic",
+          "complete_windows": 17,
+          "whole_process_wall_seconds": 1363.7602175000357,
+          "process_record_sha256": "7b19835a833196366f641be1e4b2fb1892974c0ddf5659d66d2b2a51e45e9f47",
+          "native_manifest_sha256": "9f773f0d6d1a6f9b97d647858d6f3bc81cdd74306ffe4c334ba0e14aa8c0dd28"
+        },
+        {
+          "case_id": "span25_uniform_teacher_frozen",
+          "complete_windows": 17,
+          "whole_process_wall_seconds": 1380.502076899982,
+          "process_record_sha256": "bc7eeafa2ecba0013704a9a0ff78f347e33f5c0cafc224de23137e5a138aea8a",
+          "native_manifest_sha256": "8da0abcbe04d224b165b73577a91b1e6d48998e0ccde4fa509350a2a6218bbc2"
+        },
+        {
+          "case_id": "span25_uniform_teacher_plastic",
+          "complete_windows": 17,
+          "whole_process_wall_seconds": 1375.6215093999635,
+          "process_record_sha256": "26266f08b67c9beca7481a2557c2cb50cbcd03a2a762363cf6538949b6db94e7",
+          "native_manifest_sha256": "96c9698e9b99eacc8d6878d6296a33e2df0c07934e55bb7d71bb524c4c2ba55f"
+        }
+      ],
+      "includes_startup_and_io": true,
+      "isolated_algorithm_time_measured": false,
+      "current_v4_cost_measured": false,
+      "maximum_windows": 317,
+      "safety_factor": 2,
+      "additional_seconds": 900,
+      "uncapped_wall_seconds": 52467,
+      "recommended_wall_seconds": 52467,
+      "wall_forecast_capped": false
+    }
+  },
+  "capacity_policy": {
+    "registry_directory": "C:\\Projects\\nmsdk-axone-control\\main-capacity-v1",
+    "capability_record": {
+      "bytes": 444,
+      "sha256": "34c46e4a865d7d0f00779d9f1f7c40e55704ac8de4c52e96bb0b83cb7a25401e"
+    }
+  },
+  "dispatch_claim_directory": "C:\\Projects\\nmsdk-axone-control\\all-span-local-evaluation-claims-v1",
+  "declaration_admission": {
+    "archive_relative": "Seals/p6-shared-decoder-full-f7fd5c1e-01/pointer.archive.json",
+    "bytes": 1061,
+    "sha256": "4bc8d6efe9dce8e229cf3ae3ac1183b8d391c3ee40b322d59abcba8537c1fc69",
+    "manifest_sha256": "e463baac7e0e62e1bcf52f4878c5846c7c720263170cd1ef73a3137177cf295c"
+  },
+  "external_data_inputs": [
+    {
+      "name": "archive_marker",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\archive.root.json",
+      "bytes": 417,
+      "sha256": "0a116b89ea17f8a716f306960a3f6eb8f2945cb3a4a5281dca43c5caa731f7b4"
+    },
+    {
+      "name": "declaration_admission",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p6-shared-decoder-full-f7fd5c1e-01\\pointer.archive.json",
+      "bytes": 1061,
+      "sha256": "4bc8d6efe9dce8e229cf3ae3ac1183b8d391c3ee40b322d59abcba8537c1fc69"
+    },
+    {
+      "name": "training_native_pointer",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p5-local-span480-full-0a8795fa-01\\pointer.archive.json",
+      "bytes": 1066,
+      "sha256": "51df7cc2ab1184310b6cf7cd214ea954d62a87613fda9ccb7c2b62f959e3f128"
+    },
+    {
+      "name": "training_analysis_pointer",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p5-local-span480-full-0a8795fa-01-analysis-01\\pointer.archive.json",
+      "bytes": 832,
+      "sha256": "2520bf9d07319e8fcbbcf145045785a3afc8a67da2b8923f432823bcd5503c53"
+    },
+    {
+      "name": "training_archive",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span480-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span480_hetero_managed\\evaluation-source-archive.json.zlib",
+      "bytes": 85600,
+      "sha256": "ede2dd2d566e593c5f048fe98b6cdd0ae2ce4153a605523cb3422677aa6ccd41"
+    },
+    {
+      "name": "training_report",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span480-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span480_hetero_managed\\training.json.zlib",
+      "bytes": 1722,
+      "sha256": "65cb67256ff94c4aa0aa28ea56a06fea1c90b95aff1d6a1eebe3e776eb36d0ff"
+    },
+    {
+      "name": "training_analysis",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\p5-local-span480-full-0a8795fa-01-analysis-01\\result.json",
+      "bytes": 64772,
+      "sha256": "f3f11b731c4b2a818a8653a626464b8d3f5a6a16c1a89ec006b28f19c82610cc"
+    },
+    {
+      "name": "ten_worker_control",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-f7fd5c1e-analysis-01\\pointer.archive.json",
+      "bytes": 822,
+      "sha256": "0d276ca1ddface435443fa0360f3162c8a22f654e68dade10f47d55af25d356e"
+    }
+  ],
+  "binding_version": 3,
+  "group_resource_profile": "local-evaluation-ten-native-1GiB-v1",
+  "group_control_admission": {
+    "kind": "axone_main_group_control_admission",
+    "schema_version": 1,
+    "control_pointer": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-f7fd5c1e-analysis-01\\pointer.archive.json",
+      "bytes": 822,
+      "sha256": "0d276ca1ddface435443fa0360f3162c8a22f654e68dade10f47d55af25d356e"
+    },
+    "control_manifest_sha256": "0f1a1462cbceba7ef0ae780ac78203b6eef1cd915a7b612cbbdc3ee362536bc7",
+    "execution_pointer": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-f7fd5c1e-execution-01\\pointer.archive.json",
+      "bytes": 827,
+      "sha256": "2ed487b5aafce3a6d5b3a7ff312cb173ef08464528a9693966ef9b97412d4a39"
+    },
+    "current_root_commit": "f7fd5c1efa3e217e652997831732f3a4b00bb38c",
+    "control_root_commit": "f7fd5c1efa3e217e652997831732f3a4b00bb38c",
+    "workers": 10,
+    "windows": 99,
+    "compiled_cpp_records_compared": 181,
+    "production_library_trees": {
+      "Libraries/Nmsdk-PulseLib": "5fffc82e08ab82b733ccc7170d4f1551f70683ba",
+      "Rdk": "24d5ee91ca7bd203cbb57e4b1810aed26553ae5d"
+    },
+    "models_executed_by_verifier": false
+  }
+}

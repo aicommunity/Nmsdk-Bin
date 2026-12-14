@@ -1,0 +1,110 @@
+{
+  "kind": "axone_terminal_controller_contract",
+  "schema_version": 1,
+  "protocol_id": "P2-terminal-controller-v3",
+  "status": "source_prepared",
+  "supersedes_source_declaration": "P2-terminal-controller-v2; d2fbaf4d build exposed incorrect namespace of global property flags; no native execution",
+  "test_target": "Test_PulseLib_StorageComponents",
+  "source_records": [
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneTimeLearner.cpp",
+      "canonical_lf_bytes": 14401,
+      "canonical_lf_sha256": "ad88f9082928c023d6ab0c85e35d96610f5864a8fc017be90ffda28f68bc77fd"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.h",
+      "canonical_lf_bytes": 2408,
+      "canonical_lf_sha256": "6eeae91b230f42d4fe2e5a28c40e28446c447045ba03f23df63c8c9ebf440de6"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.cpp",
+      "canonical_lf_bytes": 30363,
+      "canonical_lf_sha256": "b1fbd437a85b9f53d2e1abe3274dfd2239ff3a36a351cbc0fe0b80387676161a"
+    }
+  ],
+  "expected_test_ids": [
+    "AxoneTimeLearner.FactoryHasNoPhysicalChildrenAndRejectsMissingBindings",
+    "AxoneTimeLearner.ManagedTerminalAlignmentRequiresFreshVerification",
+    "AxoneTimeLearner.RejectsForeignTerminalConsumer",
+    "AxoneTimeLearner.TerminalDelayLeaseIsExclusiveAndReleasedByCancellation",
+    "AxoneTimeLearner.RequiresExternalResetAndRejectsResetInsideObservation",
+    "AxoneTimeLearner.RejectsSourceProfileMutationDuringObservation",
+    "AxoneTimeLearner.PresentationBudgetTerminatesBeforeAnotherPhysicalRun",
+    "AxoneTimeLearner.RejectsUnsupportedVersionAndSubTickDelayLimit"
+  ],
+  "frequency_hz": 2000,
+  "window_s": 0.3,
+  "source_isi_s": [
+    0.01,
+    0.08
+  ],
+  "expected_source_ticks": [
+    20,
+    180
+  ],
+  "source": {
+    "dataset_class": "NDatasetMatrix",
+    "generator_class": "NPulseGeneratorTransit",
+    "amplitude": 1,
+    "pulse_width_s": 0.001,
+    "frequency_deviation": 0,
+    "state_generation": 1,
+    "time_generation_s": 1,
+    "delay_s": 2,
+    "loop": false,
+    "advance_sample_after_burst": false
+  },
+  "tree": {
+    "fixed_stem": {
+      "carrier": "NAxoneChain",
+      "segments": 1
+    },
+    "private_leaves": 2,
+    "leaf_carrier": "NAxoneChainAndDelay",
+    "leaf_segments": 3,
+    "initial_internode_delay_s": 0.002,
+    "editable_internode": 1,
+    "ltzone": {
+      "base_image": "NPLTZone",
+      "threshold": 0.02,
+      "threshold_off": 0,
+      "UseSpikeStabilizer": true,
+      "UseLTZIntegtation": true,
+      "TimeConstant_s": 0.00144,
+      "pulse_amplitude": 1
+    }
+  },
+  "receiver": {
+    "base_image": "NSPNeuronGen",
+    "soma_parts": 2,
+    "dendrite_lengths": [
+      1,
+      1
+    ],
+    "synapses_per_terminal": 1,
+    "threshold": 0.0117,
+    "exc_capacity": 1e-09,
+    "inh_capacity": 1e-09,
+    "exc_resistance": 10000000.0,
+    "inh_resistance": 100000000.0,
+    "synapse_resistance": 86000000.0
+  },
+  "controller": {
+    "class": "NNeuronAxoneTimeLearner",
+    "version": 1,
+    "objective": "terminal_onset_diagnostic",
+    "maximum_presentations": 2048,
+    "maximum_internode_delay_s": 0.6,
+    "alignment_tolerance_ticks": 2,
+    "reference_path": "last",
+    "edit": "bounded managed terminal Delay1, unchanged reference",
+    "normalization": "not_implemented",
+    "is_trained": false
+  },
+  "artifact_subdirectory": "AxoneTimeLearner",
+  "maximum_wall_seconds": 1800,
+  "maximum_memory_bytes": 2147483648,
+  "native_execution_performed": false,
+  "scientific_result": null,
+  "claim_scope": "Ownership, scheduler, guarded parameter edit, all-event terminal alignment, fresh verification and invalidation after edits. Not full neuronal learning, local plasticity, classification or a final carrier choice."
+}

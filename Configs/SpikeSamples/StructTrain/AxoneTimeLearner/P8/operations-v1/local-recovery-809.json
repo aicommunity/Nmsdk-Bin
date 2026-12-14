@@ -1,0 +1,31 @@
+{
+  "kind": "axone_P8_local_recovery_regression_809",
+  "pulse_commit": "04f787971b692f66903a68f16ff931be1730f27d",
+  "target": "Test_PulseLib_StorageComponents",
+  "test_source_blob": "5ae84dc9faa5c6b9828f3c254dfaa6663dd86be9",
+  "tests": [
+    "AxoneLifecycle.RecoveryIsColdExplicitAndDefaultRestoresTheStockLink",
+    "AxoneLifecycle.RecoverySurvivesNativeTreeSnapshotAndChangesIdentity",
+    "AxoneLifecycle.RecoveryAndStockMatchTheFiveTrainTargets"
+  ],
+  "fixture": "recoveryWindows",
+  "historical_window": 0,
+  "split": "Train",
+  "sampling_hz": 20000,
+  "samples_per_window": 30001,
+  "isi_seconds_by_span_ms": {
+    "25": [0.000520833,0.0208333,0.00208333,0.00208333],
+    "50": [0.00104167,0.0416667,0.00416667,0.00416667],
+    "100": [0.00208333,0.0833333,0.00833333,0.00833333],
+    "200": [0.00416667,0.166667,0.0166667,0.0166667],
+    "480": [0.01,0.4,0.04,0.04]
+  },
+  "source": {"class":"NPulseGeneratorTransit","transit":false,"pattern_output":false,"amplitude":1,"width_s":0.001,"deviation":0},
+  "tree": {"stem_segments":1,"branches":4,"segments_per_branch":3,"internode_s":0.002,"full_stream":true},
+  "filter": {"stock_tau_s":0.001,"local_recovery_tau_s":0.00025,"gate":"x[t] == 0 && prior_soma_feedback > 0"},
+  "expected_terminal_counts_per_path": {"stock":[4,5,4,4,4],"local":[4,4,4,4,4]},
+  "criterion": "exact rising and falling ticks at source and every terminal against fixture from 797",
+  "training": false,
+  "receiver": false,
+  "scientific_admission": false
+}

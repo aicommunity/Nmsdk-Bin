@@ -1,0 +1,88 @@
+{
+  "kind": "axone_managed_m4_pilot_case",
+  "schema_version": 1,
+  "id": "span25_c1000pf",
+  "expected_test_id": "P2ManagedM4/AxoneManagedPilot.CapturesDeclaredM4Attempt/span25_c1000pf",
+  "historical_recipe": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/historical-patterns/span25ms.json",
+  "historical_recipe_record": {
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P2/historical-patterns/span25ms.json",
+    "canonical_lf_bytes": 10438,
+    "canonical_lf_sha256": "86af76c0ca28df2378e21cf1d50e5d13c0527697a6523d049fa5747ab4d3b5ad"
+  },
+  "nominal_span_ms": 25,
+  "M": 4,
+  "frequency_hz": 20000,
+  "window_end_tick": 30000,
+  "samples_per_trial": 30001,
+  "source": {
+    "dataset_class": "NDatasetMatrix",
+    "generator_class": "NPulseGeneratorTransit",
+    "amplitude": 1.0,
+    "pulse_width_s": 0.001,
+    "repeat_delay_s": 2.0,
+    "state_generation": 2,
+    "loop_samples": false,
+    "advance_sample_after_burst": false,
+    "input_policy": "whole_packet_on_every_path"
+  },
+  "axon": {
+    "tree_class": "NAxoneTreeChain",
+    "stem_carrier": "NAxoneChain",
+    "stem_nodes": 1,
+    "private_carrier": "NAxoneChainAndDelay",
+    "private_leaves": 4,
+    "nodes_per_leaf": 3,
+    "initial_internode_delay_s": 0.002,
+    "editable_internode": 1,
+    "maximum_internode_delay_s": 0.6,
+    "node_capacity_f": 2.5e-11,
+    "node_lt_time_constant_s": 0.00144,
+    "node_threshold": 0.02,
+    "node_threshold_off": 0.0,
+    "node_pulse_amplitude": 1.0,
+    "lt_integration": true,
+    "spike_stabilizer": true,
+    "last_leaf_fixed": true
+  },
+  "receiver": {
+    "base_class": "NSPNeuronGen",
+    "structure_mode": 2,
+    "soma_parts": 4,
+    "dendritic_lengths": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "channel_capacity_f": 1e-09,
+    "feedback_gain": 2.0,
+    "initial_threshold": 1.0,
+    "synapses": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "resistance_ohm": [
+      86000000.0,
+      86000000.0,
+      86000000.0,
+      86000000.0
+    ]
+  },
+  "training": {
+    "normalization": "synapse_count",
+    "maximum_synapses": 128,
+    "maximum_presentations": 128,
+    "amplitude_absolute_tolerance": 1e-05,
+    "amplitude_relative_tolerance": 0.0,
+    "sync_tolerance_s": 0.02,
+    "routing": "axone_full_burst",
+    "wave_assignment": "ordered_whole_burst",
+    "peak_selection": "assigned_burst_wave",
+    "amplitude_targets": "Own initial selected raw amplitudes, captured separately before edits; never a common imposed target.",
+    "fresh_final_pass": "One separate full-packet trial for every input, reserved within the same total budget."
+  },
+  "native_execution_performed": false,
+  "scientific_result": null
+}

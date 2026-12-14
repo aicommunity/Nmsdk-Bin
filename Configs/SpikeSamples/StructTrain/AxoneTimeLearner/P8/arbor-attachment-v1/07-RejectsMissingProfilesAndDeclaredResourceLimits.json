@@ -1,0 +1,82 @@
+{
+  "kind": "axone_arbor_attachment_case",
+  "schema_version": 1,
+  "id": "RejectsMissingProfilesAndDeclaredResourceLimits",
+  "gtest_filter": "AxoneTreeAttachmentCheck.RejectsMissingProfilesAndDeclaredResourceLimits",
+  "model_execution_allowed": false,
+  "native_execution_performed": false,
+  "source": {
+    "dataset": "NDatasetMatrix",
+    "generator": "NPulseGeneratorTransit",
+    "M": 2,
+    "isi_s": [
+      0.01,
+      0.08
+    ],
+    "frequency_hz": 2000,
+    "expected_source_ticks": [
+      20,
+      180
+    ],
+    "pulse_width_s": 0.001,
+    "amplitude": 1,
+    "ordinal_pulse_routing": false
+  },
+  "base_tree": {
+    "stem": {
+      "id": "Stem",
+      "carrier": "NAxoneChain",
+      "nodes": 1
+    },
+    "private_sections": [
+      "First",
+      "Last"
+    ],
+    "private_carrier": "NAxoneChainAndDelay",
+    "nodes_per_private_section": 3,
+    "internode_delay_s": 0.002,
+    "ports": {
+      "first": "First",
+      "last": "Last"
+    },
+    "primary_port": "last"
+  },
+  "receiver": {
+    "class_recipe": "AxoneNativeProbe_RejectsMissingProfilesAndDeclaredResourceLimits",
+    "parent": "NSPNeuronGen",
+    "soma_parts": 2,
+    "dendrite_lengths": [
+      1,
+      1
+    ],
+    "synapses_per_bank": 1,
+    "resistance_ohm": 86000000.0,
+    "capacity_f": 1e-09,
+    "threshold": 1,
+    "feedback_gain": 2
+  },
+  "proposal": {
+    "new_sections": [
+      "B1",
+      "B2"
+    ],
+    "parent": "Stem",
+    "attach_segment": 1,
+    "carrier": "NAxoneChainAndDelay",
+    "nodes_per_section": 3,
+    "internode_delay_s": 0.002,
+    "profile": {
+      "membrane_class": "NPMembraneBio",
+      "ltzone_class": "AxoneNativeStable_RejectsMissingProfilesAndDeclaredResourceLimits",
+      "positive_generator_class": "NPNeuronPosCGenerator"
+    },
+    "maximum_new_sections": 16,
+    "maximum_new_nodes": 16,
+    "maximum_new_fifo_samples": 1024
+  },
+  "expected_primary_status": 0,
+  "full_source_windows": 0,
+  "samples_per_window": 601,
+  "standalone_tree_calculations": 0,
+  "scope": "Arbor structure/authority engineering. New B/C groups are prospective receiver arbors; no additional receiver neuron or training is claimed."
+}

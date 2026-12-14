@@ -1,0 +1,70 @@
+{
+  "kind": "axone_durable_arbor_observation_source_protocol",
+  "schema_version": 1,
+  "runtime_execution_allowed": false,
+  "source_only": true,
+  "cpp_compiled": false,
+  "tests_executed": false,
+  "new_test_ids": [
+    "AxoneArborCalibrationDeclaration.ExposesIndependentWholePacketsBeforeCapture",
+    "AxoneArborCalibrationDeclaration.RejectsForeignPacketAndWrongPhaseBeforeAnyObservation",
+    "AxoneArborCalibrationDeclaration.UsesDeclaredDurationAtEveryCompletePass",
+    "AxoneArborObservationStoreCheck.ReopensRealJointCalDataAndRejectsCorruptColdCopies",
+    "AxoneArborObservationStoreCheck.RetainsPartialCaptureWithoutAdmittingItAsCalibration"
+  ],
+  "required_runtime": "A genuinely new scoped/full build including changed AxoneArborThresholdCalibration.cpp, new AxoneArborObservationStore.cpp and changed full NativeProbe TU; never modify queued9475/Pulse7e24 build380.",
+  "first_queued_build_unchanged": {
+    "pulse": "7e24d4f51883000d89be211dd0a5af9cdea19ef5",
+    "root": "9475c9f5406d809cd0c29889cdd97baacafb2674",
+    "task": "AX380-Joint-Cal-Own-Feedback-Build-n15-01"
+  },
+  "expected_request_policy": {
+    "duration": "endTick/frequency, independently declared; never inferred from recorded end-begin",
+    "source": "independent config/presentation before Queue and Calculate",
+    "builder": "DeclareAxoneArborCalibrationRequests",
+    "one_common_whole_source_packet": true,
+    "record_threshold_potential": true,
+    "layout": "full_physical_receiver"
+  },
+  "persistence": {
+    "compression": "qt_qcompress_zlib_v1",
+    "fresh_absolute_root_required": true,
+    "existing_files_overwritten": false,
+    "partial_negative_raw_retained": true,
+    "invalid_capture_calibration_load_allowed": false,
+    "compressed_and_json_sha256": true,
+    "reference": "sha256 of exact closed manifest bytes",
+    "declarations_written_before_capture": true,
+    "files_per_window": "one common joint file plus one combined native/physical file per observed receiver and manifest"
+  },
+  "default_store_caps": {
+    "maximum_files": 50000,
+    "maximum_windows": 1024,
+    "maximum_store_bytes": 34359738368,
+    "maximum_json_bytes": 134217728,
+    "maximum_window_bytes": 536870912
+  },
+  "full_window_audit_separate_from_primary_load": true,
+  "bounded_worker_required": true,
+  "caller_must_reserve_external_storage": true,
+  "required_faults": [
+    "actual native round-trip",
+    "cold relocation without model Calculate",
+    "modified expected duration",
+    "wrong receiver",
+    "duplicate declaration/window",
+    "existing root",
+    "compressed receiver corruption",
+    "missing receiver file",
+    "manifest/header corruption",
+    "unexpected member",
+    "file budget refusal",
+    "partial capture retained but not admitted"
+  ],
+  "actual_M4_positive_Cal_Test_required_after_engineering": true,
+  "full_P8_accepted": false,
+  "potential_units": "arbitrary_model_units",
+  "data_root": "E:/Nmsdk-AxoneTimeLearner-Data on .15",
+  "scientific_publication_root": "E:/OneDrive/Science/AI/AIMI/Doktorat-AxoneTimeLearner",
+  "heavy_data_in_Git_allowed": false
+}

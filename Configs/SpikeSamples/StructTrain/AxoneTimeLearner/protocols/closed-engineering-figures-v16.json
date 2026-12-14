@@ -1,0 +1,45 @@
+{
+  "kind": "axone_closed_engineering_figure_recipe",
+  "schema_version": 1,
+  "native_source_commit": "379222ec176504f9b9a3696592788a82e167aa49",
+  "entries": [
+    {
+      "sha256": "7bfb9ec43247b11e6a02b7ae06e1b35ada404a19fa5a9a05a3b6ef704ca9d185",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Plot-Server15CanonicalStudy.py",
+      "role": "canonical",
+      "stage_file": "Plot-Server15CanonicalStudy-v1.py"
+    },
+    {
+      "sha256": "0b9edb04cb65849989bd00f1c1979f0c12b6ff5b964af6dfeddf70a465350c68",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Render-Server15ClosedEngineeringStages.ps1",
+      "role": "controller",
+      "stage_file": "Render-Server15ClosedEngineeringStages-v4.ps1"
+    },
+    {
+      "sha256": "2c26651d385cdbe8014ad5eb26be52bd294c321eb5ed851ccc5b4886d0ea06fb",
+      "source": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "role": "seal",
+      "stage_from_source": true,
+      "stage_file": "Seal-Server15Attempt-canonical-figures-v1.py"
+    }
+  ],
+  "prerequisites": [
+    "canonical-pilot-full-379222ec-01",
+    "canonical-pilot-full-379222ec-01-analysis-02"
+  ],
+  "analysis_producer_sha256": {
+    "canonical": "6a0c5fb174e504c22d9d8f0976197e7c5dd0c2c99e0bee95d955192dcb92a93e"
+  },
+  "views": [
+    {
+      "analysis_id": "canonical-pilot-full-379222ec-01-analysis-02",
+      "role": "canonical",
+      "output_id": "canonical-pilot-full-379222ec-01-figures-01",
+      "gate_id": "canonical-pilot-full-379222ec-01",
+      "expected_png": 6
+    }
+  ],
+  "expected_total_png": 6,
+  "actual_png_review_required": true,
+  "scope": "First complete relative-1%-tolerance M4 pilot. Six illustrative full/zoom views under the declared selection rules. All 256 novel foils contribute to counts; selected maxima are not a new threshold search. Run only after successful closed-data audit. Uses analysis-only continuation 02 with the strictly limited relative-tolerance name correction. Recipe v15 is preserved and has not been executed."
+}

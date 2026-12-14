@@ -1,0 +1,153 @@
+{
+  "kind": "axone_shared_training_source_protocol",
+  "schema_version": 1,
+  "protocol_id": "P8-shared-training-source-v4",
+  "runtime_execution_allowed": false,
+  "actual_translation_units_syntax_required": 2,
+  "full_P8_completed": false,
+  "pulse_commit": "67de11685dbbdbf6da35a5507b976c165af7474a",
+  "source_records": [
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborSharedTraining.h",
+      "canonical_lf_bytes": 2877,
+      "canonical_lf_sha256": "d74a6d6bd4e102cc7439f35bd6fd5522a87dc41762a86ef378ad170a3334589c"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneArborSharedTraining.cpp",
+      "canonical_lf_bytes": 18621,
+      "canonical_lf_sha256": "2ed640601f3f602a2c96ad0371e3e5d863ad4fc2ea7d5314b4d61570b6df4ab1"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneSharedDelayTransaction.h",
+      "canonical_lf_bytes": 2990,
+      "canonical_lf_sha256": "88c06bfd6c3dd4e0e94c1afaf27957c0e5d61b2e4b52d6d95461bae9e17a76f7"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneSharedDelayTransaction.cpp",
+      "canonical_lf_bytes": 28427,
+      "canonical_lf_sha256": "5ae9a90179288184826cfdbc6661bde0edd6146718be5ffcf1f05cbe686cf705"
+    },
+    {
+      "workspace_path": "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneDelayAuthority.cpp",
+      "canonical_lf_bytes": 3598,
+      "canonical_lf_sha256": "fac6234b34c7b01fc92aa5b62707782a624ee071e39ea79180b95b7d48cd2e18"
+    },
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp",
+      "canonical_lf_bytes": 115500,
+      "canonical_lf_sha256": "05eccdba8cf74a715fba7bfc2ea5954fa00888ceb9649cf36426b362dfee5f2c"
+    },
+    {
+      "workspace_path": "Tests/Integration/Support/AxoneArborSharedTrainingChecks.inc",
+      "canonical_lf_bytes": 12558,
+      "canonical_lf_sha256": "e14a81cba8bbe3f8fa424c40a0b30807c438456eb4029c1be7e368f60e75940b"
+    }
+  ],
+  "physical_tests_declared": [
+    "AxoneArborSharedTrainingCheck.TwoRecipientsKeepTheirWholeNativeMatrices",
+    "AxoneArborSharedTrainingCheck.FourRecipientsKeepTheirWholeNativeMatrices",
+    "AxoneArborSharedTrainingCheck.EightRecipientsKeepTheirWholeNativeMatrices",
+    "AxoneArborSharedTrainingCheck.SixteenRecipientsKeepTheirWholeNativeMatrices",
+    "AxoneArborSharedTrainingCheck.UniformParameterShiftIsDeclaredAsASeparateControl",
+    "AxoneArborSharedTrainingCheck.RelativeSearchCanCommitOnlyANativeStrictImprovement",
+    "AxoneArborSharedTrainingCheck.UniformControlCanCommitWithoutBecomingARecognitionCertificate",
+    "AxoneArborSharedTrainingCheck.TestCannotChooseAnySearchMove",
+    "AxoneArborSharedTrainingCheck.EveryActualReceiverMustHaveAFrozenCriterion",
+    "AxoneArborSharedTrainingCheck.MissingExternalJournalFailsBeforeCalculation",
+    "AxoneArborSharedTrainingCheck.AWholeCalibrationPairMustFitBeforeTheFirstAttempt",
+    "AxoneArborSharedTrainingCheck.DuplicateAndOffGridPathsFailBeforeCalculation",
+    "AxoneArborSharedTrainingCheck.APathWithOnlyOneActualReceiverIsNotShared",
+    "AxoneArborSharedTrainingCheck.OmittedActualReceiversCannotBeHiddenByTheCallerRoster",
+    "AxoneArborSharedTrainingCheck.TheWholeSearchBudgetIsNotResetAfterRejection",
+    "AxoneArborSharedTrainingCheck.BusySharedAuthorityStopsWithoutAnyNativeWindow",
+    "AxoneArborSharedTrainingCheck.ForeignThresholdEditRevokesTheSearchBeforeAnotherWindow",
+    "AxoneArborSharedTrainingCheck.AForeignResetCannotBeHiddenByIdenticalPhysicalParameters",
+    "AxoneArborSharedTrainingCheck.FailedRawSinkRetainsTheFailedTransactionAndWholeReservation",
+    "AxoneArborSharedTrainingCheck.ParameterUniformityDoesNotMasqueradeAsRelativeTickTransfer",
+    "AxoneArborSharedTrainingCheck.AJournalCannotRecursivelyStartAnotherPhysicalAttempt"
+  ],
+  "physical_tests_executed": 0,
+  "prior_foundations_test_count": 195,
+  "future_complete_gate_test_count": 216,
+  "algorithm": "managed_first_improvement_native_correct_receiver_trial_pairs",
+  "physics": "phenomenological_DelayTime",
+  "modes": [
+    "relative_pairs_fixed_sum_ticks",
+    "uniform_parameter_shift_control"
+  ],
+  "commit_policy": [
+    "all_actual_recipients_discovered_from_wiring",
+    "one_existing_AxoneDelayAuthority",
+    "no_previously_correct_receiver_trial_lost",
+    "at_least_one_new_correct_receiver_trial",
+    "frozen_native_thresholds_and_response_windows"
+  ],
+  "budgets": {
+    "maximum_candidates": 2,
+    "maximum_commits": 1,
+    "maximum_total_samples": 4808,
+    "reserved_samples_per_complete_attempt": 2404,
+    "refund_on_rejection": false,
+    "reset_after_commit": false
+  },
+  "engineering_input": {
+    "M_target": 2,
+    "frequency_hz": 2000,
+    "end_tick": 600,
+    "target_isi_s": [
+      0.01,
+      0.08
+    ],
+    "target_source_ticks": [
+      20,
+      180
+    ],
+    "foil_isi_s": [
+      0.01,
+      0.04,
+      0.08
+    ],
+    "foil_source_ticks": [
+      20,
+      100,
+      260
+    ],
+    "delay_paths": [
+      "First.Delay1",
+      "Last.Delay1"
+    ],
+    "step_ticks": [
+      1
+    ],
+    "minimum_ticks": 1,
+    "maximum_ticks": 100
+  },
+  "required_followup": {
+    "full_sdk_and_native215": true,
+    "fresh_live_joint_readout": true,
+    "independent_Cal_Test": true,
+    "common_M4_spans_ms": [
+      25,
+      50,
+      100,
+      200,
+      480
+    ],
+    "recipient_counts": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "one_recipient_role": "matched_private_or_passive_control",
+    "shared_recipient_counts": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "physical_Ns_Rs_study_still_required": true,
+    "full_science_accepted": false
+  }
+}

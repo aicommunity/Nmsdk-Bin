@@ -1,0 +1,26 @@
+{
+  "kind": "axone_bank_feedback_cohort_fixture_condition",
+  "schema_version": 1,
+  "condition_id": "cohort_duplicate_bindings",
+  "runtime_execution_allowed": false,
+  "compiled_root_commit": "4429c5d86a709e7a4d0b319f7756944dc9347958",
+  "native_test_id": "AxoneArborTrainingCohortCheck.RejectsDuplicateReceiversAndControllerNamesBeforeInsertion",
+  "frequency_hz": 2000,
+  "receivers": 2,
+  "source_class": "NPulseGeneratorTransit",
+  "source_isi_s": [
+    0.01,
+    0.08
+  ],
+  "whole_packet_on_every_path": true,
+  "training_started": false,
+  "new_only_files": [
+    "duplicate-receiver.json",
+    "duplicate-controller.json",
+    "missing-receiver.json"
+  ],
+  "expected_rejections": 3,
+  "expected_controllers_remaining": 0,
+  "require_unchanged_model_and_time": true,
+  "full_P8_accepted": false
+}

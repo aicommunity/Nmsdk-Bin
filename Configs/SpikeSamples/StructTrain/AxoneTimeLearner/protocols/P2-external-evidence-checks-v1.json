@@ -1,0 +1,61 @@
+{
+  "kind": "axone_probe_evidence_check_contract",
+  "schema_version": 1,
+  "protocol_id": "P2-external-evidence-checks-v1",
+  "source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Test-Server15AxoneProbeEvidence.py",
+      "canonical_lf_bytes": 8539,
+      "canonical_lf_sha256": "72d07214f7a8821783e1c16708ff1d1442655144df6199371aa637592d954840"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/TimeLearner/native_evidence.py",
+      "canonical_lf_bytes": 46058,
+      "canonical_lf_sha256": "47d62aed57c93f8bbb9976e968cb849021a142c7380bf6d5ed84ddb2bc210a9e"
+    }
+  ],
+  "expected_tests": 11,
+  "test_names": [
+    "test_actual_primary_projection",
+    "test_owner_bound_entry_point_rejects_axonal_family",
+    "test_axonal_entry_point_rejects_classic_relabelling",
+    "test_axonal_family_requires_assigned_burst_waves",
+    "test_missing_wave_cannot_establish_measurement",
+    "test_later_wave_cannot_replace_selected_peak",
+    "test_changed_effective_revision_is_rejected",
+    "test_missing_preparation_request_is_rejected",
+    "test_duplicate_primary_sample_is_rejected",
+    "test_unknown_spike_count_cannot_become_zero",
+    "test_unobserved_stimulus_time_is_rejected"
+  ],
+  "server": "10.245.1.15",
+  "model_executed": false,
+  "input": "One actually valid C++ axonal observation with its primary CSV from a sealed, closed native Job; the containing gate need not have every engineering assertion passed.",
+  "trace_projection": {
+    "input_columns": [
+      "tick",
+      "time",
+      "source",
+      "path1",
+      "path2",
+      "soma1",
+      "soma2",
+      "lt_input",
+      "neuron_output"
+    ],
+    "output_columns": [
+      "time",
+      "stimulus",
+      "soma0",
+      "soma1"
+    ],
+    "operation": "Copy the original tokens for time, source, soma1, soma2 without resampling or rounding."
+  },
+  "family": "axone_full_burst; explicit axonal entry point. Existing owner-bound Classic/Branch and training-summary admission remain separate.",
+  "mutations": "Family, peak policy, missing wave, global/later peak substitution, revision, missing request, duplicate primary tick, unknown spike count, unobserved source time.",
+  "maximum_wall_seconds": 300,
+  "maximum_memory_bytes": 1073741824,
+  "training": false,
+  "full_native_gate_accepted": false,
+  "scientific_verdict": null
+}

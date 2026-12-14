@@ -1,0 +1,33 @@
+{
+  "kind": "axone_group_coordinator_qualification_source",
+  "schema_version": 1,
+  "runtime_execution_allowed": false,
+  "models_executed": false,
+  "group_execution_accepted": false,
+  "coordinator_test_count": 12,
+  "owned_worker_regression_count": 11,
+  "resource_plan_regression_count": 18,
+  "maximum_simultaneous_fixture_workers": 3,
+  "fixture_worker_memory_bytes": 268435456,
+  "fixture_coordinator_memory_bytes": 536870912,
+  "fixture_memory_capacity_bytes": 2147483648,
+  "fixture_output_capacity_bytes": 16777216,
+  "fixture_minimum_free_memory_bytes": 1073741824,
+  "fixture_minimum_free_disk_bytes": 1073741824,
+  "data_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "expected_test_methods": [
+    "test_three_workers_hold_one_host_lock_until_kernel_closure",
+    "test_memory_sum_is_refused_before_any_group_is_reserved",
+    "test_committed_output_cannot_be_borrowed_again_as_free_capacity",
+    "test_original_live_owner_prevents_recovery_even_after_unlock",
+    "test_owner_crash_keeps_reservation_until_explicit_kernel_recovery",
+    "test_pid_reuse_readback_cannot_release_a_live_kernel_job",
+    "test_unknown_kernel_readback_keeps_whole_reservation",
+    "test_registration_failure_closes_started_and_unstarted_slots",
+    "test_failed_worker_does_not_replace_or_cancel_another_result",
+    "test_changed_guard_refuses_close_without_refunding_resources",
+    "test_one_cancelled_slot_does_not_refund_the_active_group",
+    "test_native_backend_guard_refuses_before_creating_a_process"
+  ]
+}
