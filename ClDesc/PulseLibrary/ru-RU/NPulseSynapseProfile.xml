@@ -1,0 +1,19 @@
+<ClassDescription>
+	<ClassName>NPulseSynapseProfile</ClassName>
+	<Header>Синапс с расчётом проводимости внутри такта</Header>
+	<Description>Для опыта N05 с двоичным входом. Передаёт каналу NPulseChannelProfile ход проводимости между фронтами и моментами её обнуления. Уровень равен нулю или PulseAmplitude. Вес должен быть неотрицательным. При коэффициенте торможения больше единицы включите UseClippedInhibition.</Description>
+	<Properties>
+		<InputSwitchOffset>
+			<Header>Время включения и выключения</Header>
+			<Description>Подайте SwitchOffset того же генератора, выходной уровень которого подключён к Input. Строка из двух времён в секундах от начала такта. Значение −1 означает отсутствие события. Допустимо одно включение и одно выключение за такт. Начальный уровень нулевой, амплитуда равна PulseAmplitude. Отключите UsePulseSignal. При торможении с коэффициентом больше единицы включите UseClippedInhibition. Если источник вычисляется после приёмника, оба сигнала поступят на следующем такте.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>273</PropertyType>
+		</InputSwitchOffset>
+		<UseMeanConductance>
+			<Header>Усреднять проводимость за такт</Header>
+			<Description>При подключённых временах фронтов меняет наблюдаемый выход Output с проводимости в середине такта на среднюю за такт. Канал NPulseChannelProfile в обоих случаях использует весь ход проводимости.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</UseMeanConductance>
+	</Properties>
+</ClassDescription>
