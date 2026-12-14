@@ -1,35 +1,11 @@
 <ClassDescription>
 	<ClassName>ArduinoCustomFirmware</ClassName>
-	<Header>CustomFirmware hub host (protocol plugins)</Header>
-	<Description>Компонент `UArduinoCustomFirmware`: serial-owner для nmsdk_*_hub plugins (`HostPluginId`), команды, NamedValues/FrameLog.</Description>
+	<Header>Custom firmware host</Header>
+	<Description>Универсальный хост custom/hub прошивки: upload + Command + protocol plugin.</Description>
 	<Properties>
-		<HostPluginId>
-			<Header>Host plugin id</Header>
-			<Description>Id plugin (`nmsdk_i2c_hub_v1`, `nmsdk_display_hub_v1`, …).</Description>
-			<Type>| ptPubParameter | </Type>
-			<DataSelectionType>0</DataSelectionType>
-			<ValueList Type="std::vector" Size="2" elemType="std::string">
-				<elem Type="std::string"></elem>
-				<elem Type="std::string"></elem>
-			</ValueList>
-			<PropertyType>257</PropertyType>
-		</HostPluginId>
-
-		<Command>
-			<Header>Command</Header>
-			<Description>Текстовая команда hub (отправляется edge `SendCommand`).</Description>
-			<Type>| ptPubParameter | </Type>
-			<DataSelectionType>0</DataSelectionType>
-			<ValueList Type="std::vector" Size="2" elemType="std::string">
-				<elem Type="std::string"></elem>
-				<elem Type="std::string"></elem>
-			</ValueList>
-			<PropertyType>257</PropertyType>
-		</Command>
-
 		<SendCommand>
 			<Header>Send command</Header>
-			<Description>Edge: отправить `Command` на MCU.</Description>
+			<Description>Edge: отправить Command.</Description>
 			<Type>| ptPubParameter | | ptInput | </Type>
 			<DataSelectionType>0</DataSelectionType>
 			<ValueList Type="std::vector" Size="2" elemType="std::string">
@@ -39,9 +15,45 @@
 			<PropertyType>265</PropertyType>
 		</SendCommand>
 
+		<ClearFrameLog>
+			<Header>Clear frame log</Header>
+			<Description>Edge: очистить FrameLog.</Description>
+			<Type>| ptPubParameter | | ptInput | </Type>
+			<DataSelectionType>0</DataSelectionType>
+			<ValueList Type="std::vector" Size="2" elemType="std::string">
+				<elem Type="std::string"></elem>
+				<elem Type="std::string"></elem>
+			</ValueList>
+			<PropertyType>265</PropertyType>
+		</ClearFrameLog>
+
+		<HostPluginId>
+			<Header>Host plugin id</Header>
+			<Description>Override catalog hostPlugin.</Description>
+			<Type>| ptPubParameter | </Type>
+			<DataSelectionType>0</DataSelectionType>
+			<ValueList Type="std::vector" Size="2" elemType="std::string">
+				<elem Type="std::string"></elem>
+				<elem Type="std::string"></elem>
+			</ValueList>
+			<PropertyType>257</PropertyType>
+		</HostPluginId>
+
+		<FrameLog>
+			<Header>Frame log</Header>
+			<Description>Ring buffer RX/frames.</Description>
+			<Type>| ptPubState | </Type>
+			<DataSelectionType>0</DataSelectionType>
+			<ValueList Type="std::vector" Size="2" elemType="std::string">
+				<elem Type="std::string"></elem>
+				<elem Type="std::string"></elem>
+			</ValueList>
+			<PropertyType>258</PropertyType>
+		</FrameLog>
+
 		<NamedValuesJson>
 			<Header>Named values JSON</Header>
-			<Description>State: телеметрия hub (floats + strings, напр. `last_line`).</Description>
+			<Description>Bag publishNamedFloat.</Description>
 			<Type>| ptPubState | </Type>
 			<DataSelectionType>0</DataSelectionType>
 			<ValueList Type="std::vector" Size="2" elemType="std::string">
@@ -53,7 +65,7 @@
 
 		<PluginBound>
 			<Header>Plugin bound</Header>
-			<Description>State: host plugin найден в registry.</Description>
+			<Description>Найден protocol plugin.</Description>
 			<Type>| ptPubState | </Type>
 			<DataSelectionType>0</DataSelectionType>
 			<ValueList Type="std::vector" Size="2" elemType="std::string">
@@ -63,29 +75,29 @@
 			<PropertyType>258</PropertyType>
 		</PluginBound>
 
-		<Connect>
-			<Header>Connect</Header>
-			<Description>Edge: открыть serial-порт.</Description>
-			<Type>| ptPubParameter | | ptInput | </Type>
+		<Command>
+			<Header>Command</Header>
+			<Description>Текстовая команда.</Description>
+			<Type>| ptPubParameter | </Type>
 			<DataSelectionType>0</DataSelectionType>
 			<ValueList Type="std::vector" Size="2" elemType="std::string">
 				<elem Type="std::string"></elem>
 				<elem Type="std::string"></elem>
 			</ValueList>
-			<PropertyType>265</PropertyType>
-		</Connect>
+			<PropertyType>257</PropertyType>
+		</Command>
 
-		<UploadFirmware>
-			<Header>Upload firmware</Header>
-			<Description>Edge: прошивка HEX (avrdude / ESP stub).</Description>
-			<Type>| ptPubParameter | | ptInput | </Type>
+		<BundledFirmwareId>
+			<Header>Bundled firmware</Header>
+			<Description>Id прошивки каталога.</Description>
+			<Type>| ptPubParameter | </Type>
 			<DataSelectionType>0</DataSelectionType>
 			<ValueList Type="std::vector" Size="2" elemType="std::string">
 				<elem Type="std::string"></elem>
 				<elem Type="std::string"></elem>
 			</ValueList>
-			<PropertyType>265</PropertyType>
-		</UploadFirmware>
+			<PropertyType>257</PropertyType>
+		</BundledFirmwareId>
 	</Properties>
 	<Favorites>
 		<HostPluginId>
@@ -94,17 +106,11 @@
 		<Command>
 			<Path>{CompName}:Command</Path>
 		</Command>
-		<NamedValuesJson>
-			<Path>{CompName}:NamedValuesJson</Path>
-		</NamedValuesJson>
 		<PluginBound>
 			<Path>{CompName}:PluginBound</Path>
 		</PluginBound>
-		<Connect>
-			<Path>{CompName}:Connect</Path>
-		</Connect>
-		<UploadFirmware>
-			<Path>{CompName}:UploadFirmware</Path>
-		</UploadFirmware>
+		<FrameLog>
+			<Path>{CompName}:FrameLog</Path>
+		</FrameLog>
 	</Favorites>
 </ClassDescription>

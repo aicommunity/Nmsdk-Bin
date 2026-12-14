@@ -1,0 +1,19 @@
+<ClassDescription>
+	<ClassName>NPulseLTZoneProfile</ClassName>
+	<Header>Генератор с интегрированием потенциала тела внутри такта</Header>
+	<Description>Для каждой пары каналов тела учитывается изменение потенциала внутри шага. При положительной постоянной времени инерционное звено рассчитывается по четырём узлам квадратуры Гаусса. Время переключения уточняется делением интервала пополам. Подключайте два канала семейства NPulseChannelMidpoint на каждый участок тела.</Description>
+	<Properties>
+		<TimeConstant>
+			<Header>Постоянная времени генератора, с</Header>
+			<Description>При нуле реле сравнивает с порогами потенциал тела. При положительном значении перед реле включено инерционное звено первого порядка. В опытах N02 и N03 постоянная времени равна 0,005 с. Выход OutputPotential показывает безразмерный вход реле.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</TimeConstant>
+		<SwitchOffset>
+			<Header>Моменты включения и выключения</Header>
+			<Description>Смещения от начала текущего интервала в секундах. Первая колонка соответствует включению, вторая выключению. Значение −1 означает отсутствие данного перехода. Уровень Output соответствует концу шага.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>274</PropertyType>
+		</SwitchOffset>
+	</Properties>
+</ClassDescription>

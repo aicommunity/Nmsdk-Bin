@@ -1,8 +1,22 @@
-# 14-SensorHub
+# Hardware test: Nmsdk Sensor Hub
 
-Tier B: `ArduinoCustomFirmware` + `nmsdk_sensor_hub_v1`.
+**Путь:** `Bin/Configs/SpikeSamples/Hardware/14-SensorHub`
 
-- Baud **57600** (ESP32 twin: `nmsdk_sensor_hub_esp32_v1` @ 115200)
-- DHT11 default; build with `-DDHTTYPE=DHT22` for DHT22
-- Optional DS18B20: `-DNMSDK_SENSOR_HUB_DS18B20=1` (OneWire + DallasTemperature)
-- Commands: `START READING`, `SET DEVICE dht|trig|echo|hall|ds <pin>`
+## Назначение
+
+CustomFirmware + plugin `nmsdk_sensor_hub_v1`: DHT/HC-SR04 framed hub, Assembly setup.
+
+## Перед запуском
+
+1. Подключите Arduino по USB.
+2. Свойства по умолчанию: `PortName=COM3`, `BoardProfile=1` (Arduino Mega 2560).
+3. Connect / Upload из GUI при необходимости.
+4. Чеклист: `Libraries/Rdk-HardwareLib/Firmware/README.md`.
+
+## Компоненты
+
+- `Hub` (`ArduinoCustomFirmware`) — HostPluginId/BundledFirmwareId = nmsdk_sensor_hub_v1.
+
+## Проверка
+
+Открыть проект в NeuroModeler → Build / Reset / Calculate.
