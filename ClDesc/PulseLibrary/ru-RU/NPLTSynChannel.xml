@@ -212,6 +212,28 @@
 			</ValueList>
 			<PropertyType>257</PropertyType>
 		</RestingResistance>
+		<SynapticInputMode>
+			<Header>Обработка входов канала</Header>
+			<Description>0 — прежнее определение по родительскому объекту источника (по умолчанию). 1 — по классу источника на ChannelInputs. В режимах 0 и 1 отдельный вход SynapticInputs не используется. 2 — ChannelInputs передаёт условные потенциалы, SynapticInputs принимает готовую проводимость с выхода Output компонентов NPulseSynapseCommon и их наследников, с остальных выходов принимает уровни импульсов. После изменения режима нужен сброс.</Description>
+			<Type>| ptPubParameter |</Type>
+			<DataSelectionType>0</DataSelectionType>
+			<ValueList Type="std::vector" Size="2" elemType="std::string">
+				<elem Type="std::string"></elem>
+				<elem Type="std::string"></elem>
+			</ValueList>
+			<PropertyType>257</PropertyType>
+		</SynapticInputMode>
+		<ZeroInitialPotential>
+			<Header>Нулевой начальный потенциал</Header>
+			<Description>При сбросе установить безразмерный потенциал канала равным нулю, как в PulseLib 2012 года. По умолчанию выключено, сохраняется начальное значение по типу канала. Изменение вступает в силу при сбросе.</Description>
+			<Type>| ptPubParameter |</Type>
+			<DataSelectionType>0</DataSelectionType>
+			<ValueList Type="std::vector" Size="2" elemType="std::string">
+				<elem Type="std::string"></elem>
+				<elem Type="std::string"></elem>
+			</ValueList>
+			<PropertyType>257</PropertyType>
+		</ZeroInitialPotential>
 		<SecretionTC>
 			<Header>Временная константа секреции</Header>
 			<Description>Константа времени выброса медиатора в синаптическую щель.</Description>
@@ -247,7 +269,7 @@
 		</SumChannelInput>
 		<SumSynapticInput>
 			<Header>Суммарный синаптический вход</Header>
-			<Description>Сумма вкладов синаптических входов канала.</Description>
+			<Description>Проводимость после суммирования или усреднения по синаптическим входам, См.</Description>
 			<Type>| ptPubOutput | | ptPubState |</Type>
 			<DataSelectionType>0</DataSelectionType>
 			<ValueList Type="std::vector" Size="2" elemType="std::string">
@@ -280,7 +302,7 @@
 		</SynapticInputs>
 		<TimeConstant>
 			<Header>Временная константа</Header>
-			<Description>Характерное время релаксации или фильтрации сигнала в канале.</Description>
+			<Description>Текущая постоянная времени канала с учётом проводимости, с.</Description>
 			<Type>| ptPubState |</Type>
 			<DataSelectionType>0</DataSelectionType>
 			<ValueList Type="std::vector" Size="2" elemType="std::string">

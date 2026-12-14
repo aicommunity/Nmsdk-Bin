@@ -1,0 +1,19 @@
+<ClassDescription>
+	<ClassName>NPulseChannelV01Midpoint</ClassName>
+	<Header>Нелинейный ионный механизм N01</Header>
+	<Description>Модель v0.1. Потенциал безразмерный. Проводимость и вход оцениваются в середине интервала. Постоянная времени зависит от расхождения потенциалов. Используйте NPulseSynapseMidpoint, NPulseLTZoneMidpoint и NPulseRestSource. Сопротивление канала при перезаряде сохраняется.</Description>
+	<Properties>
+		<UpstreamSegment>
+			<Header>Есть предшествующий участок</Header>
+			<Description>Включите для ветви, получающей сигнал от другого участка. Для постоянного источника выключите. Участки рассчитываются от дальнего к ближнему.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</UpstreamSegment>
+		<UseAveragePotential>
+			<Header>Усреднение входов</Header>
+			<Description>Для слияния двух ветвей N01 передайте среднее двух ионных вкладов одного знака.</Description>
+			<DataSelectionType>0</DataSelectionType>
+			<PropertyType>257</PropertyType>
+		</UseAveragePotential>
+	</Properties>
+</ClassDescription>
