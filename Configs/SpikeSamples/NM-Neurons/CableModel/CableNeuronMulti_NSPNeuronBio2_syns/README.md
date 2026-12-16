@@ -1,5 +1,22 @@
 ## CableNeuronMulti_NSPNeuronBio2_syns — сравнение с NSPNeuronBio2 (с синапсами)
 
+<!-- begin-neuron-lab -->
+## Проверка в лаборатории
+
+Откройте **CableNeuronMulti_NSPNeuronBio2_syns** и выполните сброс. Частота 2000 Гц. За 200 мс счётчик тактов достигнет 400. Число компонентов с учётом вложенных — 79, число связей — 99.
+
+Входы для проверки — PGenerator.Output. Источник чисел ниже — контроль текущей версии NeuroModeler. Экстремумы даны по записанным отсчётам без интерполяции.
+
+| Выход | Минимум | Максимум | Первый максимум, мс |
+|---|---:|---:|---:|
+| PNeuron.LTZone.OutputPotential | -0.0924092341 | 7.89759931e-06 | 0.5 |
+| PNeuron.Dendrite1_5.ExcChannel.Output | -1.15899973 | 0.419016729 | 1.5 |
+| PNeuron.Dendrite1_4.ExcChannel.Output | -1.06296913 | -0.854980733 | 0.5 |
+
+Проверьте эти же выходы в режиме сравнения. Время первого максимума постоянного ряда совпадает с первым отсчётом и не является задержкой разряда. Для выходов уровня импульса анализируйте фронты отдельно.
+
+<!-- end-neuron-lab -->
+
 **Путь:** `Bin/Configs/SpikeSamples/NM-Neurons/CableModel/CableNeuronMulti_NSPNeuronBio2_syns`
 **Статус валидации:** VALID (см. `Reports/SpikeSamples-Validation-Report.md`)
 

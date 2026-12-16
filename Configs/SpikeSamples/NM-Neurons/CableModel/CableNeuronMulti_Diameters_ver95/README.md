@@ -1,5 +1,22 @@
 ## CableNeuronMulti_Diameters_ver95 — влияние диаметра дендритов (версия 95)
 
+<!-- begin-neuron-lab -->
+## Проверка в лаборатории
+
+Откройте **CableNeuronMulti_Diameters_ver95** и выполните сброс. Частота 2000 Гц. За 200 мс счётчик тактов достигнет 400. Число компонентов с учётом вложенных — 79, число связей — 65.
+
+Входы для проверки — PGenerator.Output. Источник чисел ниже — контроль текущей версии NeuroModeler. Экстремумы даны по записанным отсчётам без интерполяции.
+
+| Выход | Минимум | Максимум | Первый максимум, мс |
+|---|---:|---:|---:|
+| CableNeuron.LTZone.OutputPotential | -0.07 | 0 | 0.5 |
+| CableNeuron2.LTZone.OutputPotential | -0.111666144 | 2.06037506 | 2 |
+| CableNeuron3.LTZone.OutputPotential | -0.215442886 | 7.20854589 | 2 |
+
+Проверьте эти же выходы в режиме сравнения. Время первого максимума постоянного ряда совпадает с первым отсчётом и не является задержкой разряда. Для выходов уровня импульса анализируйте фронты отдельно.
+
+<!-- end-neuron-lab -->
+
 **Путь:** `Bin/Configs/SpikeSamples/NM-Neurons/CableModel/CableNeuronMulti_Diameters_ver95`
 **Статус валидации:** VALID (см. `Reports/SpikeSamples-Validation-Report.md`)
 

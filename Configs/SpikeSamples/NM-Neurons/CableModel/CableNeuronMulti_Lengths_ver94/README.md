@@ -1,5 +1,24 @@
 ## CableNeuronMulti_Lengths_ver94 — влияние длины дендритов (версия 94)
 
+<!-- begin-neuron-lab -->
+## Проверка в лаборатории
+
+Откройте **CableNeuronMulti_Lengths_ver94** и выполните сброс. Частота 2000 Гц. За 200 мс счётчик тактов достигнет 400. Число компонентов с учётом вложенных — 1527, число связей — 1571.
+
+Входы для проверки — PGenerator.Output. Источник чисел ниже — контроль текущей версии NeuroModeler. Экстремумы даны по записанным отсчётам без интерполяции.
+
+| Выход | Минимум | Максимум | Первый максимум, мс |
+|---|---:|---:|---:|
+| CableNeuron.LTZone.OutputPotential | 0 | 0 | 0.5 |
+| StatePredictor.InputNeuron1.Neuron.LTZone.OutputPotential | 0 | 0 | 0.5 |
+| StatePredictor.InputNeuron2.Neuron.LTZone.OutputPotential | 0 | 3.06197369e-05 | 200 |
+
+Проверьте эти же выходы в режиме сравнения. Время первого максимума постоянного ряда совпадает с первым отсчётом и не является задержкой разряда. Для выходов уровня импульса анализируйте фронты отдельно.
+
+Внутренний StatePredictor при запуске меняет задержки и длительность паттерна. Сверяйте фронты по фактической записи.
+
+<!-- end-neuron-lab -->
+
 **Путь:** `Bin/Configs/SpikeSamples/NM-Neurons/CableModel/CableNeuronMulti_Lengths_ver94`
 **Статус валидации:** VALID (см. `Reports/SpikeSamples-Validation-Report.md`)
 

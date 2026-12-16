@@ -1,5 +1,22 @@
 ## CableNeuronMulti_ver101_Nd_matching — влияние количества дендритов с matching (версия 101)
 
+<!-- begin-neuron-lab -->
+## Проверка в лаборатории
+
+Откройте **CableNeuronMulti_ver101_Nd_matching** и выполните сброс. Частота 2000 Гц. За 200 мс счётчик тактов достигнет 400. Число компонентов с учётом вложенных — 840, число связей — 1154.
+
+Входы для проверки — PGenerator.Output. Источник чисел ниже — контроль текущей версии NeuroModeler. Экстремумы даны по записанным отсчётам без интерполяции.
+
+| Выход | Минимум | Максимум | Первый максимум, мс |
+|---|---:|---:|---:|
+| CableNeuron2.LTZone.OutputPotential | -0.234097668 | 32.6976931 | 1 |
+| CableNeuron3.LTZone.OutputPotential | -0.234214133 | 8.17909528 | 1 |
+| CableNeuron4.LTZone.OutputPotential | -0.234329478 | 2.00666657 | 1 |
+
+Проверьте эти же выходы в режиме сравнения. Время первого максимума постоянного ряда совпадает с первым отсчётом и не является задержкой разряда. Для выходов уровня импульса анализируйте фронты отдельно.
+
+<!-- end-neuron-lab -->
+
 **Путь:** `Bin/Configs/SpikeSamples/NM-Neurons/CableModel/CableNeuronMulti_ver101_Nd_matching`
 **Статус валидации:** VALID (см. `Reports/SpikeSamples-Validation-Report.md`)
 
