@@ -1,0 +1,1769 @@
+{
+  "version": 1,
+  "sections": [
+    "Одиночный нейрон",
+    "Распространение возбуждения",
+    "Синаптическая передача",
+    "Импульсные потоки",
+    "Режимы активности",
+    "Взаимодействующие нейроны",
+    "Методы исследования",
+    "Исторические реализации"
+  ],
+  "articles": [
+    {
+      "id": "72",
+      "group": 0,
+      "models": [
+        "Fig5",
+        "IaFComparison",
+        "IaFMidpoint"
+      ],
+      "window": [
+        105,
+        200
+      ],
+      "title": "Что происходит после первого разряда?",
+      "text": "Рис. 5, 2022. У IaF происходит сброс потенциала, у CSNM действует обратная связь. В Fig5 при 8 кГц входы приходят около 100 и 300 мс. Максимумы восстановления в выбранном интервале около −0,06524 и −0,06338 в условных единицах. Считайте задержки от фактического фронта.",
+      "task": "Сопоставьте режимы интегрирования. В IaFMidpoint отключите UseMidpointCurrent и сравните сдвиг на один шаг.",
+      "url": "https://neuromodeler.ru/index.php?Itemid=676&id=72&lang=ru&option=com_content&view=article"
+    },
+    {
+      "id": "106",
+      "group": 0,
+      "models": [
+        "Fig6_S1",
+        "Fig6_S2",
+        "Fig6_S3",
+        "Fig6_S4",
+        "SingleComparison"
+      ],
+      "window": [
+        100,
+        200
+      ],
+      "title": "Размер сомы и амплитуда ответа",
+      "text": "Рис. 6, 2022. В каждой из четырёх групп зафиксирован размер сомы и изменяется удаление синапса. Сопоставьте 16 максимумов относительно одного уровня покоя. Разные размеры меняют распределение заряда.",
+      "task": "Постройте карту амплитуд по Ns и Nd. Не меняйте Gain между точками.",
+      "url": "https://neuromodeler.ru/index.php?Itemid=676&id=106&lang=ru&option=com_content&view=article"
+    },
+    {
+      "id": "74",
+      "group": 2,
+      "models": [
+        "Fig7_K1",
+        "Fig7_K6"
+      ],
+      "window": [
+        100,
+        200
+      ],
+      "title": "Сколько дают дополнительные синапсы?",
+      "text": "Рис. 7, 2022. Вход общий для десяти вариантов. Сравните прибавку максимума при переходе от одного синапса к двум и от девяти к десяти. Изменение движущей силы тока ограничивает суммацию.",
+      "task": "Измените сопротивление синапсов и сравните наклон зависимости.",
+      "url": "https://neuromodeler.ru/index.php?Itemid=676&id=74&lang=ru&option=com_content&view=article"
+    },
+    {
+      "id": "73",
+      "group": 0,
+      "models": [
+        "Fig8_S1",
+        "Fig8_S2",
+        "CSNMMethods"
+      ],
+      "window": [
+        100,
+        200
+      ],
+      "title": "Как длина дендрита изменяет задержку?",
+      "text": "Рис. 8, 2022. Удаление входа меняет время достижения порога. Отсутствие разряда при подпороговом ответе не означает нулевую задержку.",
+      "task": "Сравните моменты первых событий при Ns=1 и Ns=2. Повторите на более частой сетке.",
+      "url": "https://neuromodeler.ru/index.php?Itemid=676&id=73&lang=ru&option=com_content&view=article"
+    },
+    {
+      "id": "84",
+      "group": 1,
+      "models": [
+        "N01Branch",
+        "N01Nonlinear"
+      ],
+      "window": [
+        0,
+        1000
+      ],
+      "title": "Ветвление и нелинейный ионный механизм",
+      "text": "Сопоставление Small1 с рис. 9 работы 2009 года. Вклад длинной и короткой ветвей сходится в общем участке. Для каталога N01 имеется неоднозначность библиографической привязки. Оценивайте отдельно количество и положение разрядов.",
+      "task": "Измените один вход и рассмотрите участок слияния ветвей.",
+      "url": "https://neuromodeler.ru/index.php?Itemid=676&id=84&lang=ru&option=com_content&view=article"
+    },
+    {
+      "id": "88",
+      "group": 1,
+      "models": [
+        "N02Tree"
+      ],
+      "window": [
+        480,
+        750
+      ],
+      "title": "Как суммируются четыре входа?",
+      "text": "Рис. 7, 2012. Четыре импульса разделены 50 мс. Сравните потенциал до инерционного звена Spaced.Output и после него Spaced.GeneratorTrace, затем с NSpaced.LTZone.OutputPotential. Здесь показан один из вариантов рисунка.",
+      "task": "Поставьте все четыре Delay равными 0,5 с. Сравните максимум и время его достижения.",
+      "url": "https://neuromodeler.ru/index.php?Itemid=676&id=88&lang=ru&option=com_content&view=article"
+    },
+    {
+      "id": "110",
+      "group": 1,
+      "models": [
+        "CableNeuronMulti",
+        "CableNeuronMulti_Lengths"
+      ],
+      "window": [
+        0,
+        30
+      ],
+      "title": "Как проходит возбуждение вдоль кабеля?",
+      "text": "В разностной модели важна передача состояния между тактами. Наблюдается последний внутренний узел при фиксированной правой границе. Число узлов кабеля и число сегментов CSNM измеряют разные свойства. Штатный пример и контроль 200 мкм имеют разные условия.",
+      "task": "Сравните ContinuousCable при 8 кГц и длине 200 мкм. Повторите при меньшем dx и проверьте координату измерения.",
+      "url": "https://neuromodeler.ru/index.php?Itemid=676&id=110&lang=ru&option=com_content&view=article"
+    },
+    {
+      "id": "107",
+      "group": 2,
+      "models": [
+        "Fig5"
+      ],
+      "window": [
+        100,
+        200
+      ],
+      "title": "Пресинаптическое торможение и усиление",
+      "text": "Варианты статьи 2022 года различаются двумя факторами. C2 использует Gain=0,3 без торможения, C3 использует Gain=1 с торможением. Штатный Fig5 даёт исходную запись 8 кГц. Для специального сравнения нужна сетка 64 кГц.",
+      "task": "Запустите дополнительные C2 и C3. Затем поменяйте только Gain для разделения эффектов.",
+      "url": "https://neuromodeler.ru/index.php?Itemid=676&id=107&lang=ru&option=com_content&view=article"
+    },
+    {
+      "id": "83",
+      "group": 2,
+      "models": [
+        "N03Capacity",
+        "SlowComparison"
+      ],
+      "window": [
+        0,
+        10000
+      ],
+      "title": "Временная суммация возбуждения",
+      "text": "Рис. 4, 2012. Семь входных импульсов формируют отдельные ответы либо длительную деполяризацию. Сопоставьте две ёмкости при общем входе и неизменных временах стимулов.",
+      "task": "Измените период стимуляции. Найдите интервал, при котором потенциал не успевает восстановиться.",
+      "url": "https://neuromodeler.ru/index.php?Itemid=676&id=83&lang=ru&option=com_content&view=article"
+    },
+    {
+      "id": "85",
+      "group": 3,
+      "models": [
+        "N02Inputs",
+        "N02Electric"
+      ],
+      "window": [
+        180,
+        450
+      ],
+      "title": "Химическая или электрическая передача?",
+      "text": "Опыт N02, 2012. Химический вход проходит через синапс. Электрический связан с ионными вкладами. В паре измеряйте задержку приёмника относительно реакции первой клетки.",
+      "task": "Сравните возбуждение дендрита и сомы. Сохраните одинаковыми фактические входы.",
+      "url": "https://neuromodeler.ru/index.php?Itemid=676&id=85&lang=ru&option=com_content&view=article"
+    },
+    {
+      "id": "87",
+      "group": 3,
+      "models": [
+        "N02Rate"
+      ],
+      "window": [
+        0,
+        1000
+      ],
+      "title": "Частотная характеристика",
+      "text": "FFCharacteristic и FFCharacteristicBySize, 2012. В сохранённой конфигурации проверена точка 20 Гц. Один запуск не описывает всю зависимость. Фронты и частота зависят от границ окна.",
+      "task": "Выполните серию по частоте и измерьте частоту выхода двумя способами.",
+      "url": "https://neuromodeler.ru/index.php?Itemid=676&id=87&lang=ru&option=com_content&view=article"
+    },
+    {
+      "id": "86",
+      "group": 4,
+      "models": [
+        "N02Size"
+      ],
+      "window": [
+        0,
+        700
+      ],
+      "title": "Размер сомы и число разрядов в пачке",
+      "text": "Рис. 5, 2012. При общем входе сравните задержку и число фронтов в пачке для разных размеров сомы. Сопоставьте одиночное воздействие с короткой последовательностью.",
+      "task": "Сократите стимуляцию до одного импульса и проверьте сохранение пачки.",
+      "url": "https://neuromodeler.ru/index.php?Itemid=676&id=86&lang=ru&option=com_content&view=article"
+    },
+    {
+      "id": "89",
+      "group": 4,
+      "models": [
+        "N02Pace"
+      ],
+      "window": [
+        0,
+        1000
+      ],
+      "title": "Как возникает пейсмекерная активность?",
+      "text": "Рис. 9, 2012. При отсутствии внешнего стимула перезаряд охватывает несколько участков мембраны. После переходного процесса сравните периоды устойчивых разрядов.",
+      "task": "Изменяйте глубину обратной связи при постоянной длине дендрита.",
+      "url": "https://neuromodeler.ru/index.php?Itemid=676&id=89&lang=ru&option=com_content&view=article"
+    },
+    {
+      "id": "90",
+      "group": 4,
+      "models": [
+        "N02Multi"
+      ],
+      "window": [
+        0,
+        992
+      ],
+      "title": "Переключение состояний мембраны",
+      "text": "Рис. 11, 2012. Два взаимосвязанных участка поддерживают возбуждение после окончания воздействия. Рассмотрите остаточный потенциал, прекращение и восстановление активности.",
+      "task": "Сдвиньте второй импульс и сравните время переключения.",
+      "url": "https://neuromodeler.ru/index.php?Itemid=676&id=90&lang=ru&option=com_content&view=article"
+    },
+    {
+      "id": "91",
+      "group": 5,
+      "models": [
+        "N02Six",
+        "N02Long"
+      ],
+      "window": [
+        0,
+        992
+      ],
+      "title": "Колебания в кольце из двух нейронов",
+      "text": "Рис. 15, 2012. После одного входного импульса активность поддерживается взаимным возбуждением. Сравните последовательности A и B, интервалы внутри пачек и между ними. Для архива первые 32000 шагов занимают 992 мс.",
+      "task": "Разорвите одну обратную связь в копии. Определите, исчезает ли устойчивая активность.",
+      "url": "https://neuromodeler.ru/index.php?Itemid=676&id=91&lang=ru&option=com_content&view=article"
+    },
+    {
+      "id": "108",
+      "group": 5,
+      "models": [
+        "N05Return",
+        "N05Profile",
+        "N05Edges"
+      ],
+      "window": [
+        150,
+        1000
+      ],
+      "title": "Мотонейрон и клетка Реншоу",
+      "text": "Рис. 8–10, 2015. Возвратное торможение изменяет состав пачки. N05Profile воспроизводит механизм частично. Не смешивайте штатную сетку 8 кГц с вариантами K1 и K2 при 64 кГц.",
+      "task": "Проследите первое возбуждение клетки Реншоу и следующий разряд мотонейрона. Сравните K1 и K2.",
+      "url": "https://neuromodeler.ru/index.php?Itemid=676&id=108&lang=ru&option=com_content&view=article"
+    },
+    {
+      "id": "109",
+      "group": 6,
+      "models": [
+        "SingleComparison"
+      ],
+      "window": [
+        100,
+        200
+      ],
+      "title": "Стационарные и переходные характеристики",
+      "text": "В работе 2015 года ионные механизмы могут давать одинаковые установившиеся значения при разных переходных процессах. Для количественного разбора используйте приложенную таблицу Stationary. SingleComparison иллюстрирует переходный процесс отдельно.",
+      "task": "Измените отношение сопротивлений. Сравните установившееся значение и время нарастания.",
+      "url": "https://neuromodeler.ru/index.php?Itemid=676&id=109&lang=ru&option=com_content&view=article"
+    },
+    {
+      "id": "111",
+      "group": 6,
+      "models": [
+        "N05Edges"
+      ],
+      "window": [
+        150,
+        1000
+      ],
+      "title": "Как сопоставить две последовательности событий?",
+      "text": "Временной анализ N05. Сравните число разрядов за интервал и обратную величину среднего межимпульсного интервала. Длительности требуют двух фронтов. Для сопоставления начала событий используйте окно ±0,25 мс.",
+      "task": "Сузьте окно до границы пачки. Проверьте, как меняются обе частоты и число непарных событий.",
+      "url": "https://neuromodeler.ru/index.php?Itemid=676&id=111&lang=ru&option=com_content&view=article"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Fig5",
+      "path": "Article2022/Fig5/project.ini",
+      "title": "Рисунок 5. Ответ интегратора с утечкой и сегментного нейрона",
+      "topics": [
+        "72",
+        "107"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "IaF": "NArticleNeuron",
+        "CSNM": "NArticleNeuron",
+        "Recorder": "UStatisticDoubleMatrix"
+      },
+      "hz": 8000,
+      "seconds": 0.4,
+      "source": "df2b03528247b837de5e90f0e7b65599b12355835e3e5697fa4a3b0b9bfa37f8",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 3200,
+      "ticks": 3200
+    },
+    {
+      "name": "Fig6_S1",
+      "path": "Article2022/Fig6_S1/project.ini",
+      "title": "Рисунок 6. Влияние длины дендрита при Ns = 1",
+      "topics": [
+        "106"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "S1D0": "NArticleNeuron",
+        "S1D1": "NArticleNeuron",
+        "S1D2": "NArticleNeuron",
+        "S1D3": "NArticleNeuron",
+        "Recorder": "UStatisticDoubleMatrix"
+      },
+      "hz": 8000,
+      "seconds": 0.2,
+      "source": "927da735ed30803435b93926e9edc2aacbb76de83bbfd6596ff1c8c81d88d268",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 1600,
+      "ticks": 1600
+    },
+    {
+      "name": "Fig6_S2",
+      "path": "Article2022/Fig6_S2/project.ini",
+      "title": "Рисунок 6. Влияние длины дендрита при Ns = 2",
+      "topics": [
+        "106"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "S2D0": "NArticleNeuron",
+        "S2D1": "NArticleNeuron",
+        "S2D2": "NArticleNeuron",
+        "S2D3": "NArticleNeuron",
+        "Recorder": "UStatisticDoubleMatrix"
+      },
+      "hz": 8000,
+      "seconds": 0.2,
+      "source": "c536afbe85d930ac7d6d58368d9fb8a632169720ec7d644b114866a4d8f1003b",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 1600,
+      "ticks": 1600
+    },
+    {
+      "name": "Fig6_S3",
+      "path": "Article2022/Fig6_S3/project.ini",
+      "title": "Рисунок 6. Влияние длины дендрита при Ns = 3",
+      "topics": [
+        "106"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "S3D0": "NArticleNeuron",
+        "S3D1": "NArticleNeuron",
+        "S3D2": "NArticleNeuron",
+        "S3D3": "NArticleNeuron",
+        "Recorder": "UStatisticDoubleMatrix"
+      },
+      "hz": 8000,
+      "seconds": 0.2,
+      "source": "5b23943b9b6aa148ef31dde7dbd66a2f722f89b959b85ad346f20ba01f27acaa",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 1600,
+      "ticks": 1600
+    },
+    {
+      "name": "Fig6_S4",
+      "path": "Article2022/Fig6_S4/project.ini",
+      "title": "Рисунок 6. Влияние длины дендрита при Ns = 4",
+      "topics": [
+        "106"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "S4D0": "NArticleNeuron",
+        "S4D1": "NArticleNeuron",
+        "S4D2": "NArticleNeuron",
+        "S4D3": "NArticleNeuron",
+        "Recorder": "UStatisticDoubleMatrix"
+      },
+      "hz": 8000,
+      "seconds": 0.2,
+      "source": "01d515bbac3d7b66c02293746748665e55e9a3641f27db247e2c3b21350f3a86",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 1600,
+      "ticks": 1600
+    },
+    {
+      "name": "Fig7_K1",
+      "path": "Article2022/Fig7_K1/project.ini",
+      "title": "Рисунок 7. Синхронное возбуждение синапсов от 1 до 5",
+      "topics": [
+        "74"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "Syn1": "NArticleNeuron",
+        "Syn2": "NArticleNeuron",
+        "Syn3": "NArticleNeuron",
+        "Syn4": "NArticleNeuron",
+        "Syn5": "NArticleNeuron",
+        "Recorder": "UStatisticDoubleMatrix"
+      },
+      "hz": 8000,
+      "seconds": 0.2,
+      "source": "b974704f1c29e69c0efe6ce96f285e82ef5a28bc33221dd7dd1e60c5faa6b486",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 1600,
+      "ticks": 1600
+    },
+    {
+      "name": "Fig7_K6",
+      "path": "Article2022/Fig7_K6/project.ini",
+      "title": "Рисунок 7. Синхронное возбуждение синапсов от 6 до 10",
+      "topics": [
+        "74"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "Syn6": "NArticleNeuron",
+        "Syn7": "NArticleNeuron",
+        "Syn8": "NArticleNeuron",
+        "Syn9": "NArticleNeuron",
+        "Syn10": "NArticleNeuron",
+        "Recorder": "UStatisticDoubleMatrix"
+      },
+      "hz": 8000,
+      "seconds": 0.2,
+      "source": "8530ce4caa4b0690826c36f17c13170072a123213c570bb8942f20b0866783cc",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 1600,
+      "ticks": 1600
+    },
+    {
+      "name": "Fig8_S1",
+      "path": "Article2022/Fig8_S1/project.ini",
+      "title": "Рисунок 8. Задержка первого разряда при Ns = 1",
+      "topics": [
+        "73"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "S1D0": "NArticleNeuron",
+        "S1D1": "NArticleNeuron",
+        "S1D2": "NArticleNeuron",
+        "S1D3": "NArticleNeuron",
+        "Recorder": "UStatisticDoubleMatrix"
+      },
+      "hz": 8000,
+      "seconds": 0.2,
+      "source": "a9645f17b81b84f7a6f6c04256d0d7fd15843482a08630d59dec496d29a0fb5c",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 1600,
+      "ticks": 1600
+    },
+    {
+      "name": "Fig8_S2",
+      "path": "Article2022/Fig8_S2/project.ini",
+      "title": "Рисунок 8. Задержка первого разряда при Ns = 2",
+      "topics": [
+        "73"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "S2D0": "NArticleNeuron",
+        "S2D1": "NArticleNeuron",
+        "S2D2": "NArticleNeuron",
+        "S2D3": "NArticleNeuron",
+        "Recorder": "UStatisticDoubleMatrix"
+      },
+      "hz": 8000,
+      "seconds": 0.2,
+      "source": "0e977705bc986d8801ba8bf0d71d002fc70673e3b6f4414a4e4a535f07fc90d7",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 1600,
+      "ticks": 1600
+    },
+    {
+      "name": "CableModelTest",
+      "path": "CableModel/CableModelTest/Project.ini",
+      "title": "CableModelTest — рабочий контроль двух кабельных моделей",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "CableNeuron3": "NPulseNeuronCable",
+        "CableNeuron": "NPulseNeuronCableMulti"
+      },
+      "hz": 8000,
+      "seconds": 0.2,
+      "source": "b44e92322498a4a84a6b1e670dbd22a3ecb42fbbb06c2ed6f1fddf9b75069bb6",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuron",
+      "path": "CableModel/CableNeuron/project.ini",
+      "title": "CableNeuron — сравнение кабельной модели с LIF и точечной моделью",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "PNeuron": "NPNeuron",
+        "CableNeuron": "NPulseNeuronCable",
+        "IaFNeuron": "NPulseNeuronIaF"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "1b2d028f7c002220b1b90f0e2d0c66b116351e7479979b3251d002f66d044b33",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronClassic",
+      "path": "CableModel/CableNeuronClassic/project.ini",
+      "title": "CableNeuronClassic — классическое сравнение кабельной модели с LIF и точечной моделью",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "IaFNeuron": "NPulseNeuronIaF",
+        "CableNeuron3": "NPulseNeuronCable",
+        "PNeuron": "NSPNeuronBio"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "1f4141f4f83d8d405cec82f8e908bd381edaf09674a1e64220651c36027826de",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti",
+      "path": "CableModel/CableNeuronMulti/project.ini",
+      "title": "CableNeuronMulti — многокомпартментная кабельная модель",
+      "topics": [
+        "110"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "IaFNeuron": "NPulseNeuronIaF",
+        "CableNeuron3": "NPulseNeuronCable",
+        "PNeuron": "NSPNeuronBio",
+        "CableNeuron": "NPulseNeuronCableMulti",
+        "PNeuron2": "NSPNeuronBio",
+        "PNeuron3": "NSPNeuronGen",
+        "PNeuron4": "NSPNeuronBio2"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "53ceca016f8b4aa61594ed65276c82240ba81474f9dbf8a95ed0f0ddfa39c1fc",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_CSNM",
+      "path": "CableModel/CableNeuronMulti_CSNM/project.ini",
+      "title": "CableNeuronMulti_CSNM — базовая CSNM модель с кабельным уравнением",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "PNeuron": "NSPNeuronBio",
+        "CableNeuron": "NPulseNeuronCableMulti",
+        "CableNeuron2": "NPulseNeuronCableMulti",
+        "CableNeuron3": "NPulseNeuronCableMulti",
+        "CableNeuron4": "NPulseNeuronCableMulti",
+        "CableNeuron5": "NPulseNeuronCableMulti",
+        "CableNeuron6": "NPulseNeuronCableMulti",
+        "CableNeuron7": "NPulseNeuronCableMulti",
+        "CableNeuron8": "NPulseNeuronCableMulti",
+        "PNeuron2": "NSPNeuronGen"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "81cc6fcca096417719accd4b4c396b1df1aaf06c9e029124bac717d61158e15c",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_CSNM_Nd",
+      "path": "CableModel/CableNeuronMulti_CSNM_Nd/project.ini",
+      "title": "CableNeuronMulti_CSNM_Nd — CSNM модель с различным количеством дендритов",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "PNeuron": "NSPNeuronBio2",
+        "PNeuron2": "NSPNeuronBio2",
+        "PNeuron3": "NSPNeuronBio2",
+        "PNeuron4": "NSPNeuronBio2",
+        "PNeuron5": "NSPNeuronBio2",
+        "PNeuron6": "NSPNeuronBio2"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "3373f48501f3eb17e0eabb48eec4cab487f8ccd6f48d83935cc7da2bf7e54189",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_CSNM_Nsyn",
+      "path": "CableModel/CableNeuronMulti_CSNM_Nsyn/project.ini",
+      "title": "CableNeuronMulti_CSNM_Nsyn — CSNM модель с различным количеством синапсов",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "PNeuron": "NSPNeuronBio2",
+        "PNeuron2": "NSPNeuronBio2",
+        "PNeuron3": "NSPNeuronBio2",
+        "PNeuron4": "NSPNeuronBio2",
+        "PNeuron5": "NSPNeuronBio2"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "7f2118d33b8b95fce0ee6a4e8d380e0cf1a630290915b7769cf8fc5e403b1d38",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_CSNM_ver95",
+      "path": "CableModel/CableNeuronMulti_CSNM_ver95/project.ini",
+      "title": "CableNeuronMulti_CSNM_ver95 — базовая CSNM модель (версия 95)",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "CableNeuron2": "NPulseNeuronCableMulti"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "59b5d5bb40ce83115da0da9374f0cac58c7ea28b1f0aab568d8b3cb1311ab6bb",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_Diameters",
+      "path": "CableModel/CableNeuronMulti_Diameters/project.ini",
+      "title": "CableNeuronMulti_Diameters — влияние диаметра дендритов на распространение сигнала",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "IaFNeuron": "NPulseNeuronIaF",
+        "PNeuron": "NSPNeuronBio",
+        "CableNeuron": "NPulseNeuronCableMulti",
+        "CableNeuron2": "NPulseNeuronCableMulti",
+        "CableNeuron3": "NPulseNeuronCableMulti",
+        "CableNeuron4": "NPulseNeuronCableMulti",
+        "CableNeuron5": "NPulseNeuronCableMulti",
+        "CableNeuron6": "NPulseNeuronCableMulti",
+        "CableNeuron7": "NPulseNeuronCableMulti"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "72c250129967398af009b485254c64d13d477c3093e286c72a8ed7b03d6a8469",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_Diameters_ver101",
+      "path": "CableModel/CableNeuronMulti_Diameters_ver101/project.ini",
+      "title": "CableNeuronMulti_Diameters_ver101 — влияние диаметра дендритов (версия 101)",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "CableNeuron": "NPulseNeuronCableMulti",
+        "CableNeuron2": "NPulseNeuronCableMulti",
+        "CableNeuron3": "NPulseNeuronCableMulti",
+        "CableNeuron4": "NPulseNeuronCableMulti",
+        "CableNeuron5": "NPulseNeuronCableMulti",
+        "CableNeuron6": "NPulseNeuronCableMulti",
+        "CableNeuron7": "NPulseNeuronCableMulti",
+        "CableNeuron8": "NPulseNeuronCableMulti",
+        "CableNeuron9": "NPulseNeuronCableMulti",
+        "CableNeuron10": "NPulseNeuronCableMulti"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "f13cfa3d84bbf3696be62a339d73b512d87585cfab714f63c16f4c04cf808132",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_Diameters_ver93",
+      "path": "CableModel/CableNeuronMulti_Diameters_ver93/project.ini",
+      "title": "CableNeuronMulti_Diameters_ver93 — влияние диаметра дендритов (версия 93)",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "CableNeuron": "NPulseNeuronCableMulti"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "70aab32f93fe5d3409962f2a2e0dbd26044d37648ae6920904cfbc22623abab9",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_Diameters_ver94",
+      "path": "CableModel/CableNeuronMulti_Diameters_ver94/project.ini",
+      "title": "CableNeuronMulti_Diameters_ver94 — влияние диаметра дендритов (версия 94)",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "CableNeuron": "NPulseNeuronCableMulti"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "0f830be38e7586ba49319d87cadea871156613c15f49b8e69ca184b857979feb",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_Diameters_ver95",
+      "path": "CableModel/CableNeuronMulti_Diameters_ver95/project.ini",
+      "title": "CableNeuronMulti_Diameters_ver95 — влияние диаметра дендритов (версия 95)",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "CableNeuron": "NPulseNeuronCableMulti",
+        "CableNeuron2": "NPulseNeuronCableMulti",
+        "CableNeuron3": "NPulseNeuronCableMulti",
+        "CableNeuron4": "NPulseNeuronCableMulti",
+        "CableNeuron5": "NPulseNeuronCableMulti",
+        "CableNeuron6": "NPulseNeuronCableMulti",
+        "CableNeuron7": "NPulseNeuronCableMulti",
+        "CableNeuron8": "NPulseNeuronCableMulti",
+        "CableNeuron9": "NPulseNeuronCableMulti",
+        "CableNeuron10": "NPulseNeuronCableMulti",
+        "CableNeuron11": "NPulseNeuronCableMulti",
+        "CableNeuron12": "NPulseNeuronCableMulti",
+        "CableNeuron13": "NPulseNeuronCableMulti"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "724c08a378a9efef0b910db1fe24a374b8fd7c51fe3ca7058dea3d7b0464c304",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_II_Diameters",
+      "path": "CableModel/CableNeuronMulti_II_Diameters/project.ini",
+      "title": "CableNeuronMulti_II_Diameters — влияние диаметра дендритов (вариант II)",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "CableNeuron": "NPulseNeuronCableMulti",
+        "CableNeuron2": "NPulseNeuronCableMulti",
+        "CableNeuron3": "NPulseNeuronCableMulti",
+        "CableNeuron4": "NPulseNeuronCableMulti",
+        "CableNeuron5": "NPulseNeuronCableMulti",
+        "CableNeuron6": "NPulseNeuronCableMulti",
+        "CableNeuron7": "NPulseNeuronCableMulti",
+        "CableNeuron8": "NPulseNeuronCableMulti",
+        "CableNeuron9": "NPulseNeuronCableMulti",
+        "CableNeuron10": "NPulseNeuronCableMulti",
+        "CableNeuron11": "NPulseNeuronCableMulti",
+        "CableNeuron12": "NPulseNeuronCableMulti"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "231104111a72a399b41a308b6d9faf5452cff74e0f9508dc293cf27bcfad984f",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_II_Lengths",
+      "path": "CableModel/CableNeuronMulti_II_Lengths/project.ini",
+      "title": "CableNeuronMulti_II_Lengths — влияние длины дендритов (вариант II)",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "CableNeuron": "NPulseNeuronCableMulti",
+        "CableNeuron2": "NPulseNeuronCableMulti",
+        "CableNeuron3": "NPulseNeuronCableMulti",
+        "CableNeuron4": "NPulseNeuronCableMulti",
+        "CableNeuron5": "NPulseNeuronCableMulti",
+        "CableNeuron6": "NPulseNeuronCableMulti",
+        "CableNeuron7": "NPulseNeuronCableMulti",
+        "CableNeuron8": "NPulseNeuronCableMulti",
+        "CableNeuron9": "NPulseNeuronCableMulti"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "6e450e4e54ab981d0721ccaa729784164a8469df65261e01c8e1e44a9d6fda99",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_Lenghts_ver101",
+      "path": "CableModel/CableNeuronMulti_Lenghts_ver101/project.ini",
+      "title": "CableNeuronMulti_Lenghts_ver101 — влияние длины дендритов (версия 101)",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "CableNeuron": "NPulseNeuronCableMulti",
+        "CableNeuron2": "NPulseNeuronCableMulti",
+        "CableNeuron3": "NPulseNeuronCableMulti",
+        "CableNeuron4": "NPulseNeuronCableMulti",
+        "CableNeuron5": "NPulseNeuronCableMulti",
+        "CableNeuron6": "NPulseNeuronCableMulti",
+        "CableNeuron7": "NPulseNeuronCableMulti",
+        "CableNeuron8": "NPulseNeuronCableMulti",
+        "CableNeuron9": "NPulseNeuronCableMulti",
+        "CableNeuron10": "NPulseNeuronCableMulti"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "6be4f6e0c96b4f7d5f9bce9b04d261e8661cb093f134b735b31f6561c084019e",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_Lenghts_ver95",
+      "path": "CableModel/CableNeuronMulti_Lenghts_ver95/project.ini",
+      "title": "CableNeuronMulti_Lenghts_ver95 — влияние длины дендритов (версия 95)",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "CableNeuron": "NPulseNeuronCableMulti",
+        "CableNeuron2": "NPulseNeuronCableMulti",
+        "CableNeuron3": "NPulseNeuronCableMulti",
+        "CableNeuron4": "NPulseNeuronCableMulti",
+        "CableNeuron5": "NPulseNeuronCableMulti",
+        "CableNeuron6": "NPulseNeuronCableMulti",
+        "CableNeuron7": "NPulseNeuronCableMulti",
+        "CableNeuron8": "NPulseNeuronCableMulti",
+        "CableNeuron9": "NPulseNeuronCableMulti",
+        "CableNeuron10": "NPulseNeuronCableMulti",
+        "CableNeuron11": "NPulseNeuronCableMulti",
+        "CableNeuron12": "NPulseNeuronCableMulti",
+        "CableNeuron13": "NPulseNeuronCableMulti",
+        "CableNeuron14": "NPulseNeuronCableMulti"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "78a5aa91dbf7d1a93951ca139df135d48e5e4c0a6dbfa567cd41a7913b30670e",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_Lengths",
+      "path": "CableModel/CableNeuronMulti_Lengths/project.ini",
+      "title": "CableNeuronMulti_Lengths — влияние длины дендритов на распространение сигнала",
+      "topics": [
+        "110"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "IaFNeuron": "NPulseNeuronIaF",
+        "CableNeuron3": "NPulseNeuronCable",
+        "PNeuron": "NSPNeuronBio",
+        "CableNeuron": "NPulseNeuronCableMulti",
+        "CableNeuron2": "NPulseNeuronCableMulti",
+        "CableNeuron4": "NPulseNeuronCableMulti",
+        "CableNeuron5": "NPulseNeuronCableMulti",
+        "CableNeuron6": "NPulseNeuronCableMulti",
+        "CableNeuron7": "NPulseNeuronCableMulti",
+        "CableNeuron8": "NPulseNeuronCableMulti",
+        "CableNeuron9": "NPulseNeuronCableMulti",
+        "CableNeuron10": "NPulseNeuronCableMulti"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "caddb7cdb278b8856e43b594d902cbd4bf40ede04b80260639eac2ff0e539d36",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_Lengths_ver93",
+      "path": "CableModel/CableNeuronMulti_Lengths_ver93/project.ini",
+      "title": "CableNeuronMulti_Lengths_ver93 — влияние длины дендритов (версия 93)",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "CableNeuron": "NPulseNeuronCableMulti"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "70aab32f93fe5d3409962f2a2e0dbd26044d37648ae6920904cfbc22623abab9",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_Lengths_ver94",
+      "path": "CableModel/CableNeuronMulti_Lengths_ver94/project.ini",
+      "title": "CableNeuronMulti_Lengths_ver94 — влияние длины дендритов (версия 94)",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "CableNeuron": "NPulseNeuronCableMulti",
+        "StatePredictor": "NStatePredictor"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "83c0e82c00e7723b2f1b17a4984f9a8593754b339e97e835fff4c3045dfc9ec6",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_NSPNeuronBio2",
+      "path": "CableModel/CableNeuronMulti_NSPNeuronBio2/project.ini",
+      "title": "CableNeuronMulti_NSPNeuronBio2 — сравнение с NSPNeuronBio2",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "PNeuron": "NSPNeuronBio2",
+        "PNeuron2": "NSPNeuronBio2",
+        "PNeuron3": "NSPNeuronBio2",
+        "PNeuron4": "NSPNeuronBio2",
+        "PNeuron5": "NSPNeuronBio2",
+        "PNeuron6": "NSPNeuronBio2"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "54d64d322c44e5b032143aa1f7a1c386fd91c329a133ce31fbef4d557df38c42",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_NSPNeuronBio2_syns",
+      "path": "CableModel/CableNeuronMulti_NSPNeuronBio2_syns/project.ini",
+      "title": "CableNeuronMulti_NSPNeuronBio2_syns — сравнение с NSPNeuronBio2 (с синапсами)",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "PNeuron": "NSPNeuronBio2"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "872608ded918b353a5b3d5ef91cd4a3f8710c08577eb7e87467b6a38754859db",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_short_dx",
+      "path": "CableModel/CableNeuronMulti_short_dx/project.ini",
+      "title": "CableNeuronMulti_short_dx — кабельная модель с коротким шагом дискретизации",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "IaFNeuron": "NPulseNeuronIaF",
+        "CableNeuron3": "NPulseNeuronCable",
+        "PNeuron": "NSPNeuronBio",
+        "CableNeuron": "NPulseNeuronCableMulti"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "32494e171dfe9f84f4a974b6711f7de634455c468d1cd4d439e19c5424d47a40",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_ver101_Nd",
+      "path": "CableModel/CableNeuronMulti_ver101_Nd/project.ini",
+      "title": "CableNeuronMulti_ver101_Nd — влияние количества дендритов (версия 101)",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "CableNeuron2": "NPulseNeuronCableMulti",
+        "CableNeuron3": "NPulseNeuronCableMulti",
+        "CableNeuron4": "NPulseNeuronCableMulti",
+        "CableNeuron5": "NPulseNeuronCableMulti",
+        "CableNeuron6": "NPulseNeuronCableMulti",
+        "CableNeuron": "NPulseNeuronCableMulti"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "545cfc6b1d355d49801a7d51388b43d7937ab54a50db52b8b59cb32718bac422",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_ver101_Nd_matching",
+      "path": "CableModel/CableNeuronMulti_ver101_Nd_matching/project.ini",
+      "title": "CableNeuronMulti_ver101_Nd_matching — влияние количества дендритов с matching (версия 101)",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "CableNeuron2": "NPulseNeuronCableMulti",
+        "CableNeuron3": "NPulseNeuronCableMulti",
+        "CableNeuron4": "NPulseNeuronCableMulti",
+        "CableNeuron5": "NPulseNeuronCableMulti",
+        "CableNeuron6": "NPulseNeuronCableMulti",
+        "CableNeuron": "NPulseNeuronCableMulti",
+        "CableNeuron7": "NPulseNeuronCableMulti",
+        "CableNeuron8": "NPulseNeuronCableMulti",
+        "CableNeuron9": "NPulseNeuronCableMulti",
+        "CableNeuron10": "NPulseNeuronCableMulti",
+        "CableNeuron11": "NPulseNeuronCableMulti",
+        "CableNeuron12": "NPulseNeuronCableMulti",
+        "CableNeuron13": "NPulseNeuronCableMulti",
+        "CableNeuron14": "NPulseNeuronCableMulti",
+        "CableNeuron15": "NPulseNeuronCableMulti",
+        "CableNeuron16": "NPulseNeuronCableMulti",
+        "CableNeuron17": "NPulseNeuronCableMulti",
+        "CableNeuron18": "NPulseNeuronCableMulti",
+        "CableNeuron19": "NPulseNeuronCableMulti",
+        "CableNeuron20": "NPulseNeuronCableMulti",
+        "CableNeuron21": "NPulseNeuronCableMulti",
+        "CableNeuron22": "NPulseNeuronCableMulti",
+        "CableNeuron23": "NPulseNeuronCableMulti",
+        "CableNeuron24": "NPulseNeuronCableMulti",
+        "CableNeuron25": "NPulseNeuronCableMulti",
+        "CableNeuron26": "NPulseNeuronCableMulti",
+        "CableNeuron27": "NPulseNeuronCableMulti",
+        "CableNeuron28": "NPulseNeuronCableMulti",
+        "CableNeuron29": "NPulseNeuronCableMulti",
+        "CableNeuron30": "NPulseNeuronCableMulti"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "93e622f2b46d233b5dcbee5e162ddd5246ce4dfea6f1396c48c646c1d113deb6",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronMulti_ver101_Nsyn",
+      "path": "CableModel/CableNeuronMulti_ver101_Nsyn/project.ini",
+      "title": "CableNeuronMulti_ver101_Nsyn — влияние количества синапсов (версия 101)",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "CableNeuron": "NPulseNeuronCableMulti",
+        "CableNeuron2": "NPulseNeuronCableMulti",
+        "CableNeuron3": "NPulseNeuronCableMulti",
+        "CableNeuron4": "NPulseNeuronCableMulti",
+        "CableNeuron5": "NPulseNeuronCableMulti"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "818629e755b8f108eed7d17c434a3e885cb4ca9016ce015eb055cce6c0c0f4ca",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "CableNeuronParametersTest",
+      "path": "CableModel/CableNeuronParametersTest/project.ini",
+      "title": "CableNeuronParametersTest — тестирование параметров кабельной модели",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "IaFNeuron": "NPulseNeuronIaF",
+        "CableNeuron3": "NPulseNeuronCable",
+        "PNeuron": "NSPNeuronBio",
+        "CableNeuron2": "NPulseNeuronCable",
+        "CableNeuron4": "NPulseNeuronCable",
+        "CableNeuron5": "NPulseNeuronCable",
+        "CableNeuron": "NPulseNeuronCable"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "9d3726a439f4d8e93f224b751fc3d39401fbca8b0d3952fbc2f34c8204973d12",
+      "kind": "current",
+      "group": 1
+    },
+    {
+      "name": "LIF-Neuron",
+      "path": "LIF-Neuron/project.ini",
+      "title": "LIF-Neuron — упрощённый нейрон «leaky integrate-and-fire»",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "IaFNeuron": "NPulseNeuronIaF",
+        "CableNeuron2": "NPulseNeuronCableMulti",
+        "PNeuron2": "NSPNeuronBio"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "cfe0c758448ee99d54b62ccf23916a49dac10c8b3f7843fba453857d8743c264",
+      "kind": "current",
+      "group": 7
+    },
+    {
+      "name": "CSNMMethods",
+      "path": "ModelComparison/CSNMMethods/project.ini",
+      "title": "Как способ расчёта влияет на задержку разряда",
+      "topics": [
+        "73"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "Sequential": "NSPNeuronBio",
+        "Midpoint": "NSPNeuronBio",
+        "Reference": "NArticleNeuron"
+      },
+      "hz": 8000,
+      "seconds": 1.0,
+      "source": "38d2e120adc85eafcbdf76d9f5ea36b2823c3299de58b9abc8a0417c384277c8",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 8000,
+      "ticks": 8000
+    },
+    {
+      "name": "IaFComparison",
+      "path": "ModelComparison/IaFComparison/project.ini",
+      "title": "Интегратор с утечкой. Достижение порога и сброс",
+      "topics": [
+        "72"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "NIaF": "NPulseNeuronIaF",
+        "IaF": "NArticleNeuron",
+        "Recorder": "UStatisticDoubleMatrix"
+      },
+      "hz": 8000,
+      "seconds": 0.4,
+      "source": "6834c8af52eb3fcd469128d4363dd801aab943ce76a4b83237158e122907fb47",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 3200,
+      "ticks": 3200
+    },
+    {
+      "name": "IaFMidpoint",
+      "path": "ModelComparison/IaFMidpoint/project.ini",
+      "title": "Интегратор с утечкой. Действие синапса и сброс потенциала",
+      "topics": [
+        "72"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "NIaF": "NPulseNeuronIaF",
+        "IaF": "NArticleNeuron",
+        "Recorder": "UStatisticDoubleMatrix"
+      },
+      "hz": 8000,
+      "seconds": 0.4,
+      "source": "2659e1b606336f764ab822a8ddb32111dba24465675e9521b1c8b8945fd118d3",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 3200,
+      "ticks": 3200
+    },
+    {
+      "name": "N01Branch",
+      "path": "ModelComparison/N01Branch/project.ini",
+      "title": "Распространение возбуждения по ветвям дендрита",
+      "topics": [
+        "84"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "NSmall1": "NSPNeuronBio",
+        "Small1": "NArticleNeuronN01"
+      },
+      "hz": 8000,
+      "seconds": 1.0,
+      "source": "2a221f89502d8fc247415d489b8d7525039fe129708be7adf3b9c773935a7b5c",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 8000,
+      "ticks": 8000
+    },
+    {
+      "name": "N01Nonlinear",
+      "path": "ModelComparison/N01Nonlinear/project.ini",
+      "title": "Нелинейный ионный механизм в разветвлённом дендрите",
+      "topics": [
+        "84"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "NSmall1": "NSPNeuronBio",
+        "Small1": "NArticleNeuronN01"
+      },
+      "hz": 8000,
+      "seconds": 1.0,
+      "source": "a1587e2c1c9e3166b674399480b41a81e50a9cf7d47e1b03f449a5505f5d5b9c",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 8000,
+      "ticks": 8000
+    },
+    {
+      "name": "N02Electric",
+      "path": "ModelComparison/N02Electric/project.ini",
+      "title": "Передача возбуждения между двумя нейронами",
+      "topics": [
+        "85"
+      ],
+      "classes": {
+        "StartPattern": "NPGenerator",
+        "Zero": "NPulseRestSource",
+        "PGenerator": "NPulseGeneratorTransit",
+        "NDriver": "NSPNeuronBio",
+        "Driver": "NArticleNeuron",
+        "NReceiver": "NSPNeuronBio",
+        "Receiver": "NArticleNeuron"
+      },
+      "hz": 32000,
+      "seconds": 1.0,
+      "source": "8a451e338a31bc3b17316d31aa8d81ec93442a4a6199f9a4714ea549106a369d",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 32000,
+      "ticks": 32259
+    },
+    {
+      "name": "N02Inputs",
+      "path": "ModelComparison/N02Inputs/project.ini",
+      "title": "Химический и электрический входы нейрона",
+      "topics": [
+        "85"
+      ],
+      "classes": {
+        "ZeroDirect": "NPulseRestSource",
+        "StartPattern": "NPGenerator",
+        "Zero": "NPulseRestSource",
+        "PGenerator": "NPulseGeneratorTransit",
+        "NChem": "NSPNeuronBio",
+        "Chem": "NArticleNeuron",
+        "NDirect": "NSPNeuronBio",
+        "Direct": "NArticleNeuron"
+      },
+      "hz": 32000,
+      "seconds": 1.0,
+      "source": "3446fea433402390dda4c68066e4f9ff271c4fec82146985222b68d886030709",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 32000,
+      "ticks": 32259
+    },
+    {
+      "name": "N02Long",
+      "path": "ModelComparison/N02Long/project.ini",
+      "title": "Возбуждающие и тормозные связи в паре нейронов",
+      "topics": [
+        "91"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "NLongA": "NSPNeuronBio",
+        "CopyLongA": "UMDMatrixDoubleMux",
+        "MuxLongA": "UMDMatrixDoubleMux",
+        "LongA": "NArticleNeuron",
+        "NLongB": "NSPNeuronBio",
+        "CopyLongB": "UMDMatrixDoubleMux",
+        "MuxLongB": "UMDMatrixDoubleMux",
+        "LongB": "NArticleNeuron"
+      },
+      "hz": 32000,
+      "seconds": 1.0,
+      "source": "71f289d3106bd37ba85967d31f62325085db5bf2119a8c59aba713b5d3e45369",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 32000,
+      "ticks": 32259
+    },
+    {
+      "name": "N02Multi",
+      "path": "ModelComparison/N02Multi/project.ini",
+      "title": "Переключение состояний участка мембраны",
+      "topics": [
+        "90"
+      ],
+      "classes": {
+        "Second": "NPGenerator",
+        "PGenerator": "NPGenerator",
+        "NMulti": "NSPNeuronBio",
+        "Multi": "NArticleNeuron"
+      },
+      "hz": 32000,
+      "seconds": 1.0,
+      "source": "ed9c43e554bae7bbd60732af8a08b493299204357b2acbb008d5eacaae316099",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 32000,
+      "ticks": 32259
+    },
+    {
+      "name": "N02Pace",
+      "path": "ModelComparison/N02Pace/project.ini",
+      "title": "Пейсмекерная активность",
+      "topics": [
+        "89"
+      ],
+      "classes": {
+        "RestP4": "NPulseRestSource",
+        "PGenerator": "NPGenerator",
+        "NP14": "NSPNeuronBio",
+        "P14": "NArticleNeuron",
+        "NP4": "NSPNeuronBio",
+        "P4": "NArticleNeuron"
+      },
+      "hz": 8000,
+      "seconds": 1.0,
+      "source": "c2f417ea2acd9c38e13f64861135cda23271ebd1d17cab8900a1491186b9d5df",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 8000,
+      "ticks": 8000
+    },
+    {
+      "name": "N02Rate",
+      "path": "ModelComparison/N02Rate/project.ini",
+      "title": "Преобразование частоты следования импульсов",
+      "topics": [
+        "87"
+      ],
+      "classes": {
+        "StartPattern": "NPGenerator",
+        "PGenerator": "NPulseGeneratorTransit",
+        "NL1P1": "NSPNeuronBio",
+        "L1P1": "NArticleNeuron",
+        "NL4P1": "NSPNeuronBio",
+        "L4P1": "NArticleNeuron"
+      },
+      "hz": 8000,
+      "seconds": 1.0,
+      "source": "397c128f3033604a4b4947fa24498a34ee2770f437706b14871e56b8a7fbdba8",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 8000,
+      "ticks": 8000
+    },
+    {
+      "name": "N02Six",
+      "path": "ModelComparison/N02Six/project.ini",
+      "title": "Взаимное возбуждение нейронов с шестью участками тела",
+      "topics": [
+        "91"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "NSixA": "NSPNeuronBio",
+        "MuxSixA": "UMDMatrixDoubleMux",
+        "SixA": "NArticleNeuron",
+        "NSixB": "NSPNeuronBio",
+        "MuxSixB": "UMDMatrixDoubleMux",
+        "SixB": "NArticleNeuron"
+      },
+      "hz": 32000,
+      "seconds": 1.0,
+      "source": "c5ba5c8103a7f3aea690747d89184f212f349967b262159430f92eb46da15812",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 32000,
+      "ticks": 32259
+    },
+    {
+      "name": "N02Size",
+      "path": "ModelComparison/N02Size/project.ini",
+      "title": "Размер тела и число импульсов в ответе",
+      "topics": [
+        "86"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "NL1": "NSPNeuronBio",
+        "L1": "NArticleNeuron",
+        "NL4": "NSPNeuronBio",
+        "L4": "NArticleNeuron"
+      },
+      "hz": 8000,
+      "seconds": 0.7,
+      "source": "406cf007af81a92a525f7b3504b275985b9e9d2b56dd6c0cc82b7dffa3fcfde8",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 5600,
+      "ticks": 5600
+    },
+    {
+      "name": "N02Tree",
+      "path": "ModelComparison/N02Tree/project.ini",
+      "title": "Последовательное возбуждение участков разветвлённого дендрита",
+      "topics": [
+        "88"
+      ],
+      "classes": {
+        "Pulse500": "NPGenerator",
+        "Pulse550": "NPGenerator",
+        "Pulse600": "NPGenerator",
+        "Pulse650": "NPGenerator",
+        "MuxSpaced": "UMDMatrixDoubleMux",
+        "NSpaced": "NSPNeuronBio",
+        "Spaced": "NArticleNeuron"
+      },
+      "hz": 8000,
+      "seconds": 1.0,
+      "source": "7fcf6ca9b30e36a43dabcff45f6929e33749be9ab1631329af9d633459ac3ed9",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 8000,
+      "ticks": 8000
+    },
+    {
+      "name": "N03Capacity",
+      "path": "ModelComparison/N03Capacity/project.ini",
+      "title": "Рисунок 4. Временная суммация в дендрите",
+      "topics": [
+        "83"
+      ],
+      "classes": {
+        "StartPattern": "NPGenerator",
+        "PGenerator": "NPulseGeneratorTransit",
+        "NMixed": "NSPNeuronBio",
+        "Mixed": "NArticleNeuron",
+        "NSlow": "NSPNeuronBio",
+        "Slow": "NArticleNeuron"
+      },
+      "hz": 4000,
+      "seconds": 10.0,
+      "source": "41a533ceb03514b326e4a7c49e75d46506feff7b5bee87c0f60774c5dba61a10",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 40000,
+      "ticks": 40000
+    },
+    {
+      "name": "N05Edges",
+      "path": "ModelComparison/N05Edges/project.ini",
+      "title": "Передача возбуждения к клетке Реншоу",
+      "topics": [
+        "108",
+        "111"
+      ],
+      "classes": {
+        "PGenerator": "NPulseGeneratorGrid",
+        "NMotor": "NSPNeuronBio",
+        "Motor": "NArticleNeuron",
+        "NRenshaw": "NSPNeuronBio",
+        "Renshaw": "NArticleNeuron"
+      },
+      "hz": 8000,
+      "seconds": 1.0,
+      "source": "60c0d0058d36c8fba44b1da52dde8cb2152e82951694cc371f7950f62b64f4a8",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 8000,
+      "ticks": 8000
+    },
+    {
+      "name": "N05Profile",
+      "path": "ModelComparison/N05Profile/project.ini",
+      "title": "Возвратное торможение и изменение проводимости синапса",
+      "topics": [
+        "108"
+      ],
+      "classes": {
+        "PGenerator": "NPulseGeneratorGrid",
+        "NMotor": "NSPNeuronBio",
+        "Motor": "NArticleNeuron",
+        "NRenshaw": "NSPNeuronBio",
+        "Renshaw": "NArticleNeuron"
+      },
+      "hz": 8000,
+      "seconds": 1.0,
+      "source": "7b62cdc6023099771088cf6c27823422ee5f547941de7f4de883e06d3a5506ca",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 8000,
+      "ticks": 8000
+    },
+    {
+      "name": "N05Return",
+      "path": "ModelComparison/N05Return/project.ini",
+      "title": "Мотонейрон и клетка Реншоу. Возвратное торможение",
+      "topics": [
+        "108"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "NMotor": "NSPNeuronBio",
+        "Motor": "NArticleNeuron",
+        "NRenshaw": "NSPNeuronBio",
+        "Renshaw": "NArticleNeuron"
+      },
+      "hz": 8000,
+      "seconds": 1.0,
+      "source": "d227a937cbf29f5a2e4511bef5b407284f62c192de4f4532f50ac2026963ce9d",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 8000,
+      "ticks": 8000
+    },
+    {
+      "name": "SingleComparison",
+      "path": "ModelComparison/SingleComparison/project.ini",
+      "title": "Один участок тела с одним синапсом",
+      "topics": [
+        "106",
+        "109"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "NSingle": "NSPNeuronBio",
+        "Single": "NArticleNeuron",
+        "Recorder": "UStatisticDoubleMatrix"
+      },
+      "hz": 8000,
+      "seconds": 0.4,
+      "source": "baa5ce5a8c0d2e1890da20b4f353514f4522cb86ab7619c6b883cfe56a16b819",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 3200,
+      "ticks": 3200
+    },
+    {
+      "name": "SlowComparison",
+      "path": "ModelComparison/SlowComparison/project.ini",
+      "title": "Временная суммация при медленном восстановлении потенциала",
+      "topics": [
+        "83"
+      ],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "NSlow": "NSPNeuronBio",
+        "Slow": "NArticleNeuron",
+        "Recorder": "UStatisticDoubleMatrix"
+      },
+      "hz": 8000,
+      "seconds": 0.4,
+      "source": "f5f6e6d5cb4f87577f4b908f067bf73dad307d2ff163b87ff41632bc1481331c",
+      "kind": "archive",
+      "group": 7,
+      "fixed": 3200,
+      "ticks": 3200
+    },
+    {
+      "name": "NeuronComparation",
+      "path": "NeuronComparation/Project.ini",
+      "title": "NeuronComparation — сравнение различных моделей нейронов",
+      "topics": [],
+      "classes": {
+        "PGenerator": "NPGenerator",
+        "PNeuronBio": "NSPNeuronBio",
+        "PNeuronGenOpt": "NSPNeuronGen",
+        "PNeuronGen": "NSPNeuronGen",
+        "PNeuronOld": "NSPNeuron"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "b0fb6ac570741275cf99b029dd03c8942cc8642703c68cc9aa63912477ad0f50",
+      "kind": "current",
+      "group": 7
+    },
+    {
+      "name": "NM-PN-01-HebbNeuron-1M1St1In1",
+      "path": "NM-PN-01-HebbNeuron-1M1St1In1/project.ini",
+      "title": "NM-PN-01-HebbNeuron-1M1St1In1 — нейрон с правилом Хебба",
+      "topics": [],
+      "classes": {
+        "PosPGenerator": "NPGenerator",
+        "NegPGenerator": "NPGenerator",
+        "PHebbNeuron": "NPHebbNeuron",
+        "StatisticDoubleMatrix": "UStatisticDoubleMatrix"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "df6072ab05611d4945ed4dc4c5850de729ff434df1a993d4d9793f82b1de5a4c",
+      "kind": "current",
+      "group": 7
+    },
+    {
+      "name": "NM-PN-01-Neuron-1M1St1In1",
+      "path": "NM-PN-01-Neuron-1M1St1In1/project.ini",
+      "title": "NM-PN-01-Neuron-1M1St1In1 — базовый спайковый нейрон",
+      "topics": [],
+      "classes": {
+        "PosPGenerator": "NPGenerator",
+        "NegPGenerator": "NPGenerator",
+        "StatisticDoubleMatrix": "UStatisticDoubleMatrix",
+        "PNeuron": "NPNeuron"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "0f54fa6f9a175186614a394aa3a59cf7b54974761209e735d777b1005caaa5b0",
+      "kind": "current",
+      "group": 7
+    },
+    {
+      "name": "NM-PN-02-Neuron-1M1St3In3",
+      "path": "NM-PN-02-Neuron-1M1St3In3/project.ini",
+      "title": "NM-PN-02-Neuron-1M1St3In3 — нейрон с несколькими входами",
+      "topics": [],
+      "classes": {
+        "PosPGenerator": "NPGenerator",
+        "NegPGenerator": "NPGenerator",
+        "Neuron": "NSPNeuron",
+        "StatisticDoubleMatrix": "UStatisticDoubleMatrix"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "e0c0595180faf148a005a4cd4e5e932261a21f2faea12a47e17eeb3d37da614d",
+      "kind": "current",
+      "group": 7
+    },
+    {
+      "name": "NM-PN-03-Neuron-4M4D3St3In",
+      "path": "NM-PN-03-Neuron-4M4D3St3In/project.ini",
+      "title": "NM-PN-03-Neuron-4M4D3St3In — нейрон с разветвлённой мембраной",
+      "topics": [],
+      "classes": {
+        "PosPGenerator11": "NPGenerator",
+        "NegPGenerator11": "NPGenerator",
+        "PosPGenerator12": "NPGenerator",
+        "PosPGenerator13": "NPGenerator",
+        "PosPGenerator14": "NPGenerator",
+        "NegPGenerator12": "NPGenerator",
+        "NegPGenerator13": "NPGenerator",
+        "NegPGenerator14": "NPGenerator",
+        "NegPGenerator24": "NPGenerator",
+        "PosPGenerator24": "NPGenerator",
+        "Neuron": "NPNeuron4x4",
+        "StatisticDoubleMatrix": "UStatisticDoubleMatrix"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "525d0068293fa2e70905025b6e6fae37fa82ae663330bb12f82f50989ed44ab5",
+      "kind": "current",
+      "group": 7
+    },
+    {
+      "name": "NM-PN-04-Neuron-3M1St3In3",
+      "path": "NM-PN-04-Neuron-3M1St3In3/project.ini",
+      "title": "NM-PN-04-Neuron-3M1St3In3 — нейрон с тремя соматическими участками",
+      "topics": [],
+      "classes": {
+        "PosPGenerator": "NPGenerator",
+        "NegPGenerator": "NPGenerator",
+        "StatisticDoubleMatrix": "UStatisticDoubleMatrix",
+        "Neuron": "NLPNeuron"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "7b429d000f3b9617046d5fdfd9d48e7fc8caa348b4873977b539e3b852170488",
+      "kind": "current",
+      "group": 7
+    },
+    {
+      "name": "NM-PN-05-Neuron-4M1D3St3In",
+      "path": "NM-PN-05-Neuron-4M1D3St3In/project.ini",
+      "title": "NM-PN-05-Neuron-4M1D3St3In — нейрон с четырьмя соматическими участками и дендритом",
+      "topics": [],
+      "classes": {
+        "PosPGenerator11": "NPGenerator",
+        "NegPGenerator11": "NPGenerator",
+        "PosPGenerator12": "NPGenerator",
+        "PosPGenerator13": "NPGenerator",
+        "PosPGenerator14": "NPGenerator",
+        "NegPGenerator12": "NPGenerator",
+        "NegPGenerator13": "NPGenerator",
+        "NegPGenerator14": "NPGenerator",
+        "NegPGenerator21": "NPGenerator",
+        "PosPGenerator21": "NPGenerator",
+        "StatisticDoubleMatrix": "UStatisticDoubleMatrix",
+        "Neuron": "NPNeuron4x1"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "f100aa337cf21b97bd76e71f541e37c230f3db8963ad3bc67761eb8b5f0263b4",
+      "kind": "current",
+      "group": 7
+    },
+    {
+      "name": "NM-PN-06-Neuron-1M4D3St3In",
+      "path": "NM-PN-06-Neuron-1M4D3St3In/project.ini",
+      "title": "NM-PN-06-Neuron-1M4D3St3In — нейрон с одним соматическим участком и четырьмя дендритами",
+      "topics": [],
+      "classes": {
+        "PosPGenerator11": "NPGenerator",
+        "NegPGenerator11": "NPGenerator",
+        "PosPGenerator12": "NPGenerator",
+        "PosPGenerator13": "NPGenerator",
+        "PosPGenerator14": "NPGenerator",
+        "NegPGenerator12": "NPGenerator",
+        "NegPGenerator13": "NPGenerator",
+        "NegPGenerator14": "NPGenerator",
+        "NegPGenerator14_2": "NPGenerator",
+        "PosPGenerator14_2": "NPGenerator",
+        "StatisticDoubleMatrix": "UStatisticDoubleMatrix",
+        "Neuron": "NPNeuron1x4"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "d637ff10ba6e5d31a7d74ddc3f2e7c277ffa51b842a0c242f60f0ec09dfc5026",
+      "kind": "current",
+      "group": 7
+    },
+    {
+      "name": "NM-PN-07-LtmNeuron-1M1St3In3",
+      "path": "NM-PN-07-LtmNeuron-1M1St3In3/project.ini",
+      "title": "NM-PN-07-LtmNeuron-1M1St3In3 — нейрон с длительной мембранной памятью (1M, 1St, 3In)",
+      "topics": [],
+      "classes": {
+        "PosPGenerator": "NPGenerator",
+        "NegPGenerator": "NPGenerator",
+        "StatisticDoubleMatrix": "UStatisticDoubleMatrix",
+        "SPNeuron": "NNewSPNeuron"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "e9c2c374f356f997c565c2906cef738d84e0b1603030f006ec5d249ea08db211",
+      "kind": "current",
+      "group": 7
+    },
+    {
+      "name": "NM-PN-08-LtmNeuron-3M1St3In3",
+      "path": "NM-PN-08-LtmNeuron-3M1St3In3/project.ini",
+      "title": "NM-PN-08-LtmNeuron-3M1St3In3 — нейрон с длительной мембранной памятью (3M, 1St, 3In)",
+      "topics": [],
+      "classes": {
+        "PosPGenerator": "NPGenerator",
+        "NegPGenerator": "NPGenerator",
+        "StatisticDoubleMatrix": "UStatisticDoubleMatrix",
+        "LPNeuron": "NNewLPNeuron"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "e2c69e168211297e5774a2c953f0b85a274af7d6851ea3325af0fd85f4810606",
+      "kind": "current",
+      "group": 7
+    },
+    {
+      "name": "NM-PN-NeuronSizeActivity",
+      "path": "NM-PN-NeuronSizeActivity/project.ini",
+      "title": "NM-PN-NeuronSizeActivity — влияние размера сомы на активность нейрона",
+      "topics": [],
+      "classes": {
+        "PosPGenerator11": "NPGenerator",
+        "NegPGenerator11": "NPGenerator",
+        "PosPGenerator12": "NPGenerator",
+        "PosPGenerator13": "NPGenerator",
+        "PosPGenerator14": "NPGenerator",
+        "NegPGenerator12": "NPGenerator",
+        "NegPGenerator13": "NPGenerator",
+        "NegPGenerator14": "NPGenerator",
+        "NegPGenerator23": "NPGenerator",
+        "PosPGenerator23": "NPGenerator",
+        "StatisticDoubleMatrix": "UStatisticDoubleMatrix",
+        "Neuron": "NPNeuron1x4",
+        "Neuron2": "NPNeuron1x4"
+      },
+      "hz": 2000,
+      "seconds": 0.2,
+      "source": "3462cd2c04fec27bd53e7fec0c83aaf80fd98c8d292bd1af56748633bba359b4",
+      "kind": "current",
+      "group": 7
+    }
+  ]
+}
