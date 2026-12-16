@@ -1,5 +1,7 @@
 ## CableNeuronParametersTest — тестирование параметров кабельной модели
 
+**Рабочая редакция лаборатории.** В отключённых CableNeuron2, CableNeuron4 и CableNeuron5 сопротивление мембраны CableMembraneResistance установлено равным 60 МОм по аналогии с соседними каналами. Эти каналы оставлены выключенными. Отсутствие отклика выключенной клетки не является результатом опыта. Это новые условия. Оригиналы и протокол сравнения сохранены в исследовательском архиве Nmsdk, Docs/GUI/NeuronLab.
+
 **Путь:** `Bin/Configs/SpikeSamples/NM-Neurons/CableModel/CableNeuronParametersTest`
 **Статус валидации:** VALID (см. `Reports/SpikeSamples-Validation-Report.md`)
 
