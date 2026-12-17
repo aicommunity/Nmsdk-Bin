@@ -3,6 +3,12 @@
 	<Header>NNeuronTimeLearnerBranch</Header>
 	<Description>Branch: общий кабель, активная точка подключения выбирается mute при сохранении штатной пачки. ControllerVersion=1 сохраняет legacy-фазы; версия 2 использует общий measured bounded controller и свежую проверку всех входов. CapturedPerInput, reference N−1; качество распознавания оценивается отдельно от окончания обучения. При PacketMode = 1 компонент самостоятельно выполняет обучение и калибровку по запросу IsNeedToTrain.</Description>
 	<Properties>
+		<PacketTraceDirectory>
+			<Header>Каталог записи предъявлений</Header>
+			<Description>По умолчанию запись отключена. Для регистрации времени, входа, выхода нейрона до блокировки, потенциала и порога задайте существующий каталог до запуска. Новый двоичный файл создаётся при обучении или загрузке модели. Неполные окна в оценку не входят.</Description>
+			<Type>| ptPubParameter |</Type>
+			<PropertyType>257</PropertyType>
+		</PacketTraceDirectory>
 		<PacketMode>
 			<Header>Обучение на четырёх импульсах</Header>
 			<Description>При значении 1 компонент использует внутреннюю модель с ёмкостью 25 пФ и частотой 20 кГц. Задайте режим до начала расчёта. При значении 0 действует ControllerVersion.</Description>
