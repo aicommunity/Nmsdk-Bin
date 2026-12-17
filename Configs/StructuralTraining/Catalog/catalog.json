@@ -27,6 +27,7 @@
    "experiments": {
     "epochs": "Табл. 1 · этапы 1–14",
     "mean": "Табл. 1 · среднее",
+    "snapshots": "Архив · 14 структур",
     "cold": "Подготовка структуры",
     "additional": "Связанный протокол"
    },
@@ -132,7 +133,9 @@
    "text": "Структура построена для среднего арифметического задержек № 51 и № 61. При распознавании она остаётся фиксированной. Точность на всей выборке и способность узнать оба исходных примера характеризуют разные свойства нейрона.",
    "task": "Интересно сопоставить пропуски и ложные срабатывания с каждым этапом дообучения. Отдельно стоит посмотреть ответы на № 51 и № 61.",
    "models": [
-    "iris-mean"
+    "iris-mean",
+    "replay-mean",
+    "replay-2022-mean"
    ]
   },
   {
@@ -207,7 +210,9 @@
    "models": [
     "iris-mean",
     "Learner",
-    "Trainer"
+    "Trainer",
+    "replay-mean",
+    "replay-2022-mean"
    ]
   },
   {
@@ -488,6 +493,43 @@
     "SpikeLearner",
     "SpikeTrainer"
    ]
+  },
+  {
+   "id": "snapshots",
+   "group": 2,
+   "title": "Проверка 14 структур из архива Ерёменко",
+   "text": "В конце каждого этапа записаны размеры нейрона и решения по всем 150 объектам. Здесь эти структуры собираются независимо друг от друга на современных компонентах.",
+   "task": "Можно начать с шестого этапа и сравнить распознавание с последовательным дообучением. Числа синапсов и длины известны, параметры передачи и точное состояние системы 2022 года сохранились лишь частично. Для каждой структуры доступен второй вариант с приведённым временем передачи.",
+   "models": [
+    "replay-stage-01",
+    "replay-lag-01",
+    "replay-stage-02",
+    "replay-lag-02",
+    "replay-stage-03",
+    "replay-lag-03",
+    "replay-stage-04",
+    "replay-lag-04",
+    "replay-stage-05",
+    "replay-lag-05",
+    "replay-stage-06",
+    "replay-lag-06",
+    "replay-stage-07",
+    "replay-lag-07",
+    "replay-stage-08",
+    "replay-lag-08",
+    "replay-stage-09",
+    "replay-lag-09",
+    "replay-stage-10",
+    "replay-lag-10",
+    "replay-stage-11",
+    "replay-lag-11",
+    "replay-stage-12",
+    "replay-lag-12",
+    "replay-stage-13",
+    "replay-lag-13",
+    "replay-stage-14",
+    "replay-lag-14"
+   ]
   }
  ],
  "projects": [
@@ -509,7 +551,7 @@
     "Model_00.xml": "332f2722155183e37ca7e0bf7b532326a0d87d902691270de651a8d16b823ee7",
     "Parameters_00.xml": "55fb3126630d0fa564b5e54ac0314abd2af9a436f41a30a44fde38780bd5bc6f",
     "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
-    "README.md": "c9e4afc7962f84fc654b87489ba584373a8b42d9f8d1ecb3d51adb098a73ebe6"
+    "README.md": "963ff26f1642e0df87d1f7162d09d25b7128f6a7bdf5499ba519203e90f5e463"
    },
    "references": [
     {
@@ -567,6 +609,246 @@
        "display": "28  21  13  13  12  11  15  22  29  39  45  46  51  48"
       }
      ]
+    }
+   ],
+   "authorStages": [
+    {
+     "D": [
+      6,
+      11,
+      9,
+      10,
+      1
+     ],
+     "S": [
+      13,
+      21,
+      18,
+      20,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001110111010010101100011011111100000111010010001110000000000000000000000000001000101010000000100000000"
+    },
+    {
+     "D": [
+      7,
+      12,
+      10,
+      11,
+      1
+     ],
+     "S": [
+      15,
+      22,
+      20,
+      21,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001110111011010111110001111111100010111110011011110100000000000000000100000000000101010000000100000000"
+    },
+    {
+     "D": [
+      8,
+      13,
+      11,
+      12,
+      1
+     ],
+     "S": [
+      17,
+      24,
+      21,
+      22,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001110111011011111110101111111111010101111111011110100000000000000000100000000000001010000000000000000"
+    },
+    {
+     "D": [
+      9,
+      14,
+      12,
+      13,
+      1
+     ],
+     "S": [
+      18,
+      25,
+      22,
+      24,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001110111111011111010101111111111110001111111011111100000000000000000100000000000001010000000000000000"
+    },
+    {
+     "D": [
+      10,
+      15,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      20,
+      26,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001111110111011111010101011110111110001111111111111100000000000000000100000000000001000000000000000000"
+    },
+    {
+     "D": [
+      11,
+      16,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      21,
+      27,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111110001111111111111100000000000000000100000001000001000000000000000000"
+    },
+    {
+     "D": [
+      12,
+      17,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      22,
+      28,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111110001111111111111100000000000000000100000001000101010000000000000000"
+    },
+    {
+     "D": [
+      13,
+      18,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      24,
+      29,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111111001111111111111100100000001010001100000111100101010001010000000000"
+    },
+    {
+     "D": [
+      14,
+      19,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      25,
+      30,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000111111111111111011101111111111111001111111111111100110000011110001100100111110100010001110001000100"
+    },
+    {
+     "D": [
+      15,
+      20,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      26,
+      31,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000011110111111110011101111111111111001111111111111100111100111110001101100111111100011001110001001101"
+    },
+    {
+     "D": [
+      16,
+      21,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      27,
+      32,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000001110101111110011101110001111111000111111111111101111000111110001001100111111000111001110011001101"
+    },
+    {
+     "D": [
+      17,
+      22,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      28,
+      33,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000001010101101110011100100001111111000101101110101101111000101110001001100110111000111001110011001101"
+    },
+    {
+     "D": [
+      18,
+      21,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      29,
+      32,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000001010101101110110100100000111111100001101110101101111000011110001001100110111000111001110011001101"
+    },
+    {
+     "D": [
+      17,
+      21,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      28,
+      32,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000001110101111110111101110001111111000111111110101101111000111110001001100110111000111001110011001101"
     }
    ],
    "recorded": [
@@ -824,7 +1106,7 @@
    "subject": "Subject",
    "path": "StructTrainAutoPreset/iris-mean/project.ini",
    "title": "Среднее задержек Iris № 51 и № 61",
-   "variant": "Сохранённый нейрон проверяется на тех же 150 объектах. На прежней сборке он не распознал ни один из двух исходных примеров.",
+   "variant": "Сохранённый нейрон проверяется на тех же 150 объектах. Сейчас работают все 22 синапса первой ветви. Нейрон узнаёт оба примера и даёт 26 ошибок. В прежней сборке передавали сигнал только первые четыре синапса. Вариант Mean4 воспроизводит эту разницу.",
    "topics": [
     "mean",
     "recognition"
@@ -836,7 +1118,7 @@
     "Model_00.xml": "80da28c94af653a77b73d642f50c9f70d5c2deb31820d0d980b8f3f2894a7155",
     "Parameters_00.xml": "318e71851eeb20f7e287b4218f987fb97144cc1bcf12119d0ea9c9e4876e8b62",
     "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
-    "README.md": "5aa8547e58c0dac8de04124a2826b32cb397bc16a22dcc95e1d12b72888bb4c7"
+    "README.md": "5c81cb2921ab5b9c4ee042867306eaca747a9a4c7b5621b81e846a0ddea2bed3"
    },
    "references": [
     {
@@ -855,7 +1137,7 @@
     {
      "kind": "control",
      "source": "NeuroModeler 1dc2879785",
-     "note": "Второй класс Iris.",
+     "note": "Неполная инициализация при загрузке, четыре работающих синапса на первой ветви.",
      "values": [
       {
        "key": "errors",
@@ -26086,6 +26368,2612 @@
    },
    "references": [],
    "actionTitle": "Загрузка"
+  },
+  {
+   "name": "replay-mean",
+   "number": 239,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Mean4/project.ini",
+   "title": "Средний паттерн · контроль старой загрузки (Mean4)",
+   "variant": "Синапсы 5–22 первого дендрита явно выключены. Нейрон пропускает оба исходных примера. Этот вариант воспроизводит дефект старой загрузки для сравнения с исправленной моделью. Обучение и перестройка исключены.",
+   "topics": [
+    "mean",
+    "recognition"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "6d159c091b6d4c0c7f5345d303bb04f194bbff076af4f66ce6e056d05e154e75",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "b9ef3ed54bee6372f22c20df6c8f400ad0739843e38596725a7a25d98ea3c215",
+    "Parameters_00.xml": "506efcbef1559793c316bd6b877518ede74ab933aab6e331890bad3f06782309",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "b40a8d0b76504b193955ad99692237f586f5eff98faa9e17111b258c4f6a6543"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Правый столбец.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 20,
+       "display": "20"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "NeuroModeler 1dc2879785",
+     "note": "Неполная инициализация при загрузке, четыре работающих синапса на первой ветви.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 9,
+       "display": "9"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 2,
+       "display": "2"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 7,
+       "display": "7"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      12,
+      17,
+      11,
+      12,
+      1
+     ],
+     "S": [
+      22,
+      28,
+      21,
+      22,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000101110111011111111101111110111111101111111111111100000000000000000001000000000000010000000000000000"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "mean",
+   "reconstruction": "activity",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-2022-mean",
+   "number": 240,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Mean2022/project.ini",
+   "title": "Средний паттерн · реконструкция 2022 года",
+   "variant": "Расчёт по времени пиков дал длины 12 16 11 12 1 и числа синапсов 22 27 21 22 1. Входы сдвинуты на время передачи. Для среднего паттерна доступны только суммарные результаты авторов. Вектора ответов в архиве нет.",
+   "topics": [
+    "mean",
+    "recognition"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "69d9eebf496a42281c87ff474257063f7708ac9337764a48db39b06f872f9242",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "46935776be4aa560b817db99d00d796323db019e975fbada700c0c469094d96e",
+    "Parameters_00.xml": "879b6d42251e5b94dc20fb268bdcbfe1d624aa83b3d971f3f21a6202d7113008",
+    "patterns.json": "f57a7ed2ccc68aa518d89eb8043523e37128d6d3d2fed04963adb17aa9eef0fc",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "8bdecdac60ff853c6a0e85b70e8b1c4d4f067be43afbb6e6611ae3f0e9c14183"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Средний паттерн.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 20,
+       "display": "20"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Средние нейроны · материалы Ерёменко",
+     "note": "98 % срабатываний в классе и 19 % вне класса.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 20,
+       "display": "20"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 19,
+       "display": "19"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 1,
+       "display": "1"
+      }
+     ]
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "mean",
+   "reconstruction": "timing",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-stage-01",
+   "number": 241,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Stage01/project.ini",
+   "title": "Структура после этапа 1 · распознавание",
+   "variant": "Длины и числа синапсов взяты из авторского протокола. Современная модель начинает с нулевого времени. Сопоставление с 150 ответами Ерёменко показывает, достаточно ли размеров структуры для повторения результата.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "6d159c091b6d4c0c7f5345d303bb04f194bbff076af4f66ce6e056d05e154e75",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "46e723c29e68647ed32990ddaa7b74a1228b827c37b1334c852b1b49a4224062",
+    "Parameters_00.xml": "d3ad971c52c78bbacded8a3ff1edac22d4316bafb344bbf6ab21c7dca5881d78",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "073db38c4de30c46a600fe1a7fc21378fcd6e821840bf55bda1bac31db35735e"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 1.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 28,
+       "display": "28"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data1.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 28,
+       "display": "28"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 5,
+       "display": "5"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 23,
+       "display": "23"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      6,
+      11,
+      9,
+      10,
+      1
+     ],
+     "S": [
+      13,
+      21,
+      18,
+      20,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001110111010010101100011011111100000111010010001110000000000000000000000000001000101010000000100000000"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 1,
+   "reconstruction": "shape",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-lag-01",
+   "number": 242,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Lag01/project.ini",
+   "title": "Этап 1 · реконструкция времени передачи",
+   "variant": "Те же длины и числа синапсов. Стимулы учитывают дополнительный такт на сегмент, округление задержек до четырёх знаков и окно 1333 такта. Сопоставление проверяет достаточность гипотезы для повторения решений. Это реконструкция входов, а не оригинальная программа.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "2079ccb7079900841dfc3cfbfe7f120fbecbb8f2082e7ca90a38289d013c0b92",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "46e723c29e68647ed32990ddaa7b74a1228b827c37b1334c852b1b49a4224062",
+    "Parameters_00.xml": "d3ad971c52c78bbacded8a3ff1edac22d4316bafb344bbf6ab21c7dca5881d78",
+    "patterns.json": "a04c6556ae213f1d50a89327970461379f79119d8098881cb5792d16355ecb4a",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "61ca274eb12374bbb0e2b3dc60dfa2aa868675e2d1fbc032fbfa1ad509a9c8e0"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 1.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 28,
+       "display": "28"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data1.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 28,
+       "display": "28"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 5,
+       "display": "5"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 23,
+       "display": "23"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      6,
+      11,
+      9,
+      10,
+      1
+     ],
+     "S": [
+      13,
+      21,
+      18,
+      20,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001110111010010101100011011111100000111010010001110000000000000000000000000001000101010000000100000000"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 1,
+   "reconstruction": "timing",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-stage-02",
+   "number": 243,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Stage02/project.ini",
+   "title": "Структура после этапа 2 · распознавание",
+   "variant": "Длины и числа синапсов взяты из авторского протокола. Современная модель начинает с нулевого времени. Сопоставление с 150 ответами Ерёменко показывает, достаточно ли размеров структуры для повторения результата.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "6d159c091b6d4c0c7f5345d303bb04f194bbff076af4f66ce6e056d05e154e75",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "c5b1a22b38879c4812ec651729cf5e942828512fb6ffe696e733dfc6434df746",
+    "Parameters_00.xml": "f3def604f28de2b1265a176cc3dd7d9193413ba6f5beb1161863603f4956cef9",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "39de208f83718ec983f5c8abd2c7e022a16acfbfe3e7a5490e6889c8a4c92076"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 2.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 20,
+       "display": "20"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data2.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 20,
+       "display": "20"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 5,
+       "display": "5"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 15,
+       "display": "15"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      7,
+      12,
+      10,
+      11,
+      1
+     ],
+     "S": [
+      15,
+      22,
+      20,
+      21,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001110111011010111110001111111100010111110011011110100000000000000000100000000000101010000000100000000"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 2,
+   "reconstruction": "shape",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-lag-02",
+   "number": 244,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Lag02/project.ini",
+   "title": "Этап 2 · реконструкция времени передачи",
+   "variant": "Те же длины и числа синапсов. Стимулы учитывают дополнительный такт на сегмент, округление задержек до четырёх знаков и окно 1333 такта. Сопоставление проверяет достаточность гипотезы для повторения решений. Это реконструкция входов, а не оригинальная программа.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "ae493c8d0b098ee3d8b8361bed1511069199b663e436912dd800069ae6fd564a",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "c5b1a22b38879c4812ec651729cf5e942828512fb6ffe696e733dfc6434df746",
+    "Parameters_00.xml": "f3def604f28de2b1265a176cc3dd7d9193413ba6f5beb1161863603f4956cef9",
+    "patterns.json": "3561520497ea1f8dace2d388f363698d6577830d4083aa5fb38eb4dc2d7deee6",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "65df1174400f03d43067d415a63805009256709f62dfa9366a6bbeeea8f4a7f9"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 2.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 20,
+       "display": "20"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data2.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 20,
+       "display": "20"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 5,
+       "display": "5"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 15,
+       "display": "15"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      7,
+      12,
+      10,
+      11,
+      1
+     ],
+     "S": [
+      15,
+      22,
+      20,
+      21,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001110111011010111110001111111100010111110011011110100000000000000000100000000000101010000000100000000"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 2,
+   "reconstruction": "timing",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-stage-03",
+   "number": 245,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Stage03/project.ini",
+   "title": "Структура после этапа 3 · распознавание",
+   "variant": "Длины и числа синапсов взяты из авторского протокола. Современная модель начинает с нулевого времени. Сопоставление с 150 ответами Ерёменко показывает, достаточно ли размеров структуры для повторения результата.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "6d159c091b6d4c0c7f5345d303bb04f194bbff076af4f66ce6e056d05e154e75",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "4b546a7863a00ddd44f00a6601454bb5ce64fb98c0ead8ce637f23d7ec698797",
+    "Parameters_00.xml": "644cba28ee7fd20ba11e37c8c41c4758dd5e186c89d0b88e5f25932aa9515885",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "7d9631113e18d3d55472ff029d6eb944a56c7052bb950be54bdfad9af6593383"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 3.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 13,
+       "display": "13"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data3.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 13,
+       "display": "13"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 3,
+       "display": "3"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 10,
+       "display": "10"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      8,
+      13,
+      11,
+      12,
+      1
+     ],
+     "S": [
+      17,
+      24,
+      21,
+      22,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001110111011011111110101111111111010101111111011110100000000000000000100000000000001010000000000000000"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 3,
+   "reconstruction": "shape",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-lag-03",
+   "number": 246,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Lag03/project.ini",
+   "title": "Этап 3 · реконструкция времени передачи",
+   "variant": "Те же длины и числа синапсов. Стимулы учитывают дополнительный такт на сегмент, округление задержек до четырёх знаков и окно 1333 такта. Сопоставление проверяет достаточность гипотезы для повторения решений. Это реконструкция входов, а не оригинальная программа.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "c1d3f3039dce9c82ed0ada8337f83a138cbc8ba300f51779cb28480b5648ca91",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "4b546a7863a00ddd44f00a6601454bb5ce64fb98c0ead8ce637f23d7ec698797",
+    "Parameters_00.xml": "644cba28ee7fd20ba11e37c8c41c4758dd5e186c89d0b88e5f25932aa9515885",
+    "patterns.json": "c3b6980530606e61d7538caff64cb6c5a7eca51a95f49580bff91b5d0122b0e6",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "ed9688a30a1b477d6caef37d4de7bf414cfc8d1ee19482dfccb9a8fa00d79e84"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 3.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 13,
+       "display": "13"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data3.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 13,
+       "display": "13"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 3,
+       "display": "3"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 10,
+       "display": "10"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      8,
+      13,
+      11,
+      12,
+      1
+     ],
+     "S": [
+      17,
+      24,
+      21,
+      22,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001110111011011111110101111111111010101111111011110100000000000000000100000000000001010000000000000000"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 3,
+   "reconstruction": "timing",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-stage-04",
+   "number": 247,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Stage04/project.ini",
+   "title": "Структура после этапа 4 · распознавание",
+   "variant": "Длины и числа синапсов взяты из авторского протокола. Современная модель начинает с нулевого времени. Сопоставление с 150 ответами Ерёменко показывает, достаточно ли размеров структуры для повторения результата.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "6d159c091b6d4c0c7f5345d303bb04f194bbff076af4f66ce6e056d05e154e75",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "bccab017538977a3d495502f06bf6246c59f5d0c265943dc7f5e826a082f8f5d",
+    "Parameters_00.xml": "4da6dcdd03b2ed5762b3c740a7c5b267131fd2afc869eb1850267a8205d281aa",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "4cf82e70682c5770f46a6f115b47fd82ac4936bbaf9b3aebd46f6843c2cfdc91"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 4.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 12,
+       "display": "12"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data4.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 12,
+       "display": "12"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 3,
+       "display": "3"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 9,
+       "display": "9"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      9,
+      14,
+      12,
+      13,
+      1
+     ],
+     "S": [
+      18,
+      25,
+      22,
+      24,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001110111111011111010101111111111110001111111011111100000000000000000100000000000001010000000000000000"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 4,
+   "reconstruction": "shape",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-lag-04",
+   "number": 248,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Lag04/project.ini",
+   "title": "Этап 4 · реконструкция времени передачи",
+   "variant": "Те же длины и числа синапсов. Стимулы учитывают дополнительный такт на сегмент, округление задержек до четырёх знаков и окно 1333 такта. Сопоставление проверяет достаточность гипотезы для повторения решений. Это реконструкция входов, а не оригинальная программа.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "555f4cce3a3737c49005df2cdaf042781719c7b9df97e13b5c942c18e13ef494",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "bccab017538977a3d495502f06bf6246c59f5d0c265943dc7f5e826a082f8f5d",
+    "Parameters_00.xml": "4da6dcdd03b2ed5762b3c740a7c5b267131fd2afc869eb1850267a8205d281aa",
+    "patterns.json": "f913955cdd984b56da953a1c728838afbe0a77480ee7dbb054df6f13cc79ad48",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "9e6c8ee5304868ad42748df89c1d01009949c861ef0cedab38c841cab9f1fabc"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 4.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 12,
+       "display": "12"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data4.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 12,
+       "display": "12"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 3,
+       "display": "3"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 9,
+       "display": "9"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      9,
+      14,
+      12,
+      13,
+      1
+     ],
+     "S": [
+      18,
+      25,
+      22,
+      24,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001110111111011111010101111111111110001111111011111100000000000000000100000000000001010000000000000000"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 4,
+   "reconstruction": "timing",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-stage-05",
+   "number": 249,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Stage05/project.ini",
+   "title": "Структура после этапа 5 · распознавание",
+   "variant": "Длины и числа синапсов взяты из авторского протокола. Современная модель начинает с нулевого времени. Сопоставление с 150 ответами Ерёменко показывает, достаточно ли размеров структуры для повторения результата.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "6d159c091b6d4c0c7f5345d303bb04f194bbff076af4f66ce6e056d05e154e75",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "0abc006bd07090b1aacaf108629975b611919a1004a1df00c0250a42af95031a",
+    "Parameters_00.xml": "65051637611bc071872ee0feca71d00bbb1d5a67a5e5404f11a1ed8b6cc7f6a5",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "38da12a13466231380ba55133cf178efdc55af6346c28be3828374340e82e519"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 5.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 12,
+       "display": "12"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data5.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 12,
+       "display": "12"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 2,
+       "display": "2"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 10,
+       "display": "10"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      10,
+      15,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      20,
+      26,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001111110111011111010101011110111110001111111111111100000000000000000100000000000001000000000000000000"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 5,
+   "reconstruction": "shape",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-lag-05",
+   "number": 250,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Lag05/project.ini",
+   "title": "Этап 5 · реконструкция времени передачи",
+   "variant": "Те же длины и числа синапсов. Стимулы учитывают дополнительный такт на сегмент, округление задержек до четырёх знаков и окно 1333 такта. Сопоставление проверяет достаточность гипотезы для повторения решений. Это реконструкция входов, а не оригинальная программа.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "4a6c92515a388f510e8188a3f261c2db538f62522886dbaf8d5481e3b8e927bd",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "0abc006bd07090b1aacaf108629975b611919a1004a1df00c0250a42af95031a",
+    "Parameters_00.xml": "65051637611bc071872ee0feca71d00bbb1d5a67a5e5404f11a1ed8b6cc7f6a5",
+    "patterns.json": "e01688c30d454bbe07eab7320e953bab4b573734baebf03c25b75b439fc38e4c",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "4612bc0fb949213127765e71475c4d731e27fc8d6c1432a82960814346dbdfe6"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 5.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 12,
+       "display": "12"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data5.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 12,
+       "display": "12"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 2,
+       "display": "2"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 10,
+       "display": "10"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      10,
+      15,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      20,
+      26,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001111110111011111010101011110111110001111111111111100000000000000000100000000000001000000000000000000"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 5,
+   "reconstruction": "timing",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-stage-06",
+   "number": 251,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Stage06/project.ini",
+   "title": "Структура после этапа 6 · распознавание",
+   "variant": "Длины и числа синапсов взяты из авторского протокола. Современная модель начинает с нулевого времени. Сопоставление с 150 ответами Ерёменко показывает, достаточно ли размеров структуры для повторения результата.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "6d159c091b6d4c0c7f5345d303bb04f194bbff076af4f66ce6e056d05e154e75",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "eaf830cb2c5ad86bad91000a52c0c8f27d718d97327bd55f1c7d71db0ec52dfd",
+    "Parameters_00.xml": "c6cdad760c8cb2bcb778014989dc36ddda55f2ef056ae6a2f4b6bdf8c5d4fe35",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "d1e3d4ca2aefa38088444298c8f5837208a7ee8bf5a68ee596add5f16d42453d"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 6.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 8,
+       "display": "8"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data6.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 8,
+       "display": "8"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 3,
+       "display": "3"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 5,
+       "display": "5"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      11,
+      16,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      21,
+      27,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111110001111111111111100000000000000000100000001000001000000000000000000"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 6,
+   "reconstruction": "shape",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-lag-06",
+   "number": 252,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Lag06/project.ini",
+   "title": "Этап 6 · реконструкция времени передачи",
+   "variant": "Те же длины и числа синапсов. Стимулы учитывают дополнительный такт на сегмент, округление задержек до четырёх знаков и окно 1333 такта. Сопоставление проверяет достаточность гипотезы для повторения решений. Это реконструкция входов, а не оригинальная программа.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "aff53ae1e3c9576da83d540c20311e8fdb34a676cc91a9e67f177375b024ca5b",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "eaf830cb2c5ad86bad91000a52c0c8f27d718d97327bd55f1c7d71db0ec52dfd",
+    "Parameters_00.xml": "c6cdad760c8cb2bcb778014989dc36ddda55f2ef056ae6a2f4b6bdf8c5d4fe35",
+    "patterns.json": "007f8a5ae06b9f1db5f283a013b22fe7be0b935f7a342fa46073d3061a87537b",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "bea29d96978993eab7ed2a46d960c7eeaa294cedeed24a09c28a7effc8e54522"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 6.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 8,
+       "display": "8"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data6.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 8,
+       "display": "8"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 3,
+       "display": "3"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 5,
+       "display": "5"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      11,
+      16,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      21,
+      27,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111110001111111111111100000000000000000100000001000001000000000000000000"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 6,
+   "reconstruction": "timing",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-stage-07",
+   "number": 253,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Stage07/project.ini",
+   "title": "Структура после этапа 7 · распознавание",
+   "variant": "Длины и числа синапсов взяты из авторского протокола. Современная модель начинает с нулевого времени. Сопоставление с 150 ответами Ерёменко показывает, достаточно ли размеров структуры для повторения результата.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "6d159c091b6d4c0c7f5345d303bb04f194bbff076af4f66ce6e056d05e154e75",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "9930eddf964d4a4e4a4d35a7e122a5a1022fbf67297c06bb287d91d8e25197c2",
+    "Parameters_00.xml": "ead2a123c427f04d5cdd182ef83bc00c9af392dd1cf92865585e8eb2f0fdfb38",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "dfe67e3ba6af6c3c5bd7feddb07e3e29201e2de2fb5c8ff2f2f7efd76995565a"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 7.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 10,
+       "display": "10"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data7.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 10,
+       "display": "10"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 5,
+       "display": "5"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 5,
+       "display": "5"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      12,
+      17,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      22,
+      28,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111110001111111111111100000000000000000100000001000101010000000000000000"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 7,
+   "reconstruction": "shape",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-lag-07",
+   "number": 254,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Lag07/project.ini",
+   "title": "Этап 7 · реконструкция времени передачи",
+   "variant": "Те же длины и числа синапсов. Стимулы учитывают дополнительный такт на сегмент, округление задержек до четырёх знаков и окно 1333 такта. Сопоставление проверяет достаточность гипотезы для повторения решений. Это реконструкция входов, а не оригинальная программа.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "29b4e874e398d245304fc60f1a30af8a3fab14371248d33490935b5c9b0a25a1",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "9930eddf964d4a4e4a4d35a7e122a5a1022fbf67297c06bb287d91d8e25197c2",
+    "Parameters_00.xml": "ead2a123c427f04d5cdd182ef83bc00c9af392dd1cf92865585e8eb2f0fdfb38",
+    "patterns.json": "1843f4c1d9f24b91762c183b29d0248e1e1e482e15218d6af5dc2f96717124d0",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "eec7a597b7e42b8d1e3ca64024b2738efe338e05f14ea65a782f70cbea3e81ec"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 7.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 10,
+       "display": "10"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data7.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 10,
+       "display": "10"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 5,
+       "display": "5"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 5,
+       "display": "5"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      12,
+      17,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      22,
+      28,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111110001111111111111100000000000000000100000001000101010000000000000000"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 7,
+   "reconstruction": "timing",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-stage-08",
+   "number": 255,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Stage08/project.ini",
+   "title": "Структура после этапа 8 · распознавание",
+   "variant": "Длины и числа синапсов взяты из авторского протокола. Современная модель начинает с нулевого времени. Сопоставление с 150 ответами Ерёменко показывает, достаточно ли размеров структуры для повторения результата.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "6d159c091b6d4c0c7f5345d303bb04f194bbff076af4f66ce6e056d05e154e75",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "57aafa2af9d97d3290621794d9f8049a0ccb90f10f8ea90b8bce876f88851bd0",
+    "Parameters_00.xml": "f4bdbf89097f3bddb08d8dbc2e46a3147a5d1e01a637a8197e019f0bdb8eae26",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "0045e551ffcb1a72da64b829e5e35aec711c1029178aeee8d4370ded881dafc1"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 8.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 18,
+       "display": "18"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data8.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 18,
+       "display": "18"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 14,
+       "display": "14"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 4,
+       "display": "4"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      13,
+      18,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      24,
+      29,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111111001111111111111100100000001010001100000111100101010001010000000000"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 8,
+   "reconstruction": "shape",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-lag-08",
+   "number": 256,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Lag08/project.ini",
+   "title": "Этап 8 · реконструкция времени передачи",
+   "variant": "Те же длины и числа синапсов. Стимулы учитывают дополнительный такт на сегмент, округление задержек до четырёх знаков и окно 1333 такта. Сопоставление проверяет достаточность гипотезы для повторения решений. Это реконструкция входов, а не оригинальная программа.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "ea73a6247a4ac4ade56059de453571f57047d9b1b38c7acefd42659dffcf941f",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "57aafa2af9d97d3290621794d9f8049a0ccb90f10f8ea90b8bce876f88851bd0",
+    "Parameters_00.xml": "f4bdbf89097f3bddb08d8dbc2e46a3147a5d1e01a637a8197e019f0bdb8eae26",
+    "patterns.json": "e3c9d3add24de8f1a916675cdb576006a4ec16e60953a8429aaa9ca017d3f996",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "b5e5417d63045a81e573b5323a100c6da9e1189329658481ddd1f7cbceed8b7d"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 8.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 18,
+       "display": "18"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data8.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 18,
+       "display": "18"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 14,
+       "display": "14"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 4,
+       "display": "4"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      13,
+      18,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      24,
+      29,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111111001111111111111100100000001010001100000111100101010001010000000000"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 8,
+   "reconstruction": "timing",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-stage-09",
+   "number": 257,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Stage09/project.ini",
+   "title": "Структура после этапа 9 · распознавание",
+   "variant": "Длины и числа синапсов взяты из авторского протокола. Современная модель начинает с нулевого времени. Сопоставление с 150 ответами Ерёменко показывает, достаточно ли размеров структуры для повторения результата.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "6d159c091b6d4c0c7f5345d303bb04f194bbff076af4f66ce6e056d05e154e75",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "c6b297bc860231583a2e0e4f5a191f239069c60651e6b8c61da36ce7568b0741",
+    "Parameters_00.xml": "da8621baca26b10a72b64fd71cc1755c6626d680f1dc48bd32bbad65129c91de",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "c45e501daa26773040e51774a7ca27547f330225c0011a685a5f7b87e1a77feb"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 9.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 26,
+       "display": "26"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data9.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 26,
+       "display": "26"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 21,
+       "display": "21"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 5,
+       "display": "5"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      14,
+      19,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      25,
+      30,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000111111111111111011101111111111111001111111111111100110000011110001100100111110100010001110001000100"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 9,
+   "reconstruction": "shape",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-lag-09",
+   "number": 258,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Lag09/project.ini",
+   "title": "Этап 9 · реконструкция времени передачи",
+   "variant": "Те же длины и числа синапсов. Стимулы учитывают дополнительный такт на сегмент, округление задержек до четырёх знаков и окно 1333 такта. Сопоставление проверяет достаточность гипотезы для повторения решений. Это реконструкция входов, а не оригинальная программа.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "b7d004af71b9f6c5dc3138a5bdd01e5f3ec5890df81827b1f790ec765b663aa3",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "c6b297bc860231583a2e0e4f5a191f239069c60651e6b8c61da36ce7568b0741",
+    "Parameters_00.xml": "da8621baca26b10a72b64fd71cc1755c6626d680f1dc48bd32bbad65129c91de",
+    "patterns.json": "c019cae3cee61be861723259d8d70fdaaa4574f1247779a83a973dd45f34b2d8",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "1955ae7f0e920676a41b2da09c01fd7236acdd6712a0f2f667a319ff0cbfbb8a"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 9.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 26,
+       "display": "26"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data9.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 26,
+       "display": "26"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 21,
+       "display": "21"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 5,
+       "display": "5"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      14,
+      19,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      25,
+      30,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000111111111111111011101111111111111001111111111111100110000011110001100100111110100010001110001000100"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 9,
+   "reconstruction": "timing",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-stage-10",
+   "number": 259,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Stage10/project.ini",
+   "title": "Структура после этапа 10 · распознавание",
+   "variant": "Длины и числа синапсов взяты из авторского протокола. Современная модель начинает с нулевого времени. Сопоставление с 150 ответами Ерёменко показывает, достаточно ли размеров структуры для повторения результата.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "6d159c091b6d4c0c7f5345d303bb04f194bbff076af4f66ce6e056d05e154e75",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "492e0842efe68efabcb82703a62f954e19ae8641599a5390fce7fc8e85b646ac",
+    "Parameters_00.xml": "fcee97758629b9b730240a35dae8b3b7ed4d44f0496fc1043c826256f1a05871",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "daa49e0d66fc744aa3beca0c66d5a99ffe47c03c21a381cddca33cf79c7c741c"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 10.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 37,
+       "display": "37"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data10.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 37,
+       "display": "37"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 29,
+       "display": "29"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 8,
+       "display": "8"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      15,
+      20,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      26,
+      31,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000011110111111110011101111111111111001111111111111100111100111110001101100111111100011001110001001101"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 10,
+   "reconstruction": "shape",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-lag-10",
+   "number": 260,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Lag10/project.ini",
+   "title": "Этап 10 · реконструкция времени передачи",
+   "variant": "Те же длины и числа синапсов. Стимулы учитывают дополнительный такт на сегмент, округление задержек до четырёх знаков и окно 1333 такта. Сопоставление проверяет достаточность гипотезы для повторения решений. Это реконструкция входов, а не оригинальная программа.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "c5bd384cef0eded64a32f9cc0be8c5a4cadc6c2f2c7c6b75134b126befa083b5",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "492e0842efe68efabcb82703a62f954e19ae8641599a5390fce7fc8e85b646ac",
+    "Parameters_00.xml": "fcee97758629b9b730240a35dae8b3b7ed4d44f0496fc1043c826256f1a05871",
+    "patterns.json": "f5b8841f6f4ba50005dee8b79a7b643385b95a2dcf8510532c402e53bb9ecde6",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "f5cbde78b35115a9267ddfa10302820382be43176785efbd29cd29e10f80399f"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 10.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 37,
+       "display": "37"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data10.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 37,
+       "display": "37"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 29,
+       "display": "29"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 8,
+       "display": "8"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      15,
+      20,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      26,
+      31,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000011110111111110011101111111111111001111111111111100111100111110001101100111111100011001110001001101"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 10,
+   "reconstruction": "timing",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-stage-11",
+   "number": 261,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Stage11/project.ini",
+   "title": "Структура после этапа 11 · распознавание",
+   "variant": "Длины и числа синапсов взяты из авторского протокола. Современная модель начинает с нулевого времени. Сопоставление с 150 ответами Ерёменко показывает, достаточно ли размеров структуры для повторения результата.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "6d159c091b6d4c0c7f5345d303bb04f194bbff076af4f66ce6e056d05e154e75",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "ee7dde8cb4d8f0af2c40641b0dd79eb65b224123ebd5a8852bca958e504a4a40",
+    "Parameters_00.xml": "5b1b2c67b5e123a4697d482fd37c236b489567679465e2cdcfb38319b11778b4",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "85e2bc52bf9ed73352b87f2e7c6ffa9d6d24c49bc9620db3949c5d3a8e15fca8"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 11.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 43,
+       "display": "43"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data11.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 43,
+       "display": "43"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 29,
+       "display": "29"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 14,
+       "display": "14"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      16,
+      21,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      27,
+      32,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000001110101111110011101110001111111000111111111111101111000111110001001100111111000111001110011001101"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 11,
+   "reconstruction": "shape",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-lag-11",
+   "number": 262,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Lag11/project.ini",
+   "title": "Этап 11 · реконструкция времени передачи",
+   "variant": "Те же длины и числа синапсов. Стимулы учитывают дополнительный такт на сегмент, округление задержек до четырёх знаков и окно 1333 такта. Сопоставление проверяет достаточность гипотезы для повторения решений. Это реконструкция входов, а не оригинальная программа.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "2c0f1f8017a03e088a877127b6a2ca37a3335a1aef99bbed3aac5274188034b0",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "ee7dde8cb4d8f0af2c40641b0dd79eb65b224123ebd5a8852bca958e504a4a40",
+    "Parameters_00.xml": "5b1b2c67b5e123a4697d482fd37c236b489567679465e2cdcfb38319b11778b4",
+    "patterns.json": "7d208ae62e8de4a0840888bc36c4b747fa2e08f0f6cf7af0013e5d0a1d8a2c52",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "247e4598b0ecc073e43596c4727aa6cfe0bb22b3c3526e7a556a2cb7d8f38220"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 11.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 43,
+       "display": "43"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data11.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 43,
+       "display": "43"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 29,
+       "display": "29"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 14,
+       "display": "14"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      16,
+      21,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      27,
+      32,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000001110101111110011101110001111111000111111111111101111000111110001001100111111000111001110011001101"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 11,
+   "reconstruction": "timing",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-stage-12",
+   "number": 263,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Stage12/project.ini",
+   "title": "Структура после этапа 12 · распознавание",
+   "variant": "Длины и числа синапсов взяты из авторского протокола. Современная модель начинает с нулевого времени. Сопоставление с 150 ответами Ерёменко показывает, достаточно ли размеров структуры для повторения результата.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "6d159c091b6d4c0c7f5345d303bb04f194bbff076af4f66ce6e056d05e154e75",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "ecef86da43da30218fa1dded94d7081bde2da89692418928244e8b44a731255b",
+    "Parameters_00.xml": "e14a8852eae37e83cfefc13ef9670bc7115cda2b39f0e815136e49c27198ead4",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "dbbf6e55da37863ef49f540bd2bfbc8b29d7761bac58b09960d618585254c0e8"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 12.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 49,
+       "display": "49"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data12.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 49,
+       "display": "49"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 27,
+       "display": "27"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 22,
+       "display": "22"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      17,
+      22,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      28,
+      33,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000001010101101110011100100001111111000101101110101101111000101110001001100110111000111001110011001101"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 12,
+   "reconstruction": "shape",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-lag-12",
+   "number": 264,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Lag12/project.ini",
+   "title": "Этап 12 · реконструкция времени передачи",
+   "variant": "Те же длины и числа синапсов. Стимулы учитывают дополнительный такт на сегмент, округление задержек до четырёх знаков и окно 1333 такта. Сопоставление проверяет достаточность гипотезы для повторения решений. Это реконструкция входов, а не оригинальная программа.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "13be9d2eb0c2359154cc5bca1751d60a395829bcb4ea5cd8097180bf981d3edb",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "ecef86da43da30218fa1dded94d7081bde2da89692418928244e8b44a731255b",
+    "Parameters_00.xml": "e14a8852eae37e83cfefc13ef9670bc7115cda2b39f0e815136e49c27198ead4",
+    "patterns.json": "2428969000c6d0005060c0f797f4bf3e0d716fede70462817aac8328bdac6bed",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "1762411ecb2b4f5f86cab7b920d6f08171169a81440bbc1d76455a189d9f69bc"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 12.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 49,
+       "display": "49"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data12.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 49,
+       "display": "49"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 27,
+       "display": "27"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 22,
+       "display": "22"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      17,
+      22,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      28,
+      33,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000001010101101110011100100001111111000101101110101101111000101110001001100110111000111001110011001101"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 12,
+   "reconstruction": "timing",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-stage-13",
+   "number": 265,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Stage13/project.ini",
+   "title": "Структура после этапа 13 · распознавание",
+   "variant": "Длины и числа синапсов взяты из авторского протокола. Современная модель начинает с нулевого времени. Сопоставление с 150 ответами Ерёменко показывает, достаточно ли размеров структуры для повторения результата.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "6d159c091b6d4c0c7f5345d303bb04f194bbff076af4f66ce6e056d05e154e75",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "968bb7979e2c76d549e4df7190f606fa25ee75c692428b57d03a752545205a6c",
+    "Parameters_00.xml": "28c57300248ea111433f7285fc343cf979d59c0be6bc1db548161152c575fc01",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "ca67637c7b3587755f8f60f72b4f408400fa3169351afb168ef52a8fb27f9567"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 13.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 50,
+       "display": "50"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data13.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 50,
+       "display": "50"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 27,
+       "display": "27"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 23,
+       "display": "23"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      18,
+      21,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      29,
+      32,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000001010101101110110100100000111111100001101110101101111000011110001001100110111000111001110011001101"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 13,
+   "reconstruction": "shape",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-lag-13",
+   "number": 266,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Lag13/project.ini",
+   "title": "Этап 13 · реконструкция времени передачи",
+   "variant": "Те же длины и числа синапсов. Стимулы учитывают дополнительный такт на сегмент, округление задержек до четырёх знаков и окно 1333 такта. Сопоставление проверяет достаточность гипотезы для повторения решений. Это реконструкция входов, а не оригинальная программа.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "6b2b1780cc6e623535b4d871d6a03692597a73432527409c2bcec77f09d4753a",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "968bb7979e2c76d549e4df7190f606fa25ee75c692428b57d03a752545205a6c",
+    "Parameters_00.xml": "28c57300248ea111433f7285fc343cf979d59c0be6bc1db548161152c575fc01",
+    "patterns.json": "ec48089474f9b197a758791d95220d9dd8052c0f21749dee825b489f18ab85f6",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "eb3ca96ef370f33046b033ec8e378311a9b4bebf389827252cb630843006f9b1"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 13.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 50,
+       "display": "50"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data13.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 50,
+       "display": "50"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 27,
+       "display": "27"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 23,
+       "display": "23"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      18,
+      21,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      29,
+      32,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000001010101101110110100100000111111100001101110101101111000011110001001100110111000111001110011001101"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 13,
+   "reconstruction": "timing",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-stage-14",
+   "number": 267,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Stage14/project.ini",
+   "title": "Структура после этапа 14 · распознавание",
+   "variant": "Длины и числа синапсов взяты из авторского протокола. Современная модель начинает с нулевого времени. Сопоставление с 150 ответами Ерёменко показывает, достаточно ли размеров структуры для повторения результата.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "6d159c091b6d4c0c7f5345d303bb04f194bbff076af4f66ce6e056d05e154e75",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "269703a39e25d8d771324db715589f2c66f495409faa0e599c5f93c51320258f",
+    "Parameters_00.xml": "28532cba465c0cbefd9aae1c63bdf40ae2348412f6f1e9dccbe8bc79cd0d6e46",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "815dd5e9e436f41d98a171cf833703d52eab6edeb79335ebc7972479f4343710"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 14.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 43,
+       "display": "43"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data14.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 43,
+       "display": "43"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 28,
+       "display": "28"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 15,
+       "display": "15"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      17,
+      21,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      28,
+      32,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000001110101111110111101110001111111000111111110101101111000111110001001100110111000111001110011001101"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 14,
+   "reconstruction": "shape",
+   "actionTitle": "По этапам"
+  },
+  {
+   "name": "replay-lag-14",
+   "number": 268,
+   "model": "NNeuronLearner",
+   "subject": "Subject",
+   "path": "StructuralTraining/Catalog/Profiles/Lag14/project.ini",
+   "title": "Этап 14 · реконструкция времени передачи",
+   "variant": "Те же длины и числа синапсов. Стимулы учитывают дополнительный такт на сегмент, округление задержек до четырёх знаков и окно 1333 такта. Сопоставление проверяет достаточность гипотезы для повторения решений. Это реконструкция входов, а не оригинальная программа.",
+   "topics": [
+    "snapshots"
+   ],
+   "action": "epochs",
+   "files": {
+    "input_data.txt": "c7e75fd13990f035c589290c208cf98410d4b99e1779b08704bd504fbd10655e",
+    "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+    "Model_00.xml": "269703a39e25d8d771324db715589f2c66f495409faa0e599c5f93c51320258f",
+    "Parameters_00.xml": "28532cba465c0cbefd9aae1c63bdf40ae2348412f6f1e9dccbe8bc79cd0d6e46",
+    "patterns.json": "1c1db3e06c9f2bc1317438b5473ffa0898f0dbd1607822b89abdc3660e5f563a",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "16149af5c94f71aa4b65b865c0f0d0a818c5d88b0d599be28dcf4f3544105481"
+   },
+   "references": [
+    {
+     "kind": "paper",
+     "source": "Ерёменко и др., 2022 · таблица 1",
+     "note": "Этап 14.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 43,
+       "display": "43"
+      }
+     ]
+    },
+    {
+     "kind": "control",
+     "source": "Архив Ерёменко · output_data14.txt",
+     "note": "Индивидуальные решения авторов.",
+     "values": [
+      {
+       "key": "errors",
+       "label": "Ошибки",
+       "value": 43,
+       "display": "43"
+      },
+      {
+       "key": "fp",
+       "label": "Ложные срабатывания",
+       "value": 28,
+       "display": "28"
+      },
+      {
+       "key": "fn",
+       "label": "Пропуски",
+       "value": 15,
+       "display": "15"
+      }
+     ]
+    }
+   ],
+   "recorded": [
+    {
+     "D": [
+      17,
+      21,
+      13,
+      14,
+      1
+     ],
+     "S": [
+      28,
+      32,
+      24,
+      25,
+      1
+     ],
+     "bits": "000000000000000000000000000000000000000000000000000001110101111110111101110001111111000111111110101101111000111110001001100110111000111001110011001101"
+    }
+   ],
+   "protocol": 1,
+   "limit": 101,
+   "stages": 1,
+   "target": "51",
+   "sourceStage": 14,
+   "reconstruction": "timing",
+   "actionTitle": "По этапам"
   }
  ],
  "bibliography": "https://neuromodeler.ru/index.php?Itemid=677&id=44&lang=ru&option=com_content&view=article",
