@@ -1,8 +1,92 @@
 <ClassDescription>
 	<ClassName>NNeuronTimeLearnerBranch</ClassName>
 	<Header>NNeuronTimeLearnerBranch</Header>
-	<Description>Branch: общий кабель, активная точка подключения выбирается mute при сохранении штатной пачки. ControllerVersion=1 сохраняет legacy-фазы; версия 2 использует общий measured bounded controller и свежую проверку всех входов. CapturedPerInput, reference N−1; качество распознавания оценивается отдельно от окончания обучения.</Description>
+	<Description>Branch: общий кабель, активная точка подключения выбирается mute при сохранении штатной пачки. ControllerVersion=1 сохраняет legacy-фазы; версия 2 использует общий measured bounded controller и свежую проверку всех входов. CapturedPerInput, reference N−1; качество распознавания оценивается отдельно от окончания обучения. При PacketMode = 1 компонент самостоятельно выполняет обучение и калибровку по запросу IsNeedToTrain.</Description>
 	<Properties>
+		<PacketMode>
+			<Header>Обучение на четырёх импульсах</Header>
+			<Description>При значении 1 компонент использует внутреннюю модель с ёмкостью 25 пФ и частотой 20 кГц. Задайте режим до начала расчёта. При значении 0 действует ControllerVersion.</Description>
+			<Type>| ptPubParameter |</Type>
+			<PropertyType>257</PropertyType>
+		</PacketMode>
+		<PacketTarget>
+			<Header>Целевая пачка</Header>
+			<Description>Массив тактов начала четырёх импульсов, например [20,97,302,520]. Минимальный интервал составляет 40 тактов.</Description>
+			<Type>| ptPubParameter |</Type>
+			<PropertyType>257</PropertyType>
+		</PacketTarget>
+		<PacketCalibration>
+			<Header>Калибровочные пачки</Header>
+			<Description>Массив из 16 различных отрицательных пачек. Цель компонент добавляет самостоятельно.</Description>
+			<Type>| ptPubParameter |</Type>
+			<PropertyType>257</PropertyType>
+		</PacketCalibration>
+		<PacketInputs>
+			<Header>Пачки для распознавания</Header>
+			<Description>Массив пачек в порядке предъявления после калибровки. Пустой массив оставляет компонент в режиме ожидания.</Description>
+			<Type>| ptPubParameter |</Type>
+			<PropertyType>257</PropertyType>
+		</PacketInputs>
+		<PacketModel>
+			<Header>Сохранённая модель</Header>
+			<Description>Параметры структуры, порог, границы калибровки и контрольная сумма. При IsNeedToTrain = 0 компонент восстанавливает модель.</Description>
+			<Type>| ptPubParameter |</Type>
+			<PropertyType>257</PropertyType>
+		</PacketModel>
+		<PacketPhase>
+			<Header>Этап расчёта</Header>
+			<Description>Служебное поле. Measure — измерение потенциала, Confirm и Repeat — две проверки, Recognize — распознавание, Done — завершение, Failed — ошибка.</Description>
+			<Type>| ptPubParameter |</Type>
+			<PropertyType>257</PropertyType>
+		</PacketPhase>
+		<PacketError>
+			<Header>Причина остановки</Header>
+			<Description>Код ошибки при PacketPhase = Failed.</Description>
+			<Type>| ptPubParameter |</Type>
+			<PropertyType>257</PropertyType>
+		</PacketError>
+		<PacketResponses>
+			<Header>Ответы нейрона</Header>
+			<Description>Для каждой проверочной пачки приводятся такты начала выходных импульсов. Пустой список означает отсутствие ответа.</Description>
+			<Type>| ptPubParameter |</Type>
+			<PropertyType>257</PropertyType>
+		</PacketResponses>
+		<PacketWindows>
+			<Header>Число завершённых предъявлений</Header>
+			<Description>Включает калибровку и распознавание. При восстановлении отсчёт начинается с нуля.</Description>
+			<Type>| ptPubParameter |</Type>
+			<PropertyType>257</PropertyType>
+		</PacketWindows>
+		<PacketSpikes>
+			<Header>Число выходных импульсов</Header>
+			<Description>Учитываются только ответы на проверочные пачки.</Description>
+			<Type>| ptPubParameter |</Type>
+			<PropertyType>257</PropertyType>
+		</PacketSpikes>
+		<PacketThreshold>
+			<Header>Порог срабатывания</Header>
+			<Description>Середина интервала между верхней границей нежелательных ответов и поздним максимумом цели.</Description>
+			<Type>| ptPubState |</Type>
+			<PropertyType>258</PropertyType>
+		</PacketThreshold>
+		<PacketPotential>
+			<Header>Потенциал пороговой зоны</Header>
+			<Description>Текущий потенциал принимающего нейрона.</Description>
+			<Type>| ptPubState |</Type>
+			<PropertyType>258</PropertyType>
+		</PacketPotential>
+		<PacketStimulus>
+			<Header>Входной импульс</Header>
+			<Description>Сигнал генератора текущей пачки.</Description>
+			<Type>| ptPubState |</Type>
+			<PropertyType>258</PropertyType>
+		</PacketStimulus>
+		<PacketCalibrated>
+			<Header>Калибровка завершена</Header>
+			<Description>Две проверки пройдены либо восстановлена модель с сохранённым порогом. При отказе значение равно нулю.</Description>
+			<Type>| ptPubState |</Type>
+			<PropertyType>258</PropertyType>
+		</PacketCalibrated>
 		<ControllerVersion>
 			<Header>Версия контроллера</Header>
 			<Description>1 — legacy-контроллер, default при отсутствии свойства; 2 — configured native service из ControllerConfiguration. Штатный setter принимает только 1/2; это не гарантия проверки присваиваний в обход setter. Номер контроллера не равен schema_version JSON.</Description>

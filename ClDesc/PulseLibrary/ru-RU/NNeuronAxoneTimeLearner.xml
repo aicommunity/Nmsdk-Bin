@@ -1,8 +1,104 @@
 <ClassDescription>
   <ClassName>NNeuronAxoneTimeLearner</ClassName>
   <Header>Аксонный тренер временных паттернов</Header>
-  <Description>Контроллер над принадлежащими сети обычным генератором, аксонным деревом и принимающим нейроном. ControllerVersion=1: диагностика терминальных фронтов; 2: управляемый поиск задержек и нормализации со свежей общей проверкой; 3: локальные поправки частных задержек по реальным терминальным событиям и доставленной обратной связи, с отдельной свежей проверкой. Версия 2 прошла инженерную проверку M=2; версия 3 подготовлена и ожидает серверной приёмки. TerminalAlignmentVerified относится к диагностике версии 1 и не означает IsTrained. Предъявления и сбросы выполняет внешний координатор корневой модели.</Description>
+  <Description>Контроллер над принадлежащими сети обычным генератором, аксонным деревом и принимающим нейроном. ControllerVersion=1: диагностика терминальных фронтов; 2: управляемый поиск задержек и нормализации со свежей общей проверкой; 3: локальные поправки частных задержек по реальным терминальным событиям и доставленной обратной связи, с отдельной свежей проверкой. Версия 2 прошла инженерную проверку M=2; версия 3 подготовлена и ожидает серверной приёмки. TerminalAlignmentVerified относится к диагностике версии 1 и не означает IsTrained. Предъявления и сбросы выполняет внешний координатор корневой модели. При PacketMode = 1 компонент самостоятельно выполняет обучение и калибровку по запросу IsNeedToTrain.</Description>
   <Properties>
+    <PacketMode>
+      <Header>Обучение на четырёх импульсах</Header>
+      <Description>При значении 1 компонент использует внутреннюю модель с ёмкостью 25 пФ и частотой 20 кГц. Задайте режим до начала расчёта. При значении 0 действует ControllerVersion.</Description>
+      <Type>| ptPubParameter |</Type>
+      <PropertyType>257</PropertyType>
+    </PacketMode>
+    <PacketTarget>
+      <Header>Целевая пачка</Header>
+      <Description>Массив тактов начала четырёх импульсов, например [20,97,302,520]. Минимальный интервал составляет 40 тактов.</Description>
+      <Type>| ptPubParameter |</Type>
+      <PropertyType>257</PropertyType>
+    </PacketTarget>
+    <PacketCalibration>
+      <Header>Калибровочные пачки</Header>
+      <Description>Массив из 16 различных отрицательных пачек. Цель компонент добавляет самостоятельно.</Description>
+      <Type>| ptPubParameter |</Type>
+      <PropertyType>257</PropertyType>
+    </PacketCalibration>
+    <PacketInputs>
+      <Header>Пачки для распознавания</Header>
+      <Description>Массив пачек в порядке предъявления после калибровки. Пустой массив оставляет компонент в режиме ожидания.</Description>
+      <Type>| ptPubParameter |</Type>
+      <PropertyType>257</PropertyType>
+    </PacketInputs>
+    <PacketModel>
+      <Header>Сохранённая модель</Header>
+      <Description>Параметры структуры, порог, границы калибровки и контрольная сумма. При IsNeedToTrain = 0 компонент восстанавливает модель.</Description>
+      <Type>| ptPubParameter |</Type>
+      <PropertyType>257</PropertyType>
+    </PacketModel>
+    <PacketPhase>
+      <Header>Этап расчёта</Header>
+      <Description>Служебное поле. Measure — измерение потенциала, Confirm и Repeat — две проверки, Recognize — распознавание, Done — завершение, Failed — ошибка.</Description>
+      <Type>| ptPubParameter |</Type>
+      <PropertyType>257</PropertyType>
+    </PacketPhase>
+    <PacketError>
+      <Header>Причина остановки</Header>
+      <Description>Код ошибки при PacketPhase = Failed.</Description>
+      <Type>| ptPubParameter |</Type>
+      <PropertyType>257</PropertyType>
+    </PacketError>
+    <PacketResponses>
+      <Header>Ответы нейрона</Header>
+      <Description>Для каждой проверочной пачки приводятся такты начала выходных импульсов. Пустой список означает отсутствие ответа.</Description>
+      <Type>| ptPubParameter |</Type>
+      <PropertyType>257</PropertyType>
+    </PacketResponses>
+    <PacketWindows>
+      <Header>Число завершённых предъявлений</Header>
+      <Description>Включает калибровку и распознавание. При восстановлении отсчёт начинается с нуля.</Description>
+      <Type>| ptPubParameter |</Type>
+      <PropertyType>257</PropertyType>
+    </PacketWindows>
+    <PacketSpikes>
+      <Header>Число выходных импульсов</Header>
+      <Description>Учитываются только ответы на проверочные пачки.</Description>
+      <Type>| ptPubParameter |</Type>
+      <PropertyType>257</PropertyType>
+    </PacketSpikes>
+    <PacketThreshold>
+      <Header>Порог срабатывания</Header>
+      <Description>Середина интервала между верхней границей нежелательных ответов и поздним максимумом цели.</Description>
+      <Type>| ptPubState |</Type>
+      <PropertyType>258</PropertyType>
+    </PacketThreshold>
+    <PacketPotential>
+      <Header>Потенциал пороговой зоны</Header>
+      <Description>Текущий потенциал принимающего нейрона.</Description>
+      <Type>| ptPubState |</Type>
+      <PropertyType>258</PropertyType>
+    </PacketPotential>
+    <PacketStimulus>
+      <Header>Входной импульс</Header>
+      <Description>Сигнал генератора текущей пачки.</Description>
+      <Type>| ptPubState |</Type>
+      <PropertyType>258</PropertyType>
+    </PacketStimulus>
+    <PacketCalibrated>
+      <Header>Калибровка завершена</Header>
+      <Description>Две проверки пройдены либо восстановлена модель с сохранённым порогом. При отказе значение равно нулю.</Description>
+      <Type>| ptPubState |</Type>
+      <PropertyType>258</PropertyType>
+    </PacketCalibrated>
+    <IsNeedToTrain>
+      <Header>Запрос обучения</Header>
+      <Description>В режиме PacketMode установите 1 для подбора структуры и порога. После калибровки или отказа проверьте PacketPhase.</Description>
+      <Type>| ptPubParameter |</Type>
+      <PropertyType>257</PropertyType>
+    </IsNeedToTrain>
+    <Output>
+      <Header>Выход нейрона</Header>
+      <Description>Импульсы принимающего нейрона при распознавании. Во время калибровки на выходе ноль.</Description>
+      <Type>| ptPubOutput | | ptPubState |</Type>
+      <PropertyType>274</PropertyType>
+    </Output>
     <PathBindings>
       <Header>Терминальные пути и принимающие банки</Header>
       <Description>Строгий JSON schema_version=1, paths: port, membrane, internode. Каждый путь использует отдельную концевую NAxoneChainAndDelay и отдельную мембрану получателя. Общий ствол не изменяется. Посторонний потребитель терминала или другой владелец интернода запрещает изменение.</Description>
