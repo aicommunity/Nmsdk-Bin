@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Patterns and precise spike editing</title>
+<style>body{margin:18px} h1{font-size:18pt} h2{font-size:13pt;margin-top:18px} p,li{line-height:132%} a{color:#448bd4} li{margin-bottom:5px}</style></head><body>
+<p><a href="index.html">NeuroModeler</a> &nbsp; / &nbsp; <a href="training.html">Structural training</a></p>
+<h1>Patterns and precise spike editing</h1>
+<p>Each row is a vector of spike delays for one pattern. ID identifies the row, class gives its expected response and role distinguishes target and distractor. Split assigns training, threshold calibration or independent testing. The last input, Cal., is the timing reference within every pattern.</p>
+<p><a href="#spikes">Select a spike and set its delay</a> &nbsp; · &nbsp; <a href="#rows">Table and Data menu</a> &nbsp; · &nbsp; <a href="#encoding">Import, encoding and export</a></p>
+<h2><a name="spikes"></a>Select a spike and set its delay</h2>
+<p>Select rows. Click a tick to select one spike. If ticks overlap choose the ID from the list. The controls below the plot select ID, input, delay and Apply. They also work with the keyboard. For example, switch to ms, type 12.375 and press Enter. Esc cancels. Drag a tick for coarse changes.</p>
+<p><a href="training/spikes.png"><img src="training/spikes.png" width="640" height="360" alt="Select a spike and set its delay"><br>View full size</a></p>
+<p>Switching ms, seconds and ticks changes the representation. The diagram uses ms. Edit opens every delay in the row with an estimated tick. Generator start, step and profile affect actual presentation. After a check use F2 in Input pulses to inspect the first active sample. Confirm before clearing the source features of a manually edited encoded row.</p>
+<h2><a name="rows"></a>Table and Data menu</h2>
+<p>+ adds a row. Duplicate makes a copy with a new ID. Mean pattern averages delays across selected rows. Jitter takes a radius in ms and seed. Up and Down change row order. Sequential training follows table order. Number of inputs affects every row and preserves the last input. Reducing the count removes extra delays.</p>
+<p>Assign changes the role or split for selected rows. Ctrl+C copies, Ctrl+V pastes rows, Delete removes them and Ctrl+Z undoes a dataset edit. In text fields shortcuts apply to the text. Load Iris · 150 opens the full dataset. Prepared splits may have fewer rows after deduplication.</p>
+<h2><a name="encoding"></a>Import, encoding and export</h2>
+<p>Open patterns loads delays from JSON, CSV or TSV. With no header all columns are delays. A header can be id,class,role,split,t1_ms,t2_ms,t3_ms. Use target or distractor and train, calibration or test. Use tabs or semicolons with decimal commas.</p>
+<p>Import features takes raw values. In Feature encoding review each minimum, maximum and the two corresponding delays. Fit ranges on training data. Stratified split accounts for role and class. Keep duplicate vectors in one split. If testing is blocked, inspect duplicates and row assignments. Save dataset as JSON to retain precision and the encoding profile, or use a table to exchange delays.</p>
+<p>Swap the min and max times for reverse encoding. Constant features use the midpoint. Clamping maps outliers to the nearest training bound. Set the calibration spike time and inspect the first row preview.</p>
+<hr><p><a href="training.html">Structural training</a></p>
+</body></html>
