@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Model parameters</title>
-<style>body{margin:18px} h1{font-size:18pt} h2{font-size:13pt;margin-top:18px} p,li{line-height:132%} a{color:#448bd4} li{margin-bottom:5px}</style></head><body>
+<link rel="stylesheet" href="../styles/help.css"></head><body>
 <p><a href="index.html">NeuroModeler</a> &nbsp; / &nbsp; <a href="training.html">Structural training</a></p>
 <h1>Model parameters</h1>
 <p>Use the units printed beside each field. Internal simulation units may differ. Save the changed configuration separately. Availability depends on model, starting graph and run state.</p>
 <p><a href="#initialStructure">Initial structure</a> &nbsp; · &nbsp; <a href="#HistoricalCompatibility">Learner computation order</a> &nbsp; · &nbsp; <a href="#MaxDendriteLength">Segment limit</a> &nbsp; · &nbsp; <a href="#trainer">Trainer, mode 6</a> &nbsp; · &nbsp; <a href="#AmplitudeNormalizationTolerance">Tolerance, V</a> &nbsp; · &nbsp; <a href="#MaxNormalizationSynapses">Synapse cap</a> &nbsp; · &nbsp; <a href="#network">Network</a> &nbsp; · &nbsp; <a href="#OrThreshold">OR threshold, V</a> &nbsp; · &nbsp; <a href="#TimeStep">Channel step, ms</a> &nbsp; · &nbsp; <a href="#SpikesFrequency">Presentation rate, Hz</a> &nbsp; · &nbsp; <a href="#Delay">Start delay, ms</a> &nbsp; · &nbsp; <a href="#Limit">Training limit, s</a> &nbsp; · &nbsp; <a href="#Window">Test window, ms</a> &nbsp; · &nbsp; <a href="#TrainingLTZThreshold">Training threshold, V</a> &nbsp; · &nbsp; <a href="#FixedLTZThreshold">Recognition threshold, V</a> &nbsp; · &nbsp; <a href="#PulseLength">Pulse length, ms</a> &nbsp; · &nbsp; <a href="#Amplitude">Pulse amplitude, V</a> &nbsp; · &nbsp; <a href="#Resistance">First synapse, MΩ</a> &nbsp; · &nbsp; <a href="#SynapseResistanceStep">Added synapses, MΩ</a> &nbsp; · &nbsp; <a href="#Weight">Synaptic weight</a> &nbsp; · &nbsp; <a href="#MembraneResistance">Membrane, MΩ</a> &nbsp; · &nbsp; <a href="#Capacity">Capacitance, nF</a></p>
 <h2><a name="initialStructure"></a>Initial structure</h2>
 <p>Unit starts from scratch. In the manual Learner table set D and S for every branch including calibration. The analytical preset computes segment parameters. Existing graph retains configured segments and synapses. Use Check to measure a prepared graph without training.</p>
-<p><a href="training/initialStructure.png"><img src="training/initialStructure.png" width="640" height="360" alt="Initial structure"><br>View full size</a></p>
+<p><a href="training/initialStructure.png"><img src="training/initialStructure.png" alt="Initial structure"><br>Open and zoom</a></p>
 <h2><a name="HistoricalCompatibility"></a>Learner computation order</h2>
 <p>Current goes from inputs to soma with original delays. Somas first visits somas and then branches towards the inputs. The 2022 reconstruction also rounds delays to 0.1 ms and the period down to whole steps. To switch profiles during historical studies open the corresponding variant in Comparison.</p>
 <h2><a name="MaxDendriteLength"></a>Segment limit</h2>
