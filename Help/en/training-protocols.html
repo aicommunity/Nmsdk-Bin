@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Training protocols</title>
+<link rel="stylesheet" href="../styles/help.css"></head><body>
+<p><a href="index.html">NeuroModeler</a> &nbsp; / &nbsp; <a href="training.html">Structural training</a></p>
+<h1>Training protocols</h1>
+<p>The selector at the top right controls the operation sequence. The profile in Parameters controls segment update order and delay precision. These are independent. Changing conditions is disabled during a run.</p>
+<p><a href="#single">One pattern</a> &nbsp; · &nbsp; <a href="#independent">Independent runs</a> &nbsp; · &nbsp; <a href="#preset">Preset only</a> &nbsp; · &nbsp; <a href="#compare">Compare three modes</a> &nbsp; · &nbsp; <a href="#second">Second pattern • 1 + 4</a> &nbsp; · &nbsp; <a href="#incremental">Incremental training</a> &nbsp; · &nbsp; <a href="#network">All prototypes</a> &nbsp; · &nbsp; <a href="#native">Historical protocol</a> &nbsp; · &nbsp; <a href="#frozen">Frozen structure</a> &nbsp; · &nbsp; <a href="#pca">PCA replay</a></p>
+<h2><a name="single"></a>One pattern</h2>
+<p>Select one target training row. Training starts from the chosen initial structure. A control presentation then checks the response at the recognition threshold. Compare peak times and firing.</p>
+<h2><a name="independent"></a>Independent runs</h2>
+<p>Select several target training rows. Each produces a separate result. An existing-structure start is replaced by a unit start in this mode. Compare lengths, synapse counts and time in Experiments. Available for Learner and Trainer.</p>
+<h2><a name="preset"></a>Preset only</h2>
+<p>Learner estimates the graph for one pattern and tests it. Structural training takes zero iterations. Testing still takes model time. Check synchrony, amplitudes and the output spike.</p>
+<h2><a name="compare"></a>Compare three modes</h2>
+<p>For one pattern A trains from a unit graph, B uses only the preset and C trains from the preset. Each variant is checked. Compare conditions, final errors and effective iterations before judging speedup. The preset may modify membrane parameters.</p>
+<h2><a name="second"></a>Second pattern • 1 + 4</h2>
+<p>Select exactly two target training rows in the intended table order. Learner trains on the first, then continues with the learned graph. It presents the second five times. Compare the first response before and after continuation and the new response in Recognition. Loss of the first response after acquisition of the second indicates forgetting.</p>
+<p>For an interactive example, create a Learner, load Iris from Data and check the splits. Assign rows 51 and 61 to the target training split. Select both using Ctrl. Table order determines presentation order. Inspect the three responses under Recognition after training. Use the corresponding catalog configuration for the 14-stage reproduction.</p>
+<h2><a name="incremental"></a>Incremental training</h2>
+<p>Select two rows as above. Learner uses its incremental transition to the next pattern. Compare retention with 1 + 4 using identical data and thresholds. The protocol is designed for a pair of patterns.</p>
+<h2><a name="network"></a>All prototypes</h2>
+<p>All target rows in the training split are used. Highlighting one row does not restrict network training. For partial NClassifier retraining use the Structure tree.</p>
+<h2><a name="native"></a>Historical protocol</h2>
+<p>The protocol reads the selected configuration files. Initial training depends on the variant. Stage runs through 150 checks and One response stops at the next check. Use a managed protocol to change conditions. See Historical replay for the step-by-step workflow.</p>
+<h2><a name="frozen"></a>Frozen structure</h2>
+<p>Select test rows and click Check for a saved graph. Compare the responses with archived values. The original stage number can exceed the number of local checks.</p>
+<h2><a name="pca"></a>PCA replay</h2>
+<p>Open PCAReplay and use Run console in Comparison. This checks recorded responses of a prepared network. Creating or training a new PCA transform is unavailable in this form.</p>
+<hr><p><a href="training.html">Structural training</a></p>
+</body></html>
