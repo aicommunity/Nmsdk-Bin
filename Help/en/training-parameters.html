@@ -4,7 +4,7 @@
 <p><a href="index.html">NeuroModeler</a> &nbsp; / &nbsp; <a href="training.html">Structural training</a></p>
 <h1>Model parameters</h1>
 <p>Use the units printed beside each field. Internal simulation units may differ. Save the changed configuration separately. Availability depends on model, starting graph and run state.</p>
-<p><a href="#initialStructure">Initial structure</a> &nbsp; · &nbsp; <a href="#HistoricalCompatibility">Learner computation order</a> &nbsp; · &nbsp; <a href="#MaxDendriteLength">Segment limit</a> &nbsp; · &nbsp; <a href="#trainer">Trainer, mode 6</a> &nbsp; · &nbsp; <a href="#AmplitudeNormalizationTolerance">Tolerance, V</a> &nbsp; · &nbsp; <a href="#MaxNormalizationSynapses">Synapse cap</a> &nbsp; · &nbsp; <a href="#network">Network</a> &nbsp; · &nbsp; <a href="#OrThreshold">OR threshold, V</a> &nbsp; · &nbsp; <a href="#TimeStep">Channel step, ms</a> &nbsp; · &nbsp; <a href="#SpikesFrequency">Presentation rate, Hz</a> &nbsp; · &nbsp; <a href="#Delay">Start delay, ms</a> &nbsp; · &nbsp; <a href="#Limit">Training limit, s</a> &nbsp; · &nbsp; <a href="#Window">Test window, ms</a> &nbsp; · &nbsp; <a href="#TrainingLTZThreshold">Training threshold, V</a> &nbsp; · &nbsp; <a href="#FixedLTZThreshold">Recognition threshold, V</a> &nbsp; · &nbsp; <a href="#PulseLength">Pulse length, ms</a> &nbsp; · &nbsp; <a href="#Amplitude">Pulse amplitude, V</a> &nbsp; · &nbsp; <a href="#Resistance">First synapse, MΩ</a> &nbsp; · &nbsp; <a href="#SynapseResistanceStep">Added synapses, MΩ</a> &nbsp; · &nbsp; <a href="#Weight">Synaptic weight</a> &nbsp; · &nbsp; <a href="#MembraneResistance">Membrane, MΩ</a> &nbsp; · &nbsp; <a href="#Capacity">Capacitance, nF</a></p>
+<p><a href="#initialStructure">Initial structure</a> &nbsp; · &nbsp; <a href="#HistoricalCompatibility">Learner computation order</a> &nbsp; · &nbsp; <a href="#MaxDendriteLength">Segment limit</a> &nbsp; · &nbsp; <a href="#trainer">Trainer, mode 6</a> &nbsp; · &nbsp; <a href="#AmplitudeNormalizationTolerance">Tolerance ΔU</a> &nbsp; · &nbsp; <a href="#MaxNormalizationSynapses">Synapse cap</a> &nbsp; · &nbsp; <a href="#network">Network</a> &nbsp; · &nbsp; <a href="#OrThreshold">OR threshold</a> &nbsp; · &nbsp; <a href="#TimeStep">Channel step, ms</a> &nbsp; · &nbsp; <a href="#SpikesFrequency">Presentation rate, Hz</a> &nbsp; · &nbsp; <a href="#Delay">Start delay, ms</a> &nbsp; · &nbsp; <a href="#Limit">Training limit, s</a> &nbsp; · &nbsp; <a href="#Window">Test window, ms</a> &nbsp; · &nbsp; <a href="#TrainingLTZThreshold">Training threshold</a> &nbsp; · &nbsp; <a href="#FixedLTZThreshold">Recognition threshold</a> &nbsp; · &nbsp; <a href="#PulseLength">Pulse length, ms</a> &nbsp; · &nbsp; <a href="#Amplitude">Pulse amplitude</a> &nbsp; · &nbsp; <a href="#Resistance">First synapse, MΩ</a> &nbsp; · &nbsp; <a href="#SynapseResistanceStep">Added synapses, MΩ</a> &nbsp; · &nbsp; <a href="#Weight">Synaptic weight</a> &nbsp; · &nbsp; <a href="#MembraneResistance">Membrane, MΩ</a> &nbsp; · &nbsp; <a href="#Capacity">Capacitance, nF</a></p>
 <h2><a name="initialStructure"></a>Initial structure</h2>
 <p>Unit starts from scratch. In the manual Learner table set D and S for every branch including calibration. The analytical preset computes segment parameters. Existing graph retains configured segments and synapses. Use Check to measure a prepared graph without training.</p>
 <p><a href="training/initialStructure.png"><img src="training/initialStructure.png" alt="Initial structure"><br>Open and zoom</a></p>
@@ -14,13 +14,13 @@
 <p>Upper bound on branch length in segments. Check remaining timing errors when a branch reaches this limit. Repeat with a higher bound and otherwise identical settings.</p>
 <h2><a name="trainer"></a>Trainer, mode 6</h2>
 <p>Select a normalization policy. Legacy keeps historical behavior. Nearest seeks the closest amplitude. Not above target restricts overshoot. Compare residual errors and added synapse count.</p>
-<h2><a name="AmplitudeNormalizationTolerance"></a>Tolerance, V</h2>
-<p>Amplitude tolerance for Trainer normalization. Convert to millivolts before comparing with ΔU.</p>
+<h2><a name="AmplitudeNormalizationTolerance"></a>Tolerance ΔU</h2>
+<p>Amplitude tolerance for Trainer normalization. Compare directly with ΔU.</p>
 <h2><a name="MaxNormalizationSynapses"></a>Synapse cap</h2>
 <p>Integer cap on Trainer normalization. Zero removes the cap. Check quality and duration when the limit is reached.</p>
 <h2><a name="network"></a>Network</h2>
 <p>The prototype backend selects Learner or Trainer. Lateral inhibition affects competition. Retrain all prototypes after changing network layout, backend or synapses.</p>
-<h2><a name="OrThreshold"></a>OR threshold, V</h2>
+<h2><a name="OrThreshold"></a>OR threshold</h2>
 <p>In NClassifier an OR neuron combines class prototypes. Its threshold affects the class output even with unchanged prototype responses.</p>
 <h2><a name="TimeStep"></a>Channel step, ms</h2>
 <p>Time between ticks. A smaller value refines the grid and increases computation. Compare it with the shortest pulse duration.</p>
@@ -32,13 +32,13 @@
 <p>Maximum training time in model seconds. A low limit may leave an incomplete graph.</p>
 <h2><a name="Window"></a>Test window, ms</h2>
 <p>Observation duration during recognition. A late spike can fall outside this window. Special control runs may have their own duration.</p>
-<h2><a name="TrainingLTZThreshold"></a>Training threshold, V</h2>
+<h2><a name="TrainingLTZThreshold"></a>Training threshold</h2>
 <p>LTZ threshold during training. A high setting allows observation without firing. A threshold beyond the display range has an edge marker.</p>
-<h2><a name="FixedLTZThreshold"></a>Recognition threshold, V</h2>
+<h2><a name="FixedLTZThreshold"></a>Recognition threshold</h2>
 <p>Used for verification. Lowering it can add correct and false responses. Calibrate on a separate split first.</p>
 <h2><a name="PulseLength"></a>Pulse length, ms</h2>
 <p>Input pulse duration. Check short pulses on the actual time grid.</p>
-<h2><a name="Amplitude"></a>Pulse amplitude, V</h2>
+<h2><a name="Amplitude"></a>Pulse amplitude</h2>
 <p>Generator output level. Changing this value changes excitation at the neuron input.</p>
 <h2><a name="Resistance"></a>First synapse, MΩ</h2>
 <p>Resistance of the first synapse. Equal synapses uses it for added synapses too.</p>

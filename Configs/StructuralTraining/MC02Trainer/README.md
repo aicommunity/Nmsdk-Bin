@@ -1,6 +1,6 @@
 # Структурное обучение • MC02Trainer
 
-Модель NClassifier, обучение NNeuronTrainer. Входы 1–4 задают задержки Iris, пятый вход задаёт калибровочный импульс 200 мс. Прототипы archive-1, archive-2, archive-3, archive-4, archive-5, archive-6, archive-7, archive-8, archive-9, archive-10, archive-11, archive-12. Источник задержек — архив Test_3classes_4ex. Время модели идёт с шагом 0,5 мс. Частота 1,5 Гц, задержка начала 100 мс, пороги 100 и 0,0115 В.
+Модель NClassifier, обучение NNeuronTrainer. Входы 1–4 задают задержки Iris, пятый вход задаёт калибровочный импульс 200 мс. Прототипы archive-1, archive-2, archive-3, archive-4, archive-5, archive-6, archive-7, archive-8, archive-9, archive-10, archive-11, archive-12. Источник задержек — архив Test_3classes_4ex. Время модели идёт с шагом 0,5 мс. Частота 1,5 Гц, задержка начала 100 мс, пороги 100 и 0,0115.
 
 ## Проведение опыта
 

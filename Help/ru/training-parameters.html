@@ -4,7 +4,7 @@
 <p><a href="index.html">NeuroModeler</a> &nbsp; / &nbsp; <a href="training.html">Структурное обучение</a></p>
 <h1>Параметры модели</h1>
 <p>Поля используют указанные в подписях единицы. Внутренние единицы расчёта могут отличаться. После изменения условий сохрани конфигурацию отдельно. Неактивное поле определяется моделью, выбранной структурой или состоянием расчёта.</p>
-<p><a href="#initialStructure">Начальная структура</a> &nbsp; · &nbsp; <a href="#HistoricalCompatibility">Порядок расчёта Learner</a> &nbsp; · &nbsp; <a href="#MaxDendriteLength">Максимум сегментов</a> &nbsp; · &nbsp; <a href="#trainer">Trainer, режим 6</a> &nbsp; · &nbsp; <a href="#AmplitudeNormalizationTolerance">Допуск, В</a> &nbsp; · &nbsp; <a href="#MaxNormalizationSynapses">Лимит синапсов</a> &nbsp; · &nbsp; <a href="#network">Сеть</a> &nbsp; · &nbsp; <a href="#OrThreshold">Порог ИЛИ, В</a> &nbsp; · &nbsp; <a href="#TimeStep">Шаг канала, мс</a> &nbsp; · &nbsp; <a href="#SpikesFrequency">Предъявления, Гц</a> &nbsp; · &nbsp; <a href="#Delay">Начало, мс</a> &nbsp; · &nbsp; <a href="#Limit">Лимит обучения, с</a> &nbsp; · &nbsp; <a href="#Window">Окно проверки, мс</a> &nbsp; · &nbsp; <a href="#TrainingLTZThreshold">Порог обучения, В</a> &nbsp; · &nbsp; <a href="#FixedLTZThreshold">Рабочий порог, В</a> &nbsp; · &nbsp; <a href="#PulseLength">Импульс, мс</a> &nbsp; · &nbsp; <a href="#Amplitude">Амплитуда импульса, В</a> &nbsp; · &nbsp; <a href="#Resistance">Первый синапс, МОм</a> &nbsp; · &nbsp; <a href="#SynapseResistanceStep">Добавляемые синапсы, МОм</a> &nbsp; · &nbsp; <a href="#Weight">Вес синапса</a> &nbsp; · &nbsp; <a href="#MembraneResistance">Мембрана, МОм</a> &nbsp; · &nbsp; <a href="#Capacity">Ёмкость, нФ</a></p>
+<p><a href="#initialStructure">Начальная структура</a> &nbsp; · &nbsp; <a href="#HistoricalCompatibility">Порядок расчёта Learner</a> &nbsp; · &nbsp; <a href="#MaxDendriteLength">Максимум сегментов</a> &nbsp; · &nbsp; <a href="#trainer">Trainer, режим 6</a> &nbsp; · &nbsp; <a href="#AmplitudeNormalizationTolerance">Допуск ΔU</a> &nbsp; · &nbsp; <a href="#MaxNormalizationSynapses">Лимит синапсов</a> &nbsp; · &nbsp; <a href="#network">Сеть</a> &nbsp; · &nbsp; <a href="#OrThreshold">Порог ИЛИ</a> &nbsp; · &nbsp; <a href="#TimeStep">Шаг канала, мс</a> &nbsp; · &nbsp; <a href="#SpikesFrequency">Предъявления, Гц</a> &nbsp; · &nbsp; <a href="#Delay">Начало, мс</a> &nbsp; · &nbsp; <a href="#Limit">Лимит обучения, с</a> &nbsp; · &nbsp; <a href="#Window">Окно проверки, мс</a> &nbsp; · &nbsp; <a href="#TrainingLTZThreshold">Порог обучения</a> &nbsp; · &nbsp; <a href="#FixedLTZThreshold">Рабочий порог</a> &nbsp; · &nbsp; <a href="#PulseLength">Импульс, мс</a> &nbsp; · &nbsp; <a href="#Amplitude">Амплитуда импульса</a> &nbsp; · &nbsp; <a href="#Resistance">Первый синапс, МОм</a> &nbsp; · &nbsp; <a href="#SynapseResistanceStep">Добавляемые синапсы, МОм</a> &nbsp; · &nbsp; <a href="#Weight">Вес синапса</a> &nbsp; · &nbsp; <a href="#MembraneResistance">Мембрана, МОм</a> &nbsp; · &nbsp; <a href="#Capacity">Ёмкость, нФ</a></p>
 <h2><a name="initialStructure"></a>Начальная структура</h2>
 <p>Единичная подходит для обучения с нуля. В ручной таблице Learner задай D и S для каждой ветви, включая калибровочную. Начальное приближение рассчитывает параметры сегментов самостоятельно. Текущая структура сохраняет ранее настроенные сегменты и синапсы. Для готовой модели, которую требуется только измерить, используй «Проверить».</p>
 <p><a href="training/initialStructure.png"><img src="training/initialStructure.png" alt="Начальная структура"><br>Увеличить снимок</a></p>
@@ -14,13 +14,13 @@
 <p>Верхняя граница длины дендрита в сегментах. При достижении границы проверь остаточную временную ошибку. Для исследования ограничения повтори запуск с большим пределом при остальных одинаковых параметрах.</p>
 <h2><a name="trainer"></a>Trainer, режим 6</h2>
 <p>Выбери нормализацию. Историческая сохраняет прежнюю стратегию. «Ближайшая амплитуда» ориентируется на минимум отклонения, «Не выше цели» ограничивает превышение. Сравни остаточную ошибку и число добавленных синапсов.</p>
-<h2><a name="AmplitudeNormalizationTolerance"></a>Допуск, В</h2>
-<p>Допустимое отклонение амплитуды для нормализации Trainer. Сравни с ΔU, предварительно переведя в милливольты.</p>
+<h2><a name="AmplitudeNormalizationTolerance"></a>Допуск ΔU</h2>
+<p>Допустимое отклонение амплитуды для нормализации Trainer. Сравни напрямую с ΔU.</p>
 <h2><a name="MaxNormalizationSynapses"></a>Лимит синапсов</h2>
 <p>Целое ограничение нормализации Trainer. Ноль снимает этот предел. При достижении ограничения проверь качество и длительность.</p>
 <h2><a name="network"></a>Сеть</h2>
 <p>Тип обучения прототипов выбирает Learner или Trainer. Латеральное торможение влияет на конкуренцию. После смены состава сети, типа или параметров синапсов обучи все прототипы заново.</p>
-<h2><a name="OrThreshold"></a>Порог ИЛИ, В</h2>
+<h2><a name="OrThreshold"></a>Порог ИЛИ</h2>
 <p>У NClassifier нейрон ИЛИ объединяет прототипы класса. Изменение его порога влияет на выход класса, даже если ответы отдельных прототипов остались прежними.</p>
 <h2><a name="TimeStep"></a>Шаг канала, мс</h2>
 <p>Интервал между тактами. Уменьшение уточняет временную сетку и увеличивает число вычислений. Сравни с длительностью самого короткого импульса.</p>
@@ -32,13 +32,13 @@
 <p>Предельная длительность обучения в модельных секундах. Слишком малый лимит оставляет незавершённую структуру.</p>
 <h2><a name="Window"></a>Окно проверки, мс</h2>
 <p>Длительность предъявления при распознавании. Поздний разряд может оказаться за границей. Специальные контрольные серии могут иметь собственное окно.</p>
-<h2><a name="TrainingLTZThreshold"></a>Порог обучения, В</h2>
+<h2><a name="TrainingLTZThreshold"></a>Порог обучения</h2>
 <p>Порог НПЗ при настройке структуры. Большое значение позволяет наблюдать потенциал без разряда. На графике с ограничением диапазона высокий порог отмечается у края.</p>
-<h2><a name="FixedLTZThreshold"></a>Рабочий порог, В</h2>
+<h2><a name="FixedLTZThreshold"></a>Рабочий порог</h2>
 <p>Используется при проверке. Понижение может добавить правильные и ложные ответы. Сначала подбирай порог на калибровочной выборке.</p>
 <h2><a name="PulseLength"></a>Импульс, мс</h2>
 <p>Длительность входного импульса. Короткие импульсы проверяй на фактической временной сетке.</p>
-<h2><a name="Amplitude"></a>Амплитуда импульса, В</h2>
+<h2><a name="Amplitude"></a>Амплитуда импульса</h2>
 <p>Уровень возбуждения на выходе генератора. Его изменение меняет входное воздействие на нейрон.</p>
 <h2><a name="Resistance"></a>Первый синапс, МОм</h2>
 <p>Сопротивление первого синапса. В режиме «Одинаковые синапсы» это же значение используется при добавлении синапсов.</p>
