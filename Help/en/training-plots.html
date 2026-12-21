@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Signals, legend and scales</title>
+<link rel="stylesheet" href="../styles/help.css"></head><body>
+<p><a href="index.html">NeuroModeler</a> &nbsp; / &nbsp; <a href="training.html">Structural training</a></p>
+<h1>Signals, legend and scales</h1>
+<p>Select a quantity above the top plot. Choose one input or all inputs. For a network, select a prototype if its signals were recorded. Time is in milliseconds relative to the first sample in this recording. Overlay draws the first iteration as dashed lines. Move the pointer to read the time coordinate.</p>
+<p><a href="#scale">Y range and clipped values</a> &nbsp; · &nbsp; <a href="#signal0">Somas and sum</a> &nbsp; · &nbsp; <a href="#signal1">Input pulses</a> &nbsp; · &nbsp; <a href="#signal2">Dendrites</a> &nbsp; · &nbsp; <a href="#signal3">Somas</a> &nbsp; · &nbsp; <a href="#signal4">LTZ potential and threshold</a> &nbsp; · &nbsp; <a href="#signal5">Neuron output</a> &nbsp; · &nbsp; <a href="#signal6">Class raster</a> &nbsp; · &nbsp; <a href="#signal7">Prototype raster</a> &nbsp; · &nbsp; <a href="#signal8">Class potentials</a> &nbsp; · &nbsp; <a href="#errors">Convergence and structure by iteration</a></p>
+<h2><a name="scale"></a>Y range and clipped values</h2>
+<p>Potential U, threshold θ and error ΔU use the model’s own arbitrary units. Compare a threshold of 0.0115 directly with the plotted potential. Time remains in milliseconds.</p>
+<p>Stable fits the signals independently of the threshold. If θ is off scale, use Legend to read its value or Show all to include it. Silence and insignificant background values do not reset the scale. Narrowing requires three consecutive completed presentations below a quarter of the previous span. Peaks limits the visible negative phase.</p>
+<p>Each raster lane belongs to a channel, even while the last channel is silent. For individual pulses, Stable retains the range already reached.</p>
+<p><a href="training/scale.png"><img src="training/scale.png" alt="Y range and clipped values"><br>Open and zoom</a></p>
+<p>A triangle marks the extreme of a clipped interval. Hover or open Legend. Press F2 in a focused plot or use the right mouse button. The list includes hidden labels and overlapping markers. Show all includes the negative phase and all extremes. Lock keeps the current range. Display controls preserve the numerical record.</p>
+<h2><a name="signal0"></a>Somas and sum</h2>
+<p>Numbers identify inputs. The last is the calibration input. Σ is the somatic sum. LTZ is the low-threshold zone potential and θ the active threshold where recorded. Averaging can make LTZ differ from Σ. Compare LTZ with threshold.</p>
+<h2><a name="signal1"></a>Input pulses</h2>
+<p>Recorded source signals. The first active sample in the legend is relative to the trace start and reflects the time grid. A truncated recording can start during a pulse.</p>
+<p>For a recorded check, the legend lists the requested delay, its profile value and the delay including the generator offset. These are derived from the recorded conditions. The first active sample is measured directly from the trace and may differ because of the sampling grid.</p>
+<h2><a name="signal2"></a>Dendrites</h2>
+<p>Compare branch potentials and peak times in ms. Select an input to follow the same branch through to its soma.</p>
+<h2><a name="signal3"></a>Somas</h2>
+<p>Individual soma potentials U without the sum. Inspect timing alignment and amplitude spread.</p>
+<h2><a name="signal4"></a>LTZ potential and threshold</h2>
+<p>Compare the potential with θ at the same stage. Missing recorded signals are identified as unavailable. Confirm firing with Neuron output.</p>
+<h2><a name="signal5"></a>Neuron output</h2>
+<p>Here LTZ represents the output pulse. Use its rising edge or the recognition table for firing time.</p>
+<h2><a name="signal6"></a>Class raster</h2>
+<p>Each lane represents a class output. Multiple active lanes show concurrent class responses.</p>
+<h2><a name="signal7"></a>Prototype raster</h2>
+<p>Each lane represents a prototype. Compare with the class raster to see how responses combine.</p>
+<h2><a name="signal8"></a>Class potentials</h2>
+<p>Compare output potentials. Peak potential and actual firing are different decision criteria.</p>
+<h2><a name="errors"></a>Convergence and structure by iteration</h2>
+<p>The lower plot uses iteration numbers. Δt is the maximum absolute difference in peak times from the calibration input, in ms. ΔU is the largest absolute deviation from the corresponding target amplitude. Each has a separate vertical axis. Use Δt only or ΔU only to expand one metric.</p>
+<p>Other views show D in segments, S in synapses, peak times relative to the iteration start and input amplitudes. A single iteration appears as one point. Compare changes in D and S across adjacent iterations with changes in errors.</p>
+<hr><p><a href="training.html">Structural training</a></p>
+</body></html>

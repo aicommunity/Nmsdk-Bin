@@ -7,67 +7,139 @@
 			<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 			<MaxCalculationDuration Type="__int64" PType="257">-1</MaxCalculationDuration>
 		</Parameters>
-		<Links Type="ULinksList" Size="13">
+		<Links Type="ULinksList" Size="31">
 			<elem Type="ULink">
-				<Item Type="ULinkSide" Index="-1" Name="DataOutput0">PosPGenerator</Item>
+				<Item Type="ULinkSide" Index="-1" Name="Output">PosPGenerator</Item>
 				<Connector Type="ULinkSide" Index="-1" Name="InputMatrixData">StatisticDoubleMatrix</Connector>
-				<Connector Type="ULinkSide" Index="-1" Name="DataInput0">Neuron.PNeuronMembrane.ExcChannel.Synapse</Connector>
+				<Connector Type="ULinkSide" Index="-1" Name="Input">Neuron.PNeuronMembrane.ExcChannel.Synapse</Connector>
 			</elem>
 			<elem Type="ULink">
-				<Item Type="ULinkSide" Index="-1" Name="DataOutput0">NegPGenerator</Item>
+				<Item Type="ULinkSide" Index="-1" Name="Output">NegPGenerator</Item>
 				<Connector Type="ULinkSide" Index="-1" Name="InputMatrixData">StatisticDoubleMatrix</Connector>
-				<Connector Type="ULinkSide" Index="-1" Name="DataInput0">Neuron.PNeuronMembrane.InhChannel.Synapse</Connector>
+				<Connector Type="ULinkSide" Index="-1" Name="Input">Neuron.PNeuronMembrane.InhChannel.Synapse</Connector>
 			</elem>
 			<elem Type="ULink">
-				<Item Type="ULinkSide" Index="-1" Name="DataOutput0">Neuron.LTZone</Item>
-				<Connector Type="ULinkSide" Index="-1" Name="DataInput0">Neuron.PNeuronMembrane</Connector>
-				<Connector Type="ULinkSide" Index="-1" Name="DataInput0">Neuron.PNeuronMembrane2</Connector>
-				<Connector Type="ULinkSide" Index="-1" Name="DataInput0">Neuron.PNeuronMembrane3</Connector>
-				<Connector Type="ULinkSide" Index="-1" Name="InputMatrixData">StatisticDoubleMatrix</Connector>
-			</elem>
-			<elem Type="ULink">
-				<Item Type="ULinkSide" Index="-1" Name="DataOutput1">Neuron.LTZone</Item>
+				<Item Type="ULinkSide" Index="-1" Name="Output">Neuron.LTZone</Item>
+				<Connector Type="ULinkSide" Index="-1" Name="InputFeedbackSignal">Neuron.PNeuronMembrane</Connector>
+				<Connector Type="ULinkSide" Index="-1" Name="InputFeedbackSignal">Neuron.PNeuronMembrane2</Connector>
+				<Connector Type="ULinkSide" Index="-1" Name="InputFeedbackSignal">Neuron.PNeuronMembrane3</Connector>
 				<Connector Type="ULinkSide" Index="-1" Name="InputMatrixData">StatisticDoubleMatrix</Connector>
 			</elem>
 			<elem Type="ULink">
-				<Item Type="ULinkSide" Index="-1" Name="DataOutput2">Neuron.LTZone</Item>
+				<Item Type="ULinkSide" Index="-1" Name="OutputPotential">Neuron.LTZone</Item>
 				<Connector Type="ULinkSide" Index="-1" Name="InputMatrixData">StatisticDoubleMatrix</Connector>
 			</elem>
 			<elem Type="ULink">
-				<Item Type="ULinkSide" Index="-1" Name="DataOutput0">Neuron.PNeuronMembrane.ExcChannel</Item>
-				<Connector Type="ULinkSide" Index="-1" Name="DataInput0">Neuron.LTZone</Connector>
+				<Item Type="ULinkSide" Index="-1" Name="OutputFrequency">Neuron.LTZone</Item>
+				<Connector Type="ULinkSide" Index="-1" Name="InputMatrixData">StatisticDoubleMatrix</Connector>
 			</elem>
 			<elem Type="ULink">
-				<Item Type="ULinkSide" Index="-1" Name="DataOutput0">Neuron.PNeuronMembrane.InhChannel</Item>
-				<Connector Type="ULinkSide" Index="-1" Name="DataInput1">Neuron.LTZone</Connector>
+				<Item Type="ULinkSide" Index="-1" Name="Output">Neuron.PNeuronMembrane.ExcChannel</Item>
+				<Connector Type="ULinkSide" Index="-1" Name="Inputs">Neuron.LTZone</Connector>
 			</elem>
 			<elem Type="ULink">
-				<Item Type="ULinkSide" Index="-1" Name="DataOutput0">Neuron.PNeuronMembrane2.ExcChannel</Item>
-				<Connector Type="ULinkSide" Index="-1" Name="DataInput2">Neuron.LTZone</Connector>
+				<Item Type="ULinkSide" Index="-1" Name="Output">Neuron.PNeuronMembrane.InhChannel</Item>
+				<Connector Type="ULinkSide" Index="-1" Name="Inputs">Neuron.LTZone</Connector>
 			</elem>
 			<elem Type="ULink">
-				<Item Type="ULinkSide" Index="-1" Name="DataOutput0">Neuron.PNeuronMembrane2.InhChannel</Item>
-				<Connector Type="ULinkSide" Index="-1" Name="DataInput3">Neuron.LTZone</Connector>
+				<Item Type="ULinkSide" Index="-1" Name="Output">Neuron.PNeuronMembrane2.ExcChannel</Item>
+				<Connector Type="ULinkSide" Index="-1" Name="Inputs">Neuron.LTZone</Connector>
 			</elem>
 			<elem Type="ULink">
-				<Item Type="ULinkSide" Index="-1" Name="DataOutput0">Neuron.PNeuronMembrane3.ExcChannel</Item>
-				<Connector Type="ULinkSide" Index="-1" Name="DataInput4">Neuron.LTZone</Connector>
+				<Item Type="ULinkSide" Index="-1" Name="Output">Neuron.PNeuronMembrane2.InhChannel</Item>
+				<Connector Type="ULinkSide" Index="-1" Name="Inputs">Neuron.LTZone</Connector>
 			</elem>
 			<elem Type="ULink">
-				<Item Type="ULinkSide" Index="-1" Name="DataOutput0">Neuron.PNeuronMembrane3.InhChannel</Item>
-				<Connector Type="ULinkSide" Index="-1" Name="DataInput5">Neuron.LTZone</Connector>
+				<Item Type="ULinkSide" Index="-1" Name="Output">Neuron.PNeuronMembrane3.ExcChannel</Item>
+				<Connector Type="ULinkSide" Index="-1" Name="Inputs">Neuron.LTZone</Connector>
 			</elem>
 			<elem Type="ULink">
-				<Item Type="ULinkSide" Index="-1" Name="DataOutput0">Neuron.PNeuronPosCGenerator</Item>
-				<Connector Type="ULinkSide" Index="-1" Name="DataInput0">Neuron.PNeuronMembrane.InhChannel</Connector>
-				<Connector Type="ULinkSide" Index="-1" Name="DataInput0">Neuron.PNeuronMembrane2.InhChannel</Connector>
-				<Connector Type="ULinkSide" Index="-1" Name="DataInput0">Neuron.PNeuronMembrane3.InhChannel</Connector>
+				<Item Type="ULinkSide" Index="-1" Name="Output">Neuron.PNeuronMembrane3.InhChannel</Item>
+				<Connector Type="ULinkSide" Index="-1" Name="Inputs">Neuron.LTZone</Connector>
 			</elem>
 			<elem Type="ULink">
-				<Item Type="ULinkSide" Index="-1" Name="DataOutput0">Neuron.PNeuronNegCGenerator</Item>
-				<Connector Type="ULinkSide" Index="-1" Name="DataInput0">Neuron.PNeuronMembrane.ExcChannel</Connector>
-				<Connector Type="ULinkSide" Index="-1" Name="DataInput0">Neuron.PNeuronMembrane2.ExcChannel</Connector>
-				<Connector Type="ULinkSide" Index="-1" Name="DataInput0">Neuron.PNeuronMembrane3.ExcChannel</Connector>
+				<Item Type="ULinkSide" Index="-1" Name="Output">Neuron.PNeuronPosCGenerator</Item>
+				<Connector Type="ULinkSide" Index="-1" Name="ChannelInputs">Neuron.PNeuronMembrane.InhChannel</Connector>
+				<Connector Type="ULinkSide" Index="-1" Name="ChannelInputs">Neuron.PNeuronMembrane2.InhChannel</Connector>
+				<Connector Type="ULinkSide" Index="-1" Name="ChannelInputs">Neuron.PNeuronMembrane3.InhChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Index="-1" Name="Output">Neuron.PNeuronNegCGenerator</Item>
+				<Connector Type="ULinkSide" Index="-1" Name="ChannelInputs">Neuron.PNeuronMembrane.ExcChannel</Connector>
+				<Connector Type="ULinkSide" Index="-1" Name="ChannelInputs">Neuron.PNeuronMembrane2.ExcChannel</Connector>
+				<Connector Type="ULinkSide" Index="-1" Name="ChannelInputs">Neuron.PNeuronMembrane3.ExcChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Name="Output" Index="-1">Neuron.PNeuronMembrane.ExcChannel.Synapse</Item>
+				<Connector Type="ULinkSide" Name="SynapticInputs" Index="-1">Neuron.PNeuronMembrane.ExcChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Name="Output" Index="-1">Neuron.PNeuronMembrane.ExcChannel.Synapse2</Item>
+				<Connector Type="ULinkSide" Name="SynapticInputs" Index="-1">Neuron.PNeuronMembrane.ExcChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Name="Output" Index="-1">Neuron.PNeuronMembrane.ExcChannel.Synapse3</Item>
+				<Connector Type="ULinkSide" Name="SynapticInputs" Index="-1">Neuron.PNeuronMembrane.ExcChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Name="Output" Index="-1">Neuron.PNeuronMembrane.InhChannel.Synapse</Item>
+				<Connector Type="ULinkSide" Name="SynapticInputs" Index="-1">Neuron.PNeuronMembrane.InhChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Name="Output" Index="-1">Neuron.PNeuronMembrane.InhChannel.Synapse2</Item>
+				<Connector Type="ULinkSide" Name="SynapticInputs" Index="-1">Neuron.PNeuronMembrane.InhChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Name="Output" Index="-1">Neuron.PNeuronMembrane.InhChannel.Synapse3</Item>
+				<Connector Type="ULinkSide" Name="SynapticInputs" Index="-1">Neuron.PNeuronMembrane.InhChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Name="Output" Index="-1">Neuron.PNeuronMembrane2.ExcChannel.Synapse</Item>
+				<Connector Type="ULinkSide" Name="SynapticInputs" Index="-1">Neuron.PNeuronMembrane2.ExcChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Name="Output" Index="-1">Neuron.PNeuronMembrane2.ExcChannel.Synapse2</Item>
+				<Connector Type="ULinkSide" Name="SynapticInputs" Index="-1">Neuron.PNeuronMembrane2.ExcChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Name="Output" Index="-1">Neuron.PNeuronMembrane2.ExcChannel.Synapse3</Item>
+				<Connector Type="ULinkSide" Name="SynapticInputs" Index="-1">Neuron.PNeuronMembrane2.ExcChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Name="Output" Index="-1">Neuron.PNeuronMembrane2.InhChannel.Synapse</Item>
+				<Connector Type="ULinkSide" Name="SynapticInputs" Index="-1">Neuron.PNeuronMembrane2.InhChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Name="Output" Index="-1">Neuron.PNeuronMembrane2.InhChannel.Synapse2</Item>
+				<Connector Type="ULinkSide" Name="SynapticInputs" Index="-1">Neuron.PNeuronMembrane2.InhChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Name="Output" Index="-1">Neuron.PNeuronMembrane2.InhChannel.Synapse3</Item>
+				<Connector Type="ULinkSide" Name="SynapticInputs" Index="-1">Neuron.PNeuronMembrane2.InhChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Name="Output" Index="-1">Neuron.PNeuronMembrane3.ExcChannel.Synapse</Item>
+				<Connector Type="ULinkSide" Name="SynapticInputs" Index="-1">Neuron.PNeuronMembrane3.ExcChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Name="Output" Index="-1">Neuron.PNeuronMembrane3.ExcChannel.Synapse2</Item>
+				<Connector Type="ULinkSide" Name="SynapticInputs" Index="-1">Neuron.PNeuronMembrane3.ExcChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Name="Output" Index="-1">Neuron.PNeuronMembrane3.ExcChannel.Synapse3</Item>
+				<Connector Type="ULinkSide" Name="SynapticInputs" Index="-1">Neuron.PNeuronMembrane3.ExcChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Name="Output" Index="-1">Neuron.PNeuronMembrane3.InhChannel.Synapse</Item>
+				<Connector Type="ULinkSide" Name="SynapticInputs" Index="-1">Neuron.PNeuronMembrane3.InhChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Name="Output" Index="-1">Neuron.PNeuronMembrane3.InhChannel.Synapse2</Item>
+				<Connector Type="ULinkSide" Name="SynapticInputs" Index="-1">Neuron.PNeuronMembrane3.InhChannel</Connector>
+			</elem>
+			<elem Type="ULink">
+				<Item Type="ULinkSide" Name="Output" Index="-1">Neuron.PNeuronMembrane3.InhChannel.Synapse3</Item>
+				<Connector Type="ULinkSide" Name="SynapticInputs" Index="-1">Neuron.PNeuronMembrane3.InhChannel</Connector>
 			</elem>
 		</Links>
 		<Components>
@@ -162,7 +234,7 @@
 							<Activity Type="bool" PType="257">1</Activity>
 							<AvgInterval Type="double" PType="257">1</AvgInterval>
 							<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-							<Coord PType="257">29.3333 6 0</Coord>
+							<Coord PType="257">20 8 0</Coord>
 							<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 							<MaxCalculationDuration Type="__int64" PType="257">-1</MaxCalculationDuration>
 							<PulseAmplitude Type="double" PType="257">1</PulseAmplitude>
@@ -180,7 +252,7 @@
 							<Activity Type="bool" PType="257">1</Activity>
 							<Amplitude Type="double" PType="257">1</Amplitude>
 							<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-							<Coord PType="257">12 11.6667 1</Coord>
+							<Coord PType="257">0 9.5 1</Coord>
 							<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 							<MaxCalculationDuration Type="__int64" PType="257">-1</MaxCalculationDuration>
 						</Parameters>
@@ -193,7 +265,7 @@
 							<Activity Type="bool" PType="257">1</Activity>
 							<Amplitude Type="double" PType="257">-1</Amplitude>
 							<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-							<Coord PType="257">12 1.33333 2</Coord>
+							<Coord PType="257">0 6.5 2</Coord>
 							<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 							<MaxCalculationDuration Type="__int64" PType="257">-1</MaxCalculationDuration>
 						</Parameters>
@@ -203,7 +275,7 @@
 						<Parameters>
 							<Activity Type="bool" PType="257">1</Activity>
 							<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-							<Coord PType="257">21.3333 3.66667 3</Coord>
+							<Coord PType="257">10 5 3</Coord>
 							<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 							<FeedbackGain Type="double" PType="257">2</FeedbackGain>
 							<MaxCalculationDuration Type="__int64" PType="257">-1</MaxCalculationDuration>
@@ -230,7 +302,7 @@
 										<Parameters>
 											<Activity Type="bool" PType="257">1</Activity>
 											<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-											<Coord PType="257">4.66667 1.33333 0</Coord>
+											<Coord PType="257">0 5 0</Coord>
 											<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 											<DissociationTC Type="double" PType="257">0.010000000000000000208</DissociationTC>
 											<InhibitionCoeff Type="double" PType="257">0</InhibitionCoeff>
@@ -245,7 +317,7 @@
 										<Parameters>
 											<Activity Type="bool" PType="257">1</Activity>
 											<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-											<Coord PType="257">4.66667 3.33333 1</Coord>
+											<Coord PType="257">0 8 1</Coord>
 											<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 											<DissociationTC Type="double" PType="257">0.010000000000000000208</DissociationTC>
 											<InhibitionCoeff Type="double" PType="257">0</InhibitionCoeff>
@@ -260,7 +332,7 @@
 										<Parameters>
 											<Activity Type="bool" PType="257">1</Activity>
 											<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-											<Coord PType="257">4.66667 5.33333 2</Coord>
+											<Coord PType="257">0 11 2</Coord>
 											<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 											<DissociationTC Type="double" PType="257">0.010000000000000000208</DissociationTC>
 											<InhibitionCoeff Type="double" PType="257">0</InhibitionCoeff>
@@ -292,7 +364,7 @@
 										<Parameters>
 											<Activity Type="bool" PType="257">1</Activity>
 											<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-											<Coord PType="257">4.33333 1.66667 0</Coord>
+											<Coord PType="257">0 5 0</Coord>
 											<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 											<DissociationTC Type="double" PType="257">0.010000000000000000208</DissociationTC>
 											<InhibitionCoeff Type="double" PType="257">0</InhibitionCoeff>
@@ -307,7 +379,7 @@
 										<Parameters>
 											<Activity Type="bool" PType="257">1</Activity>
 											<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-											<Coord PType="257">4.33333 4 1</Coord>
+											<Coord PType="257">0 8 1</Coord>
 											<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 											<DissociationTC Type="double" PType="257">0.010000000000000000208</DissociationTC>
 											<InhibitionCoeff Type="double" PType="257">0</InhibitionCoeff>
@@ -322,7 +394,7 @@
 										<Parameters>
 											<Activity Type="bool" PType="257">1</Activity>
 											<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-											<Coord PType="257">4.33333 6.33333 2</Coord>
+											<Coord PType="257">0 11 2</Coord>
 											<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 											<DissociationTC Type="double" PType="257">0.010000000000000000208</DissociationTC>
 											<InhibitionCoeff Type="double" PType="257">0</InhibitionCoeff>
@@ -341,7 +413,7 @@
 						<Parameters>
 							<Activity Type="bool" PType="257">1</Activity>
 							<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-							<Coord PType="257">21.3333 6 4</Coord>
+							<Coord PType="257">10 8 4</Coord>
 							<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 							<FeedbackGain Type="double" PType="257">2</FeedbackGain>
 							<MaxCalculationDuration Type="__int64" PType="257">-1</MaxCalculationDuration>
@@ -354,7 +426,7 @@
 									<Activity Type="bool" PType="257">1</Activity>
 									<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
 									<Capacity Type="double" PType="257">9.999999999999998555e-10</Capacity>
-									<Coord PType="257">0 0 0</Coord>
+									<Coord PType="257">0 6.5 0</Coord>
 									<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 									<FBResistance Type="double" PType="257">100000000</FBResistance>
 									<MaxCalculationDuration Type="__int64" PType="257">-1</MaxCalculationDuration>
@@ -368,7 +440,7 @@
 										<Parameters>
 											<Activity Type="bool" PType="257">1</Activity>
 											<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-											<Coord PType="257">0 0 0</Coord>
+											<Coord PType="257">0 5 0</Coord>
 											<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 											<DissociationTC Type="double" PType="257">0.010000000000000000208</DissociationTC>
 											<InhibitionCoeff Type="double" PType="257">0</InhibitionCoeff>
@@ -383,7 +455,7 @@
 										<Parameters>
 											<Activity Type="bool" PType="257">1</Activity>
 											<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-											<Coord PType="257">0 0 0</Coord>
+											<Coord PType="257">0 8 0</Coord>
 											<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 											<DissociationTC Type="double" PType="257">0.010000000000000000208</DissociationTC>
 											<InhibitionCoeff Type="double" PType="257">0</InhibitionCoeff>
@@ -398,7 +470,7 @@
 										<Parameters>
 											<Activity Type="bool" PType="257">1</Activity>
 											<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-											<Coord PType="257">0 0 0</Coord>
+											<Coord PType="257">0 11 0</Coord>
 											<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 											<DissociationTC Type="double" PType="257">0.010000000000000000208</DissociationTC>
 											<InhibitionCoeff Type="double" PType="257">0</InhibitionCoeff>
@@ -416,7 +488,7 @@
 									<Activity Type="bool" PType="257">1</Activity>
 									<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
 									<Capacity Type="double" PType="257">9.999999999999998555e-10</Capacity>
-									<Coord PType="257">0 0 0</Coord>
+									<Coord PType="257">0 9.5 0</Coord>
 									<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 									<FBResistance Type="double" PType="257">100000000</FBResistance>
 									<MaxCalculationDuration Type="__int64" PType="257">-1</MaxCalculationDuration>
@@ -430,7 +502,7 @@
 										<Parameters>
 											<Activity Type="bool" PType="257">1</Activity>
 											<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-											<Coord PType="257">0 0 0</Coord>
+											<Coord PType="257">0 5 0</Coord>
 											<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 											<DissociationTC Type="double" PType="257">0.010000000000000000208</DissociationTC>
 											<InhibitionCoeff Type="double" PType="257">0</InhibitionCoeff>
@@ -445,7 +517,7 @@
 										<Parameters>
 											<Activity Type="bool" PType="257">1</Activity>
 											<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-											<Coord PType="257">0 0 0</Coord>
+											<Coord PType="257">0 8 0</Coord>
 											<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 											<DissociationTC Type="double" PType="257">0.010000000000000000208</DissociationTC>
 											<InhibitionCoeff Type="double" PType="257">0</InhibitionCoeff>
@@ -460,7 +532,7 @@
 										<Parameters>
 											<Activity Type="bool" PType="257">1</Activity>
 											<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-											<Coord PType="257">0 0 0</Coord>
+											<Coord PType="257">0 11 0</Coord>
 											<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 											<DissociationTC Type="double" PType="257">0.010000000000000000208</DissociationTC>
 											<InhibitionCoeff Type="double" PType="257">0</InhibitionCoeff>
@@ -479,7 +551,7 @@
 						<Parameters>
 							<Activity Type="bool" PType="257">1</Activity>
 							<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-							<Coord PType="257">21.3333 8.33333 5</Coord>
+							<Coord PType="257">10 11 5</Coord>
 							<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 							<FeedbackGain Type="double" PType="257">2</FeedbackGain>
 							<MaxCalculationDuration Type="__int64" PType="257">-1</MaxCalculationDuration>
@@ -492,7 +564,7 @@
 									<Activity Type="bool" PType="257">1</Activity>
 									<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
 									<Capacity Type="double" PType="257">9.999999999999998555e-10</Capacity>
-									<Coord PType="257">0 0 0</Coord>
+									<Coord PType="257">0 6.5 0</Coord>
 									<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 									<FBResistance Type="double" PType="257">100000000</FBResistance>
 									<MaxCalculationDuration Type="__int64" PType="257">-1</MaxCalculationDuration>
@@ -506,7 +578,7 @@
 										<Parameters>
 											<Activity Type="bool" PType="257">1</Activity>
 											<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-											<Coord PType="257">0 0 0</Coord>
+											<Coord PType="257">0 5 0</Coord>
 											<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 											<DissociationTC Type="double" PType="257">0.010000000000000000208</DissociationTC>
 											<InhibitionCoeff Type="double" PType="257">0</InhibitionCoeff>
@@ -521,7 +593,7 @@
 										<Parameters>
 											<Activity Type="bool" PType="257">1</Activity>
 											<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-											<Coord PType="257">0 0 0</Coord>
+											<Coord PType="257">0 8 0</Coord>
 											<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 											<DissociationTC Type="double" PType="257">0.010000000000000000208</DissociationTC>
 											<InhibitionCoeff Type="double" PType="257">0</InhibitionCoeff>
@@ -536,7 +608,7 @@
 										<Parameters>
 											<Activity Type="bool" PType="257">1</Activity>
 											<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-											<Coord PType="257">0 0 0</Coord>
+											<Coord PType="257">0 11 0</Coord>
 											<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 											<DissociationTC Type="double" PType="257">0.010000000000000000208</DissociationTC>
 											<InhibitionCoeff Type="double" PType="257">0</InhibitionCoeff>
@@ -554,7 +626,7 @@
 									<Activity Type="bool" PType="257">1</Activity>
 									<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
 									<Capacity Type="double" PType="257">9.999999999999998555e-10</Capacity>
-									<Coord PType="257">0 0 0</Coord>
+									<Coord PType="257">0 9.5 0</Coord>
 									<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 									<FBResistance Type="double" PType="257">100000000</FBResistance>
 									<MaxCalculationDuration Type="__int64" PType="257">-1</MaxCalculationDuration>
@@ -568,7 +640,7 @@
 										<Parameters>
 											<Activity Type="bool" PType="257">1</Activity>
 											<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-											<Coord PType="257">0 0 0</Coord>
+											<Coord PType="257">0 5 0</Coord>
 											<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 											<DissociationTC Type="double" PType="257">0.010000000000000000208</DissociationTC>
 											<InhibitionCoeff Type="double" PType="257">0</InhibitionCoeff>
@@ -583,7 +655,7 @@
 										<Parameters>
 											<Activity Type="bool" PType="257">1</Activity>
 											<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-											<Coord PType="257">0 0 0</Coord>
+											<Coord PType="257">0 8 0</Coord>
 											<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 											<DissociationTC Type="double" PType="257">0.010000000000000000208</DissociationTC>
 											<InhibitionCoeff Type="double" PType="257">0</InhibitionCoeff>
@@ -598,7 +670,7 @@
 										<Parameters>
 											<Activity Type="bool" PType="257">1</Activity>
 											<CalculationDurationThreshold Type="__int64" PType="257">-1</CalculationDurationThreshold>
-											<Coord PType="257">0 0 0</Coord>
+											<Coord PType="257">0 11 0</Coord>
 											<DebugSysEventsMask Type="unsigned int" PType="257">4294967295</DebugSysEventsMask>
 											<DissociationTC Type="double" PType="257">0.010000000000000000208</DissociationTC>
 											<InhibitionCoeff Type="double" PType="257">0</InhibitionCoeff>
