@@ -6,7 +6,7 @@
 <p>Use tabs or the list above the plots. Saved results allow inspection of a run without changing the current graph.</p>
 <p><a href="#structure">Structure and retraining</a> &nbsp; · &nbsp; <a href="#iterations">Iterations</a> &nbsp; · &nbsp; <a href="#recognition">Recognition</a> &nbsp; · &nbsp; <a href="#threshold">Threshold calibration</a> &nbsp; · &nbsp; <a href="#network">Multiclass and spiking networks</a> &nbsp; · &nbsp; <a href="#archive">Experiments, reports and recovery</a></p>
 <h2><a name="structure"></a>Structure and retraining</h2>
-<p>Branch length is shown as D segments. The multiplier is the number of synapses S. Changes are highlighted. Inspect membrane resistance, capacitance, synapse resistances and branch properties in the table. Expand a class to select a prototype. Expand classes controls the tree.</p>
+<p>Branch length is shown as D segments. The multiplier is the number of synapses S. Changes are highlighted. Inspect membrane resistance, capacitance, grouped synapse resistances and branch properties in the table. For a network, Structure contains Dendrites and Network map sub-tabs; expand a class to select a prototype. Expand classes controls the tree.</p>
 <p><a href="training/structure.png"><img src="training/structure.png" alt="Structure and retraining"><br>Open and zoom</a></p>
 <p>For trained NClassifier, Train selected affects the prototype or selected class. Keep other examples in their original positions. Retrain the full network after changing its layout or algorithm.</p>
 <h2><a name="iterations"></a>Iterations</h2>
@@ -17,14 +17,14 @@
 <p><a href="training/recognition.png"><img src="training/recognition.png" alt="Recognition"><br>Open and zoom</a></p>
 <h2><a name="threshold"></a>Threshold calibration</h2>
 <p>Prepare separate calibration rows including distractors. Choose balanced accuracy (mean sensitivity and specificity), fewest errors or a limit on false positives. For the limit enter the maximum percentage. Use Find and verify threshold. Compare candidate results with actual responses.</p>
-<p>Example with Iris 22. Train on row 22. Open Threshold, select balanced accuracy and run calibration. TP and TN count true positives and true negatives. FP counts false positives and FN counts missed targets. Record the original threshold before applying the candidate to allow restoring it under Parameters. If one sign is absent, add examples to calibration before running it again.</p>
+<p>Example with Iris 22. Train on row 22. Open Recognition → Threshold, select balanced accuracy and run calibration. TP and TN count true positives and true negatives. FP counts false positives and FN counts missed targets. Record the original threshold before applying the candidate to allow restoring it under Parameters. If one sign is absent, add examples to calibration before running it again.</p>
 <p><a href="training/threshold.png"><img src="training/threshold.png" alt="Threshold calibration"><br>Open and zoom</a></p>
 <p>For a network choose prototype or OR threshold where available. Enter positive factors separated by spaces, for example 0.9 1 1.1. Apply transfers the candidate into the working settings. Evaluate test split uses held-out data. Tuning from test responses invalidates independence.</p>
 <h2><a name="network"></a>Multiclass and spiking networks</h2>
 <p>Open Iris 3/7/3, choose a prototype algorithm and train. NClassifier groups prototypes by label. The three groups contain 3, 7 and 3 prototypes feeding OR outputs. NSpikeClassifier uses direct competition. Click a prototype for its branches or an output for inhibitory connections. Highlighting indicates firing.</p>
 <p>Network model time is shared. Detailed iteration history describes the first prototype. Select other prototypes in Signals and the structure tree.</p>
 <h2><a name="archive"></a>Experiments, reports and recovery</h2>
-<p>Select two rows to compare time, total iterations N and effective steps. Use Load selected structure to restore a graph. Restore returns to the snapshot before that operation. Save results before switching configurations.</p>
+<p>Under Experiments (or Comparison → Runs in historical cards), select two or more rows (Ctrl/Shift) for a side-by-side comparison table (time, Δ, iterations N, effective steps, D, S, test accuracy), overlaid Δt and ΔU convergence charts and CSV / Excel XML export. Use Load selected structure to restore a graph. Restore returns to the snapshot before that operation. Save results before switching configurations.</p>
 <p><a href="training/archive.png"><img src="training/archive.png" alt="Experiments, reports and recovery"><br>Open and zoom</a></p>
 <p>Report saves the selected result and opens HTML. Experiment → Save results writes pending runs. Open experiment.json for analysis or final/project.ini to run the trained graph. The initial and final directories hold the starting and final configurations. Full waveforms require saved traces. Without traces only recorded metrics remain. Interpret comparison tables with their run conditions.</p>
 <hr><p><a href="training.html">Structural training</a></p>
