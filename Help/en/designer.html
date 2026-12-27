@@ -3,6 +3,10 @@
 <link rel="stylesheet" href="../styles/help.css"></head><body>
 <p><a href="index.html">NeuroModeler</a> &nbsp; / &nbsp; <a href="designer.html">Design</a></p><h1>Design</h1>
 Build a model on the diagram, connect components and run the simulation. Use Watch to inspect signals over time.
+<h2><a name="save"></a>Saving and recovering a project</h2>
+<p><b>File → Save Config</b> saves a consistent set of files. A complete copy includes the model, its parameters and interface settings. Check the paths of any external files when moving a project.</p>
+<p>After an interrupted save, reopen the project in its original folder. Before loading the configuration, NeuroModeler checks <code>.rdk-save.pending</code> and restores the previous set of files when necessary. For the first save of a new model, select the folder again in the wizard. If a file is in use, close it and reopen the project. Keep the journal and supporting directories in place until recovery completes.</p>
+<p>After stopping the simulation, <b>File → Open Model Copy in Neuron Experiments</b> transfers the design to a <a href="neuron-lab.html#series">working copy</a> for parameter studies while preserving the original configuration.</p>
 <nav>
         <h2>Table of Contents</h2>
         <ul>

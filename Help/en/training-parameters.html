@@ -10,6 +10,11 @@
 <p><a href="training/initialStructure.png"><img src="training/initialStructure.png" alt="Initial structure"><br>Open and zoom</a></p>
 <h2><a name="HistoricalCompatibility"></a>Learner computation order</h2>
 <p>Current goes from inputs to soma with original delays. Somas first visits somas and then branches towards the inputs. The 2022 reconstruction also rounds delays to 0.1 ms and the period down to whole steps. To switch profiles during historical studies open the corresponding variant in Comparison.</p>
+<h2><a name="UseDiscreteStart"></a>Discrete initial structure</h2>
+<p>Learner can estimate starting lengths D and synapse counts S using responses computed at the selected time step. For each length, the synapse count is chosen to approximate the peak response of one segment with one synapse. Each input then receives the length that best matches the desired delay relative to the calibration input.</p>
+<p>To study this method at fixed resistance and capacitance, disable the analytical preset. In a three-mode comparison, discrete initialization applies to A. Modes B and C use the analytical preset for their starting structures.</p>
+<h2><a name="RefinedSynapseLock"></a>Refined synapse locking</h2>
+<p>Changing branch length affects both delay and response amplitude. This option restricts comparisons of consecutive amplitude discrepancies to measurements at the same branch length. Keep the pattern and time step fixed when studying its effect.</p>
 <h2><a name="MaxDendriteLength"></a>Segment limit</h2>
 <p>Upper bound on branch length in segments. Check remaining timing errors when a branch reaches this limit. Repeat with a higher bound and otherwise identical settings.</p>
 <h2><a name="trainer"></a>Trainer, mode 6</h2>
