@@ -16,5 +16,8 @@
 <p>Open patterns loads delays from JSON, CSV or TSV. With no header all columns are delays. A header can be id,class,role,split,t1_ms,t2_ms,t3_ms. Use target or distractor and train, calibration or test. Use tabs or semicolons with decimal commas.</p>
 <p>Import features takes raw values. In Feature encoding review each minimum, maximum and the two corresponding delays. Fit ranges on training data. Stratified split accounts for role and class. Keep duplicate vectors in one split. If testing is blocked, inspect duplicates and row assignments. Save dataset as JSON to retain precision and the encoding profile, or use a table to exchange delays.</p>
 <p>Swap the min and max times for reverse encoding. Constant features use the midpoint. Clamping maps outliers to the nearest training bound. Set the calibration spike time and inspect the first row preview.</p>
+<h2><a name="ticks"></a>Delays in ticks and sample splits</h2>
+<p>In a table headed <code>id,class,role,split,t1_ticks@0.0005,t2_ticks@0.0005</code>, the number after @ is the source tick period in seconds. A value of 12 represents 6 ms. For columns ending in <code>_ticks</code> without a period, the import dialog asks for the source channel period in milliseconds. Use one time unit for all delays in a table.</p>
+<p>When importing features, <b>Review split IDs…</b> shows the training, calibration and test assignments before and after import. Keep the test set unchanged when comparing training methods.</p>
 <hr><p><a href="training.html">Structural training</a></p>
 </body></html>
