@@ -12,4 +12,8 @@
 <h2>Pausing, resuming and stopping a run</h2>
 <p>Run starts a calculation. Pause changes the Run button to Resume. Step advances the model by one time step. After Stop, the window finishes communicating with the calculation process. When Run becomes available again, a new calculation can begin.</p>
 <p>Export offers a choice of file formats. Catalog or Alt+Home returns to the experiment list. Alt+Home also opens the catalog in the structural training workspace.</p>
+<h2><a name="series"></a>Comparison conditions and experiment series</h2>
+<p>After a first run, <b>Lanes → Configure channel…</b> associates a recorded property with its physical meaning. Compare potentials in the same units. The root mean square error uses the common interval of the two recordings. Missing and extra spikes count only while both signals are observed. An empty cell can indicate that there is no common observation interval.</p>
+<p>For example, Fig5 shows how a stimulus delay affects a neuron's response. In Series, set X to <code>PGenerator.Delay</code> in seconds. The values <code>0.015 0.060 0.090</code> define three trials. With a duration of 160 ms, measure the maximum of <code>CSNM.Output[0]</code> in the same time window for each trial. The caption above the table identifies the measurement conditions. <b>Start</b> begins the series.</p>
+<p>Stopping a series restores its base model and recording. <b>Continue</b> resumes at the first unfinished point. <b>Repeat point</b> performs a separate run under the selected row's conditions. If “Edited plan” appears after a reference change, opening a completed point restores the original reference. A saved copy of the series keeps the selected recording with its own model parameters.</p>
 </body></html>
