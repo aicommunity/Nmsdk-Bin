@@ -4,10 +4,26 @@
 <p><a href="index.html">NeuroModeler</a> &nbsp; / &nbsp; <a href="designer.html">Design</a></p><h1>Design</h1>
 Build a model on the diagram, connect components and run the simulation. Use Watch to inspect signals over time.
 <p><a href="portal-runs.html">Designer and background runs with Fig5</a> · <a href="console.html">Console simulation</a></p>
+<h2><a name="open"></a>Opening and creating a project</h2>
+<p>Choose <b>File → Load Config</b> and select the configuration file. Check the directory, especially when comparing projects with the same name. Use <b>Copy Config Folder Path</b> to copy the open project's directory path.</p>
+<p><b>Create Simple</b> offers to create a folder automatically or let you select one. Use an empty folder for a new model. To configure the project during creation, choose <a href="configuration-wizard.html">Create Wizard</a>. Use <b>Config Options</b> to edit an open project's settings.</p>
+<p>Before replacing the model, choosing <b>Close Config</b> or exiting, check where the latest edits are saved. Make a separate copy before comparing revisions.</p>
 <h2><a name="save"></a>Saving and recovering a project</h2>
 <p><b>File → Save Config</b> saves a consistent set of files. A complete copy includes the model, its parameters and interface settings. Check the paths of any external files when moving a project.</p>
 <p>After an interrupted save, reopen the project in its original folder. Before loading the configuration, NeuroModeler checks <code>.rdk-save.pending</code> and restores the previous set of files when necessary. For the first save of a new model, select the folder again in the wizard. If a file is in use, close it and reopen the project. Keep the journal and supporting directories in place until recovery completes.</p>
 <p>After stopping the simulation, <b>File → Open Model Copy in Neuron Experiments</b> transfers the design to a <a href="neuron-lab.html#series">working copy</a> for parameter studies while preserving the original configuration.</p>
+<h2><a name="copy"></a>Copying and renaming</h2>
+<p>Choose <b>Copy Config</b> and an empty directory to save an edited model separately. <b>Autocopy Config</b> offers to create a sibling directory with a date and time suffix. Check which project is open before continuing. Verify data paths and the project description in the copy.</p>
+<p><b>Rename Config</b> changes the project directory name. Stop the calculations and check whether other applications still need the old path. Use a copy for two independent variants.</p>
+<h2><a name="run"></a>Running and inspecting one tick</h2>
+<p>Use <b>Start</b>, <b>Pause</b> and <b>Reset</b> on the <b>Calculate</b> menu to control the overall simulation. Pause retains the current state so you can resume. Reset returns the model to its initial state. Record any results you need before resetting.</p>
+<p>After pausing, select <b>Step</b> and compare model time and component output before and after the step. At 8,000 Hz one tick spans 0.125 ms in the model. The elapsed time on the computer may differ.</p>
+<p>To run a batch, pause the simulation, choose <b>Run N steps</b> and enter a positive integer. Check the actual number of completed steps. Use the <a href="channels-widget.html#control">channel panel</a> for one channel and the <a href="portal-runs.html#schedule">Fig5 interactive run</a> to schedule changes by tick.</p>
+<h2><a name="description"></a>Project description</h2>
+<p><b>Project Description</b> opens the text associated with a project. Document the question, inputs, calculation frequency, measurements and comparison conditions. Save the description and check it when reopening the project.</p>
+<h2><a name="libraries"></a>Class sources</h2>
+<p><b>Choose Build Storage Mode</b> specifies library order. Its title shows the current mode number. Mode 1 loads static libraries followed by runtime libraries. Mode 2 includes mock libraries between them. Mode 3 uses mock and runtime libraries.</p>
+<p>To reproduce an experiment, verify the implementation behind the class name. Check the build contents and test the response to a known input. Save the project before switching modes.</p>
 <nav>
         <h2>Table of Contents</h2>
         <ul>
