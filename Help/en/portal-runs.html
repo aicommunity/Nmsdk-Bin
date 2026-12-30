@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Running Fig5 in Designer and in the background</title>
+<link rel="stylesheet" href="../styles/help.css"></head><body>
+<p><a href="index.html">NeuroModeler</a> / <a href="designer.html">Design</a></p>
+<h1>Running Fig5 in Designer and in the background</h1>
+<p>Choose <a href="#application">Run in Designer</a> to use the open model. To keep editing the project while a separate process computes the result, send a <a href="#queue">snapshot to the background queue</a>. Both commands are on the <b>Calculate</b> menu in Designer.</p>
+<p><a href="#schedule">Schedule changes</a> · <a href="#queue-recovery">Connection loss</a> · <a href="#queue-replay">Replay a queued run</a> · <a href="#browser">Browser controls</a></p>
+
+<h2><a name="application"></a>Run in Designer</h2>
+<p>Open a working copy of the original single-channel Fig5 project. The only parameter you can change for this experiment is the generator amplitude <code>PGenerator.Amplitude</code>, from 0 to 1 inclusive. Finish editing the cell and stop any previous calculation. You can use applied edits without saving the project.</p>
+<ol>
+<li>Choose <b>Calculate → Run in Designer · Fig5…</b>. Click <b>Refresh</b>. Check the process ID, project, channel 0, revision and initial amplitude. Multiple copies can have the same project name.</li>
+<li>Leave <b>Schedule amplitude changes by tick</b> unchecked for a constant amplitude. Select it before preparing an <a href="#schedule">interactive experiment</a>.</li>
+<li>Click <b>Prepare run…</b>. Review the settings and <a href="#confirm">confirm the reset</a>. Wait for the state to read “Paused” with zero completed ticks.</li>
+</ol>
+<p><b>The reset clears the current dynamic model state and charts.</b> Applied settings and unsaved edits remain in memory. Project files and earlier recordings are preserved. Until the run ends or you cancel it, this instance blocks project edits and a second run on the same model.</p>
+
+<h2><a name="application-control"></a>Control the open model</h2>
+<p>Click <b>Resume</b>. To interrupt the run temporarily, click <b>Pause</b> and wait for the confirmed tick count. At 8,000 Hz one tick lasts 0.125 ms. A full experiment takes 3,200 ticks, or 400 ms of model time.</p>
+<p>The dialog shows the run ID, the client that started it and the source of the last command. Resuming the same calculation in the browser keeps its ID. This run has no entry in the background queue.</p>
+<p>During an active run, both <b>Cancel run…</b> and <b>Close</b> ask for confirmation before stopping it. Choose <b>Exit NeuroModeler…</b> to leave the program. Check <a href="#confirm">what the confirmation does</a> first. Closing the browser leaves the calculation in Designer.</p>
+
+<h2><a name="confirm"></a>What the confirmation does</h2>
+<p>Read the dialog title and check which calculation the question concerns. The default choice, <b>Go back</b>, dismisses the proposed action.</p>
+<ul>
+<li><b>Reset and prepare</b> clears dynamic state and charts and prepares a new run paused at the start of tick 0. For a replay, also check the original run ID and the number of scheduled changes.</li>
+<li><b>Stop run</b> cancels the calculation and saves the completed part. You cannot resume this run.</li>
+<li><b>Save and exit</b> authorizes stopping the calculation on exit and saving the recorded ticks. You may be asked separately about <a href="designer.html#save">saving the project</a>. Check the message in the dialog if writing fails.</li>
+</ul>
+
+<h2><a name="application-result"></a>Recording and receipt</h2>
+<p>Look for the “Completed” state and 3,200 completed ticks. <b>Result folder</b> opens the directory for this run. If an error is reported, check the message, folder access and free space. The folder alone does not confirm that the result was saved.</p>
+<p>For a completed primary run, <b>Copy reference</b> places the run ID and the SHA-256 digest of its receipt on the clipboard as JSON. The digest marked “Artifact” in the dialog refers to the result description. Keep the pair from the clipboard to identify the original run.</p>
+<p>After <b>Refresh</b>, the settings at the top refer to the current project. Check them against the previous run before preparing another one.</p>
+
+<h2><a name="application-replay"></a>Replay in the same window</h2>
+<p>After a primary run completes, click <b>Refresh</b>. The open project, channel and initial amplitude must match. Select <b>Replay run…</b> and confirm the reset. The program checks the original archive, receipt, model and executable version. A damaged archive or changed conditions prevent replay.</p>
+<p>The replay gets its own ID and starts paused. The original changes are already scheduled. Click <b>Resume</b>. The comparison appears when the calculation completes. The button refers to the latest completed primary run in this window. It disappears after a replay. This dialog has no list for choosing an arbitrary archive.</p>
+
+<h2><a name="queue"></a>Connect to the background queue</h2>
+<p>Start the local dispatcher and choose <b>Calculate → Background runs…</b>. Click <b>Browse…</b> or enter the full path of the existing local directory passed to the dispatcher as <code>--workspace</code>. Use the folder containing <code>project.ini</code> to open a model. Use the dispatcher workspace to connect to its queue.</p>
+<p>Click <b>Connect</b> and wait for the job count. This dialog talks directly to the dispatcher. It does not require the web server.</p>
+<p><a href="#queue-start">Submit a snapshot</a> · <a href="#queue-control">Control a run</a> · <a href="#queue-recovery">Reconnect</a> · <a href="#queue-replay">Replay</a></p>
+
+<h2><a name="queue-start"></a>New run from a snapshot</h2>
+<ol>
+<li>Open the single-channel Fig5 in Designer. Finish editing the amplitude within the range 0 to 1. Applied edits may remain unsaved.</li>
+<li>Select <b>Start paused</b> to review the initial conditions before the first tick. <b>Interactive run</b> enables this pause automatically and lets you <a href="#schedule">schedule changes</a>.</li>
+<li>Click <b>Review parameters</b>. Check the project, revision, channel, amplitude and unsaved edit status. If the project has changed since review, choose <b>Do not send</b> and review the settings again.</li>
+<li>Click <b>Start in background</b>. Wait for the dispatcher to accept the job and record its run ID. If the reply is missing, <a href="#queue-recovery">check the original command</a>.</li>
+</ol>
+<p>The dispatcher sends an independent copy to a separate console process. Once it accepts the job, you can edit the project or close Designer and the browser. Keep the dispatcher running. The original project files stay unchanged.</p>
+
+<h2><a name="queue-control"></a>Control a queued run and read the result</h2>
+<p>Select a row by run ID. The “Client” column shows where the start command came from. The details below the table identify the source and result folder. For a snapshot, also check the process ID and revision. Two runs with the same amplitude can belong to different projects.</p>
+<p>Click <b>Pause</b> and wait for “Paused”. Click <b>Resume</b> to continue. To stop permanently, select <b>Cancel run…</b>, check the ID and click <b>Confirm cancellation</b>. Only recorded samples will be kept. <b>Do not send</b> dismisses the request before submission.</p>
+<p><b>Close</b> hides the queue and leaves accepted jobs in place. Allow the table to refresh when you reopen it. A full result requires “Completed”, 3,200 ticks and a receipt. The <a href="#browser">browser</a> can display a completed interactive run with its chart and journal.</p>
+
+<h2><a name="schedule"></a>Schedule amplitude changes by tick</h2>
+<p>Enable interactive mode when preparing a primary run. Once the pause is confirmed, enter an integer tick from the completed count through 3199 and an amplitude between 0 and 1 inclusive. A decimal point or comma is accepted. Click <b>Schedule</b> once for each row. Each run accepts up to 128 commands.</p>
+<p>Try an initial amplitude of 1. While paused before the first tick, enter these four changes in the order shown.</p>
+<table>
+<tr><th>Tick</th><th>Amplitude</th><th>Expected effect</th></tr>
+<tr><td>800</td><td>0.25</td><td>First assignment before the pulse begins</td></tr>
+<tr><td>800</td><td>0.75</td><td>The second assignment sets the first pulse height</td></tr>
+<tr><td>801</td><td>0.5</td><td>The first pulse retains its height of 0.75</td></tr>
+<tr><td>802</td><td>0.5</td><td>The repeated assignment remains in the journal</td></tr>
+</table>
+<p>Changes apply before the specified tick. At the same tick, they apply in the order accepted. The generator samples the amplitude at each pulse onset and holds it for eight ticks. In this example the height is 0.75 on ticks 800–807 and 0.5 on ticks 2400–2407. The pulses begin at 100 and 300 ms. After 3,200 ticks, check all four entries, including the assignment at tick 802 that leaves the chart unchanged.</p>
+<p><b>In Designer</b>, check the commands in submission order and the “Scheduled” and “Applied” counters. If another command arrives while you type, check the tick and the list. <b>Review input</b> retains the entered values without sending them. Click <b>Schedule</b> after review.</p>
+<p><b>In the queue</b>, wait for “Scheduled” and “Confirmed by worker” to agree after each submission. Until then, resume, cancellation and new changes are blocked. “Applied” counts actual assignments. Selecting a different row clears pending input. If application of a command is unconfirmed, check its number and the run state.</p>
+
+<h2><a name="queue-recovery"></a>Connection loss and retry</h2>
+<p>On connection loss the table retains the last known data. Check that the dispatcher is running with the same workspace and wait for reconnection. If the command was explicitly rejected, address the reported cause and review the current conditions.</p>
+<p>A missing reply may mean the job is already in the queue. Once connected, select <b>Retry same command</b>. The program keeps the original command ID and parameters. Wait for acknowledgement and check the run ID in the table. <b>Stop waiting</b> ends the wait without cancelling the calculation. Check the queue before submitting a fresh request to avoid creating a second job.</p>
+
+<h2><a name="queue-replay"></a>Replay a completed primary run</h2>
+<p>Select a primary run marked “Completed”. Select <b>Start replay paused</b> if needed. Click <b>Replay run…</b> and check the original run ID and receipt digest. Choose <b>Start replay</b> or <b>Do not send</b>.</p>
+<p>The new run uses the original snapshot and the accepted schedule. You can replay it without opening the old project in Designer. During replay you can control execution but cannot add changes. Start a new primary experiment to change the conditions.</p>
+<p>The comparison covers the conditions, sequence of applied changes and all nine recorded columns. Check the match verdict or the first difference. A cancelled or failed run has no full comparison. The original and replay have separate IDs and receipts. Matching your own recording alone does not establish reproduction of the published result.</p>
+
+<h2><a name="browser"></a>Continue in the browser</h2>
+<p>Open “Управление” in the local portal using the same dispatcher. Locate Designer by its process ID and open “Параметры”. Choose “В окне Проектировщика” for the open model or “В фоне по снимку” for a background snapshot. To change the amplitude before starting, click “Применить” first. “Запустить исходный Fig5” uses the original configuration with amplitude 1 regardless of edits in the window.</p>
+<p>To continue an existing experiment, find its run ID in the selected window or in the queue shared by the browser and the desktop dialog. Keep Designer open for a run in that process. For a background run, open the result in the browser to compare the traces with the journal.</p>
+</body></html>
