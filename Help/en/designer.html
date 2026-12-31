@@ -8,6 +8,7 @@ Build a model on the diagram, connect components and run the simulation. Use Wat
 <p>Choose <b>File → Load Config</b> and select the configuration file. Check the directory, especially when comparing projects with the same name. Use <b>Copy Config Folder Path</b> to copy the open project's directory path.</p>
 <p><b>Create Simple</b> offers to create a folder automatically or let you select one. Use an empty folder for a new model. To configure the project during creation, choose <a href="configuration-wizard.html">Create Wizard</a>. Use <b>Config Options</b> to edit an open project's settings.</p>
 <p>Before replacing the model, choosing <b>Close Config</b> or exiting, check where the latest edits are saved. Make a separate copy before comparing revisions.</p>
+<p>Choose an entry under <b>Recent Configs</b> to open a recent project. For identical names, hover over the entry and check its path in the tooltip before selecting it.</p>
 <h2><a name="save"></a>Saving and recovering a project</h2>
 <p><b>File → Save Config</b> saves a consistent set of files. A complete copy includes the model, its parameters and interface settings. Check the paths of any external files when moving a project.</p>
 <p>After an interrupted save, reopen the project in its original folder. Before loading the configuration, NeuroModeler checks <code>.rdk-save.pending</code> and restores the previous set of files when necessary. For the first save of a new model, select the folder again in the wizard. If a file is in use, close it and reopen the project. Keep the journal and supporting directories in place until recovery completes.</p>
@@ -27,6 +28,20 @@ Build a model on the diagram, connect components and run the simulation. Use Wat
 <h2><a name="libraries"></a>Class sources</h2>
 <p><b>Choose Build Storage Mode</b> specifies library order. Its title shows the current mode number. Mode 1 loads static libraries followed by runtime libraries. Mode 2 includes mock libraries between them. Mode 3 uses mock and runtime libraries.</p>
 <p>To reproduce an experiment, verify the implementation behind the class name. Check the build contents and test the response to a known input. Save the project before switching modes.</p>
+<h2><a name="layout"></a>Workspace and separate controls</h2>
+<p>Open <b>Window → Layout</b>. In <b>Studio</b> the main window contains the menus and toolbars. <b>Show Control Bar</b> toggles a separate control bar. In <b>Control Bar</b> mode the separate bar remains visible and the main window hides its menus and toolbars. Both windows control the same project.</p>
+<p><b>Control Bar Always on Top</b> keeps the bar above other windows. Use <b>Show Workspace</b> to reveal a hidden workspace. Select <b>Studio</b> to restore its menus. In the logger title bar <b>Dock / undock</b> detaches the log or returns it to the current layout. <b>Close</b> hides it. Use <b>Logger</b> to show it again.</p>
+<p><b>View → Restore window layout</b> clears saved window and panel positions, including project, inspector and structural training settings. <b>Reset interface preferences</b> also restores automatic interface and plot density and the light theme. <a href="designer.html#preset">Save a named layout</a> first to recall your arrangement later.</p>
+<h2><a name="preset"></a>Named workspace layouts</h2>
+<p>Arrange panels for signal monitoring. Choose <b>Window → Workspace layout → Save as "Monitoring"…</b>. Saving again replaces that entry. Move one panel and select <b>Monitoring</b> to check that it returns. Use <b>Model</b> and <b>Debug</b> in the same way. These entries store window geometry and panel arrangement. Save the model separately.</p>
+<p><b>Capture factory layout</b> stores the current layout in the <b>factory</b> slot. <b>Reset to factory layout</b> reads that slot. Selecting a layout with no stored settings leaves the window unchanged.</p>
+<h2><a name="theme"></a>Colour theme</h2>
+<p>Choose <b>Light</b> or <b>Dark</b> in <b>View → Theme</b>. The program remembers the selection for the next launch. Check that you can distinguish signal traces and labels against the new background.</p>
+<h2><a name="hosts"></a>Component forms</h2>
+<p>For a component with a registered form, choose <b>GUI...</b> from the <a href="modern-diagram.html#class">node menu</a>. Check the component name and channel. Moving the form keeps the same model component.</p>
+<p>Under <b>Window</b>, <b>Component GUI Tab Host...</b> opens the main tab area. <b>Component GUI Secondary Host...</b> opens the secondary window. On the form, <b>To Tab</b> and <b>To Secondary</b> move it to the main tabs and the secondary window respectively. <b>To MDI</b> returns it to the workspace, where it may appear as a docked panel.</p>
+<p>Right-click the free edge of this command strip. <b>Detach</b> floats the form. <b>Attach to MDI</b> returns it to the workspace. <b>Move to Tab Host...</b> offers a choice of tab areas. <b>Move to Secondary Host</b> moves the form to the second window. Available commands depend on the current placement.</p>
+<p>A library can register additional window commands. The library sets their titles and menu paths. For a single-instance form, using the command again raises its existing window.</p>
 <nav>
         <h2>Table of Contents</h2>
         <ul>
