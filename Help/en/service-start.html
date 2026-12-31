@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starting the portal, dispatcher and compute server</title>
+    <link rel="stylesheet" href="../styles/help.css">
+</head>
+<body>
+    <p><a href="index.html">NeuroModeler</a> &nbsp; / &nbsp; <a href="gui-start.html">Starting the desktop application</a></p>
+    <h1>Starting the portal, dispatcher and compute server</h1>
+    <p>Start the portal to read the manual or study archived signals. Add the dispatcher and console to run a new experiment on your computer. Two researchers working with a shared model will also need a compute server. In all three cases, each researcher uses a browser to open the portal on their own workstation.</p>
+    <p><a href="#portal">View the archive</a> · <a href="#dispatcher">Run a simulation</a> · <a href="#optional">Open a window or start a series</a> · <a href="#compute">Prepare a server</a> · <a href="#servers">Connect to a project</a> · <a href="#recovery">Restore a connection</a></p>
+
+    <h2><a name="info"></a>Directories and command help</h2>
+    <p>The examples use an illustrative <code>NM-Lab</code> folder in the user's home directory on each machine. Substitute your own paths. Use matching program versions with the supplied Qt libraries and plugins. Specify each option once and give the full path, including the filename where required. Do not append filenames as positional arguments.</p>
+    <ul>
+        <li>The <code>portal</code> folder contains the portal and dispatcher executables. Its <code>portal/data</code> folder holds the approved archives. The first exercise does not require the dispatcher.</li>
+        <li>The <code>runtime</code> folder contains <a href="console.html">NeuroModelerConsole</a> and its supporting files. The <code>Fig5</code> folder is a copy of <code>Configs/SpikeSamples/NM-Neurons/Article2022/Fig5</code>. Check for <code>project.ini</code>, <code>Model_00.xml</code>, <code>Parameters_00.xml</code>, <code>Interface.xml</code> and <code>README.md</code>. Leave these inputs unchanged during the exercise.</li>
+        <li>Give the local queue a separate writable <code>queue</code> directory outside both the source project and the program folder. Start with an empty directory on first use. Keep the entire directory in place to continue later.</li>
+    </ul>
+    <p>All three programs accept <code>--help</code> or <code>-h</code> for a summary. Windows also accepts <code>-?</code>. Extended help via <code>--help-all</code> includes Qt options. Request help separately, for example <code>.\NeuroModelerPortal.exe --help</code> in PowerShell or <code>./NeuroModelerPortal --help</code> in Bash from the program folder.</p>
+    <p>Use only the block for your operating system in each example. In a multiline command the continuation character must come last on the line. This is a backtick in PowerShell and a backslash in Bash.</p>
+
+    <h2><a name="portal"></a>NeuroModelerPortal. Viewing the local archive</h2>
+    <ul>
+        <li><code>--port</code> selects a port on this computer. The default is 18724. Use 0 to let the system choose a free port. For a stable address, select an available number from 1 to 65535.</li>
+        <li><code>--data-dir</code> selects the archive directory. It defaults to <code>data</code> beside the portal executable. The directory must contain only <code>Fig5.json</code>, <code>Fig5.dat</code> and <code>Iris2022.json</code>. The program checks the size and checksum of each file. Extra hidden files, subdirectories and links are rejected. Avoid links in the path to the directory as well.</li>
+        <li><code>--workspace</code> enables management through a separate local dispatcher. Supply the absolute path of an existing local queue directory. Omit this option for the first exercise.</li>
+    </ul>
+    <p><b>Windows, PowerShell</b></p>
+    <pre class="sh">$nm="$HOME\NM-Lab"
+&amp; "$nm\portal\NeuroModelerPortal.exe" --port 0 --data-dir "$nm\portal\data"</pre>
+    <p><b>Linux, Bash</b></p>
+    <pre class="sh">nm="$HOME/NM-Lab"
+"$nm/portal/NeuroModelerPortal" --port 0 --data-dir "$nm/portal/data"</pre>
+    <p><b>Check.</b> Wait for the address to appear and copy the entire line into a browser on the same computer. Open Publications («Публикации»), select Fig5 or Iris2022 and make a measurement on the archive. This creates no new job. If no address appears, check the archive directory and port availability. The portal leaves it to you to open the browser and start the dispatcher.</p>
+    <p>Stop this portal instance before continuing. In a regular terminal press <b>Ctrl+C</b>. Changing the port changes the browser address. Course progress and details of commands awaiting confirmation may be unavailable at a different address.</p>
+
+    <h2><a name="dispatcher"></a>NeuroModelerDispatcher. Independent runs on the workstation</h2>
+    <p>The dispatcher manages the queue. A separate console process performs each simulation. Start the dispatcher in the first terminal. The first three options below are required.</p>
+    <ul>
+        <li><code>--workspace</code> selects the local directory holding the queue, copies of the input files and results. The dispatcher can create a missing directory. Only one dispatcher can use a queue at a time.</li>
+        <li><code>--console</code> specifies the NeuroModelerConsole executable. Check that your account can run it.</li>
+        <li><code>--fig5</code> selects the original Fig5 directory containing <code>project.ini</code>. Supply the model files here. The archived signals for comparison have a separate location.</li>
+        <li><code>--data-dir</code> overrides the default <code>data</code> directory beside the dispatcher. The same requirements apply as for the portal. Use the same approved archives for both programs.</li>
+    </ul>
+    <p><b>Windows, PowerShell</b></p>
+    <pre class="sh">$nm="$HOME\NM-Lab"
+&amp; "$nm\portal\NeuroModelerDispatcher.exe" `
+    --workspace "$nm\queue" `
+    --console "$nm\runtime\NeuroModelerConsole.exe" `
+    --fig5 "$nm\Fig5"</pre>
+    <p><b>Linux, Bash</b></p>
+    <pre class="sh">nm="$HOME/NM-Lab"
+"$nm/portal/NeuroModelerDispatcher" \
+    --workspace "$nm/queue" \
+    --console "$nm/runtime/NeuroModelerConsole" \
+    --fig5 "$nm/Fig5"</pre>
+    <p>Wait for <code>READY</code>. Leave the first terminal open. In a second terminal on the same computer, using the same account, connect the portal to the same queue directory.</p>
+    <p><b>Windows, PowerShell</b></p>
+    <pre class="sh">$nm="$HOME\NM-Lab"
+&amp; "$nm\portal\NeuroModelerPortal.exe" --workspace "$nm\queue"</pre>
+    <p><b>Linux, Bash</b></p>
+    <pre class="sh">nm="$HOME/NM-Lab"
+"$nm/portal/NeuroModelerPortal" --workspace "$nm/queue"</pre>
+    <p><b>Check the queue connection.</b> Open the printed address. In Control («Управление»), wait for the job list. An empty queue is acceptable. If the dispatcher is unavailable, check its readiness message and both paths to the queue. Seeing the page alone does not establish a connection.</p>
+    <ol>
+        <li>In the original experiment panel keep the standard mode, select Start paused («Начать с паузы») and press Run original Fig5 («Запустить исходный Fig5») once.</li>
+        <li>Wait until the job is paused with zero completed ticks. Note the run number. Refresh the page and find the same entry.</li>
+        <li>Resume the selected job. Wait for 3200 ticks to finish and open its result. Check the numerical comparison with the archive separately. The job number confirms acceptance. You need the result to assess agreement between signals.</li>
+    </ol>
+    <p>Before shutting down, wait for the runs to finish or for cancellation to be confirmed. Then stop the portal and dispatcher in their terminals. Closing the tab or stopping those programs does not by itself cancel a running Fig5 console. A paused console also remains in memory. The next local jobs cannot start while the dispatcher is down.</p>
+
+    <h2><a name="optional"></a>Dispatcher options for the Designer and Iris2022</h2>
+    <p>Add the required options to the dispatcher command before executing it. To change an existing setup, first finish current work and stop the previous dispatcher. Keep the same workspace path.</p>
+    <ul>
+        <li><code>--gui</code> specifies the separate desktop application executable. Append <code>--gui "$nm\runtime\NeuroModeler.exe"</code> on Windows or <code>--gui "$nm/runtime/NeuroModeler"</code> on Linux. Start the dispatcher in a graphical session. Select Open Fig5 copy («Открыть копию Fig5») and confirm. Check the new instance number. The new copy opens without starting the experiment. Without this option, existing available windows are still accessible.</li>
+        <li><code>--iris2022</code> selects the original profile directory for an independent series. Append <code>--iris2022 "$nm\Iris2022"</code> on Windows or <code>--iris2022 "$nm/Iris2022"</code> on Linux. Copy the profile from <code>Configs/StructuralTraining/Catalog/Profiles/Iris2022</code> to a location separate from the queue. The profile must contain exactly its six original files, including <code>input_data.txt</code>. Neither directory may be inside the other. On the Iris2022 page choose New series («Новая серия…») and check the conditions before confirming. The series can take several hours. The archive is also available without a new run.</li>
+    </ul>
+    <p>To see the application window use a regular graphical session. If the current terminal is still configured for headless use, open a fresh terminal in that session and start the dispatcher there.</p>
+
+    <h2><a name="compute"></a>NeuroModelerCompute. Preparing the compute host</h2>
+    <p>The shared project requires a network build with <code>NMSDK_PORTAL_NETWORK=ON</code>, Qt Network and OpenSSL 3. Arrange the two configurations with the administrator. The <code>service.json</code> file stays on the compute host. Each participant uses their own <code>client.json</code> file on the workstation. The examples place these files in the respective <code>settings</code> folders. Keep personal connection credentials on the machines for which they were provisioned.</p>
+    <p>Prepare the approved programs and a separate copy of the original Fig5 on the compute host. In its terminal specify all four options using absolute local paths.</p>
+    <ul>
+        <li><code>--config</code> selects the server configuration file containing a specific interface address, port, machine number and participant list. This is the service configuration. A model project file is unsuitable here.</li>
+        <li><code>--workspace</code> points to the existing, writable <code>compute</code> directory outside the model and program directories. It holds the shared project identity and participant queues. Do not start a second server in this directory.</li>
+        <li><code>--console</code> specifies the approved console executable on the compute host. The server examines its available components during startup.</li>
+        <li><code>--fig5</code> selects the approved project directory on that machine. It must match the participants' original Fig5.</li>
+    </ul>
+    <p><b>Windows, PowerShell</b></p>
+    <pre class="sh">$nm="$HOME\NM-Lab"
+&amp; "$nm\portal\NeuroModelerCompute.exe" `
+    --config "$nm\settings\service.json" `
+    --workspace "$nm\compute" `
+    --console "$nm\runtime\NeuroModelerConsole.exe" `
+    --fig5 "$nm\Fig5"</pre>
+    <p><b>Linux, Bash</b></p>
+    <pre class="sh">nm="$HOME/NM-Lab"
+"$nm/portal/NeuroModelerCompute" \
+    --config "$nm/settings/service.json" \
+    --workspace "$nm/compute" \
+    --console "$nm/runtime/NeuroModelerConsole" \
+    --fig5 "$nm/Fig5"</pre>
+    <p><b>Check.</b> Wait for <code>READY</code> followed by a port number. Compare it with the agreed port in the participant's settings. This is the compute server port. Continue to open the local portal address in the browser. Server readiness alone does not guarantee that all required model components are present.</p>
+
+    <h2><a name="servers"></a>Dispatcher options for server selection and project checks</h2>
+    <p>On each participant's workstation the dispatcher option <code>--servers</code> takes the absolute path to the agreed server list file. The list is empty without this option. A dispatcher built without networking rejects the option. Each workstation uses its own local queue. Leave the compute server workspace on the compute host.</p>
+    <p>Before checking compatibility, the list only shows entries from local settings. The dispatcher contacts the selected machine. Both endpoints verify certificates. The dispatcher sends the five approved original Fig5 files and a description of the simulation conditions. The server compares them against its own copy and checks for required components. This procedure is specific to the shared Fig5 project. It does not support uploading arbitrary projects or running the Iris2022 series on that server.</p>
+    <p>Use the following command in place of the first command for <a href="#dispatcher">local runs</a>. Make sure the previous dispatcher for that queue is no longer running.</p>
+    <p><b>Windows, PowerShell</b></p>
+    <pre class="sh">$nm="$HOME\NM-Lab"
+&amp; "$nm\portal\NeuroModelerDispatcher.exe" `
+    --workspace "$nm\queue" `
+    --console "$nm\runtime\NeuroModelerConsole.exe" `
+    --fig5 "$nm\Fig5" `
+    --servers "$nm\settings\client.json"</pre>
+    <p><b>Linux, Bash</b></p>
+    <pre class="sh">nm="$HOME/NM-Lab"
+"$nm/portal/NeuroModelerDispatcher" \
+    --workspace "$nm/queue" \
+    --console "$nm/runtime/NeuroModelerConsole" \
+    --fig5 "$nm/Fig5" \
+    --servers "$nm/settings/client.json"</pre>
+    <ol>
+        <li>Wait for <code>READY</code>. As for local runs, start the portal in a second terminal with the same <code>queue</code> directory and open its address.</li>
+        <li>In Control («Управление») choose Local network servers («Серверы локальной сети»), select a server and press Check compatibility («Проверить совместимость»). Check the machine, your participant number, project and server console checksum against the agreed configuration. Resolve any mismatch before proceeding. Check compatibility again when changing servers.</li>
+        <li>Press Open shared project («Открыть общий проект»). To check the setup, select two CSNM soma segments, choose Start paused («Начать с паузы»), press Prepare run («Подготовить расчёт») and review the conditions before confirming. The shared project offers two or three segments. The IaF model and input pulses stay unchanged in this comparison.</li>
+        <li>The second participant can use their own account to run the three-segment variant. Check participant and run numbers. The first variant should still be paused. Resume it from the first workstation. Compare the results once both runs finish. Participants share a history and control their own runs. Replaying a colleague's result creates a separate entry.</li>
+    </ol>
+
+    <h2><a name="recovery"></a>Connection loss and recovery</h2>
+    <p>If a reply is lost, the run may already have started. Keep the tab and the original portal address. To reconnect to the local queue, restart any missing programs with the same workspace and check the job number. Leave lock files and queue records intact.</p>
+    <p>For a shared project check the original server again and open the same project. Press Check command («Сверить команду»). If the record is found, check its status. Use Repeat same command («Повторить ту же команду») only after an explicit reply that the command is absent. A connection failure does not establish that the request was rejected. If you have lost the tab or changed the portal address, check the run history, authorship and experiment conditions first. When in doubt, consult the administrator before sending another request.</p>
+    <p>For runs using a modified model, see <a href="portal-runs.html">Designer and background runs with Fig5</a>.</p>
+</body>
+</html>
