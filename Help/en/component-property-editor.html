@@ -12,70 +12,50 @@
 
     <div class="divider"></div>
 
-    <h2>Overview</h2>
-    <p>The Component Property Editor allows you to view and modify properties of selected components in your neural network model. It provides an interface for changing component parameters, viewing property values, and managing component configurations.</p>
+    <h2>Help for the current selection</h2>
+    <p>Open <strong>Window → Components Control</strong>. Select a component and a property row. Press <kbd>F1</kbd> in that row to look up the library, component type and property. During an inline edit, a tooltip describes the field and the editor keeps focus. In the component tree, F1 opens the type description. With focus in the inspector and no row selected, F1 opens this page. In a menu, help follows the highlighted command.</p>
+    <p>The <strong>F1</strong> button next to the toolbar opens the reference even without a selected row. If the type cannot be identified, search by name and check the library. Type and property descriptions are in Russian.</p>
 
-    <h2>Accessing the Widget</h2>
-    <p>The Component Property Editor is typically displayed in a dock widget or panel within the main application window. It automatically updates when you select a component from the Components List or the diagram view.</p>
+    <h2>Changing one property</h2>
+    <p>Check the channel, the full component path and the section first. Different components may use the same property name. To verify a change, stop the simulation and use a project copy.</p>
 
-    <h2>Features</h2>
+    <h3><a name="edit"></a>Editing a value</h3>
+    <p>Select a row in the inspector and press <kbd>F2</kbd>, choose <strong>Edit value…</strong> or double-click the value cell. Enter the value and press <kbd>Enter</kbd>. For a checkbox property, use the checkbox itself. Group headings cannot be edited.</p>
+    <p>If the change is rejected, check the format and the property constraints. Read the value back after the edit. To write the modified model to the project files, use the separate <a href="designer.html#save">save command</a>.</p>
+
+    <h3><a name="multiline"></a>Multiline values</h3>
+    <p>A multiline value opens in a separate editor. Check the rows and delimiters. Use <strong>OK</strong> or <kbd>Ctrl+Return</kbd> to submit the modified text for validation. <strong>Cancel</strong> closes the dialog without submitting the edit. The model may still reject a value accepted by the dialog.</p>
+
+    <h3><a name="clipboard"></a>Clipboard</h3>
     <ul>
-        <li><strong>Property Display:</strong> Shows all properties of the selected component</li>
-        <li><strong>Property Editing:</strong> Allows you to modify property values directly</li>
-        <li><strong>Component Selection:</strong> Integrated with the Components List widget for easy component selection</li>
-        <li><strong>XML View:</strong> View and edit component properties in XML format</li>
-        <li><strong>Scope Settings:</strong> Set properties for current component, globally, or for component owner</li>
+        <li><strong>Copy Name To Clipboard</strong> copies the property name. A favorite in the inspector uses the underlying field name, which can differ from its label.</li>
+        <li><strong>Copy Value To Clipboard</strong> in the inspector copies the text value stored in the row. The auxiliary list copies the displayed text, which may be abbreviated.</li>
+        <li><strong>Paste Value From Clipboard</strong> in the inspector submits text to the selected property. This command does not apply to checkbox values. In the auxiliary list, pasting changes the cell data. Read the value back in the inspector to verify the result.</li>
     </ul>
 
-    <h2>Usage</h2>
+    <h3><a name="reload"></a>Reading values again</h3>
+    <p><strong>Reload</strong> at the bottom of the inspector repopulates the property list from the model. The project on disk remains unchanged. To refresh the component list, use <a href="components-list-widget.html#tree">Reload Tree</a>.</p>
 
-    <h3>Selecting a Component</h3>
-    <ol>
-        <li>Select a component from the <a href="components-list-widget.html">Components List</a> widget</li>
-        <li>The Property Editor will automatically display all properties of the selected component</li>
-        <li>Properties are organized by category (Parameters, State, Inputs, Outputs)</li>
-    </ol>
-
-    <h3>Editing Properties</h3>
-    <ol>
-        <li>Navigate to the property you want to modify</li>
-        <li>Click on the property value to edit it</li>
-        <li>Enter the new value</li>
-        <li>Use the <strong>Set</strong> button to apply changes to the current component</li>
-    </ol>
-
-    <h3>Setting Property Scope</h3>
+    <h2><a name="global"></a>Applying one value to a group of components</h2>
+    <p>Select a row with a verified value. Note the component class and field name. Choose one of the following commands, then select the root of the branch in the dialog. The selection rule applies to the root itself and its descendants.</p>
     <ul>
-        <li><strong>Set:</strong> Applies the property value to the currently selected component</li>
-        <li><strong>Set Global:</strong> Sets the property value globally for all components of this type</li>
-        <li><strong>Set Global Owner:</strong> Sets the property value for the component owner and all its children</li>
+        <li><strong>Set Global</strong> applies the value to the same field on components whose class identifier matches that of the source component.</li>
+        <li><strong>Set Global Owner</strong> also requires the immediate owner's class to match the class of the source component's owner. A node without an owner cannot meet this condition.</li>
     </ul>
+    <p>Consider two components of the same class whose owners have different classes. The second command narrows the selection. If both owners have the same class, both branches may qualify. Read back the expected changes and check at least one component outside the selection. The command does not confirm that all writes succeeded.</p>
 
-    <h3>Viewing XML</h3>
-    <p>Click the <strong>Show XML</strong> button to view the component's properties in XML format. This is useful for advanced users who need to see the raw property structure.</p>
+    <h2><a name="xml"></a>Properties in XML format</h2>
+    <p><strong>Show XML</strong> on the toolbar and <strong>Show XML…</strong> in the row menu open a section of the selected component. Check the window title. State, inputs and outputs each have their own section. In the tabbed view, Favorites requests the parameter section. The window does not open for an empty component path.</p>
+    <p><strong>Set</strong> submits the edited text to the model. <strong>Reload</strong> replaces the text with values from the model. <strong>Default All</strong> requests the component defaults without traversing descendants and reloads the section. <strong>Close</strong> closes the dialog. Check the affected fields in the inspector after a change.</p>
 
-    <h2>Property Categories</h2>
-    <ul>
-        <li><strong>Parameters:</strong> Configurable parameters that affect component behavior</li>
-        <li><strong>State:</strong> Internal state variables of the component</li>
-        <li><strong>Inputs:</strong> Input properties that receive data from other components</li>
-        <li><strong>Outputs:</strong> Output properties that send data to other components</li>
-    </ul>
+    <h2><a name="favorites"></a>One field in several sections</h2>
+    <p>The Favorites tab appears when favorites are available. For a field with several roles, <strong>Show in all matching sections</strong> displays it under each matching role. Clear the checkbox to use the first matching role in this order — parameter, output, input, state. Several rows can represent a single property. Check the nested component path before editing it.</p>
 
-    <div class="info">
-        <strong>Tip:</strong> Property changes take effect immediately. You can see the results in real-time if your model is running.
-    </div>
-
-    <h2>Related Widgets</h2>
-    <ul>
-        <li><a href="components-list-widget.html">Components List Widget</a> - Select components to edit</li>
-        <li><a href="components.html">Working with Components</a> - General component information</li>
-        <li><a href="modern-diagram.html">Modern Diagram Widget</a> - Visual component editor</li>
-    </ul>
+    <h2>Related topics</h2>
+    <p><a href="components-list-widget.html">Components list</a> · <a href="components.html">Model components</a> · <a href="modern-diagram.html">Diagram</a></p>
 
     <div class="divider"></div>
 
     <p><a href="index.html">NeuroModeler</a> &nbsp; / &nbsp; <a href="designer.html">Design</a></p>
 </body>
 </html>
-
