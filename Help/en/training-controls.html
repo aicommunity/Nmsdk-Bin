@@ -6,14 +6,28 @@
 <p>Editors are locked during calculation to preserve run conditions. A disabled command has a tooltip explaining why. Pause keeps the current state. Finish or stop the run before editing its inputs.</p>
 <p><a href="#keys">Control bar</a> &nbsp; · &nbsp; <a href="#more">More menu</a> &nbsp; · &nbsp; <a href="#status">Reading progress</a> &nbsp; · &nbsp; <a href="#navigation">Navigation</a></p>
 <h2><a name="keys"></a>Control bar</h2>
-<p>Train (Ctrl+Enter) runs the selected protocol; its tooltip indicates which rows will be trained. Pause and Resume (F8) suspend and continue. Step (F10) advances to a presentation boundary. Historical playback can stop at an evaluation response and provides a contextual bar below the command strip for stepping and switching to free exploration. Stop (Shift+F8) cancels the remaining queue.</p>
-<p>Check (Ctrl+Shift+Enter) presents selected rows to the trained structure (its tooltip shows the selected count). Repeat (Ctrl+Shift+R) reuses the saved inputs and settings of the original training run. Train uses your current edits. Restore (Ctrl+Shift+Z) loads the component snapshot taken before the last operation. Other channel components are outside that snapshot. Report (Ctrl+Alt+R) saves the experiment and opens its results.</p>
+<p>Select the rows you need and check the <a href="training-protocols.html">protocol</a>. Hover over <b>Train</b> to see which data will be used. The state of the model determines which commands are available.</p>
+<ul>
+<li><b>Train</b> (Ctrl+Enter) runs the selected protocol under the current conditions.</li>
+<li><b>Pause</b> and <b>Resume</b> (F8) suspend and continue automatic execution. Pausing preserves the ongoing calculation.</li>
+<li><b>Step</b> (F10) advances to the next boundary. For <a href="training-history.html#steps">historical replay</a>, this may be a recognition response. A single Step can span many model ticks.</li>
+<li><b>Stop</b> (Shift+F8) cancels the rest of the queue. Check how many results were obtained before comparing them.</li>
+</ul>
+<ul>
+<li><b>Check</b> (Ctrl+Shift+Enter) presents selected rows to the trained structure without training. Its tooltip shows the number selected.</li>
+<li><b>Repeat</b> (Ctrl+Shift+R) returns to the saved conditions of the previous training run. Choose Train to use your current edits.</li>
+<li><b>Restore</b> (Ctrl+Shift+Z) loads a snapshot of the component from before the last operation. Other components on the channel are outside this snapshot. To return to a specific run, <a href="training-results.html#archive">load the selected structure</a>.</li>
+<li><b>Report</b> (Ctrl+Alt+R) saves the selected experiment and opens its report. Enable full traces first if you need the waveforms.</li>
+</ul>
 <h2><a name="more"></a>More menu</h2>
-<p>Reset model resets the simulation. Read from model refreshes the form after changes to the configuration. Open experiment loads an archive. Save the structure and results you need before replacing the current state.</p>
+<p>Save the results you need once the run has stopped. <b>Reset model</b> restores the initial component state. For a historical sequence, it restores the initial protocol state or reopens the configuration. <b>Read from model</b> reloads the current configuration. <b>Open experiment…</b> prompts for <code>experiment.json</code>. Check the archive settings before replacing the structure.</p>
 <h2><a name="status"></a>Reading progress</h2>
 <p>In normal runs training and control presentations are separate stages. Calibration includes measurements and verification. Each historical stage contains training and evaluation of all 150 items. Stage 6/14 · checked 37/150 means five full stages have finished. The bar tracks completed checks. Times in seconds are model times.</p>
 <p>Iteration count depends on convergence. The limit caps duration. If reached, inspect the partial structure, settings and threshold. A stopped run is incomplete. Use Restore to return to the previous snapshot.</p>
 <h2><a name="navigation"></a>Navigation</h2>
-<p>Alt+Home opens the catalog, Ctrl+O opens a configuration, Ctrl+S saves it. Ctrl+Shift+O opens a dataset with focus in the editor. F1 opens a relevant topic. F2 in a plot opens its legend. In the guide Ctrl+F focuses page search. Select a match and use Back and Forward to navigate. RU/EN switches guide language.</p>
+<p>Select Structural training on the start screen and click <b>Open</b>. Use Mode to switch windows or select <b>Choose Mode…</b>. In View, you can select the dark theme and set an initial mode or enable Show Mode Chooser. Language offers the system default, Russian and English. Restart the program to apply your language to all windows.</p>
+<p><b>Interface density</b> offers automatic, normal and compact layouts. <b>Chart display</b> offers automatic, detailed, compact and monitoring modes. Display settings do not change simulation frequency. In narrow windows, click <b>Patterns</b> to focus the table.</p>
+<p>Alt+Home opens the catalog, Ctrl+O opens a configuration and Ctrl+S saves the project. Ctrl+Shift+O opens a <a href="training-data.html#encoding">pattern dataset</a> when the editor has focus. F2 displays the plot legend. Focus a control or highlight a menu option and press F1 to see its topic.</p>
+<p>In Help, choose <a href="training.html">Structural training guide</a>, <a href="index.html">All NeuroModeler guides</a>, <a href="#keys">Commands and shortcuts</a> or <b>Context help (F1)</b>. In the guide, Ctrl+F focuses search. You can go to the home page, navigate back or forward and switch languages. In the image viewer you can fit the image, restore 100%, zoom out or zoom in.</p>
 <hr><p><a href="training.html">Structural training</a></p>
 </body></html>
