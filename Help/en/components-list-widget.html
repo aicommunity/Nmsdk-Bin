@@ -12,109 +12,52 @@
 
     <div class="divider"></div>
 
-    <h2>Overview</h2>
-    <p>The Components List Widget provides a hierarchical tree view of all components in your neural network model. It displays components in calculation order, showing the nested structure of your model, and allows you to browse and select components to view their properties.</p>
+    <h2><a name="tree"></a>Component tree</h2>
+    <p>Open <strong>Window → Components Control</strong>. Each node represents a component. Nested rows show its children. Select a row before opening its context menu. In compact mode, the <strong>☰</strong> button shows or hides the tree. The button may be hidden when the tree is embedded.</p>
+    <p>Enter part of a name or path in the filter. Clear it to check the order of neighboring nodes. <strong>Reload Tree</strong> requests a view update. To read only the properties again, use <a href="component-property-editor.html#reload">Reload in the inspector</a>.</p>
 
-    <h2>Accessing the Widget</h2>
-    <p>The Components List Widget is typically displayed in a dock panel in the main application window. It's automatically created when the application starts and is one of the primary interfaces for component navigation.</p>
+    <h2>Component position and name</h2>
+    <p>The full name gives the path from the model to the component. Short names can coincide in different branches. Stop the simulation, save a project copy and verify the path before changing the structure.</p>
 
-    <h2>Features</h2>
+    <h3><a name="move"></a>Changing the order</h3>
+    <p><strong>Move up</strong> and <strong>Move down</strong> move the component by one position among the children of its owner. In the tree you can use <kbd>Shift+↑</kbd> and <kbd>Shift+↓</kbd>. A node already at the requested boundary stays in place. Check the calculation order after moving a node.</p>
+
+    <h3><a name="rename"></a>Renaming a component</h3>
+    <p><strong>Rename</strong> displays the current short name. Enter a new nonempty name and confirm. Read back the full path and check references to the component, including watch settings.</p>
+
+    <h3><a name="delete"></a>Deleting a component</h3>
+    <p><strong>Delete</strong> removes a component from the model. Cancel the dialog to keep the component. Release <kbd>Shift</kbd> before invoking this command. Holding Shift alone bypasses confirmation. After deletion, check the branch and its diagram links.</p>
+
+    <h3><a name="copy"></a>Copying names</h3>
     <ul>
-        <li><strong>Hierarchical Tree:</strong> Displays components in a tree structure showing parent-child relationships</li>
-        <li><strong>Calculation Order:</strong> Components are listed in the order they are calculated</li>
-        <li><strong>Component Selection:</strong> Click to select components and view their properties</li>
-        <li><strong>Property Tabs:</strong> View parameters, state, inputs, outputs, and favorites</li>
-        <li><strong>Property Editing:</strong> Edit component properties directly from the list</li>
-        <li><strong>Component Filtering:</strong> Search and filter components by name</li>
-        <li><strong>Channel Selection:</strong> Switch between calculation channels</li>
-        <li><strong>Context Menu:</strong> Access component operations (delete, rename, reset, etc.)</li>
+        <li><strong>Copy name to Clipboard</strong> copies the last part of the path.</li>
+        <li><strong>Copy long name to Clipboard</strong> copies the full path with periods as separators.</li>
+        <li><strong>Copy class to Clipboard</strong> copies the class name if it can be identified. Many instances can share one class.</li>
     </ul>
 
-    <h2>Usage</h2>
+    <h2>Calculation and settings</h2>
+    <p>These commands act on the selected node. Selecting the root can affect the entire model. Record the channel and initial state when comparing experiments.</p>
 
-    <h3>Browsing Components</h3>
-    <ul>
-        <li>Expand tree nodes to see nested components</li>
-        <li>Collapse nodes to hide sub-components</li>
-        <li>Use the filter box to search for specific components</li>
-        <li>Components are displayed in calculation order</li>
-    </ul>
+    <h3><a name="state"></a>State and calculation</h3>
+    <p><strong>Init</strong> requests initialization. <strong>UnInit</strong> ends the initialized object's lifecycle. <strong>Reset</strong> requests a state reset. <strong>Calculate</strong> sets the calculation target to the selected node and invokes the calculation in the environment. For a controlled channel step, use the <a href="designer.html#run">Designer commands</a>.</p>
 
-    <h3>Selecting Components</h3>
-    <ol>
-        <li>Click on a component in the tree to select it</li>
-        <li>The component's properties will be displayed in the property tabs</li>
-        <li>The selected component will also be highlighted in the diagram view</li>
-    </ol>
+    <h3><a name="defaults"></a>Default parameters</h3>
+    <p><strong>Default</strong> requests the default parameters of the selected object. Values from the saved project are not loaded. Release <kbd>Shift</kbd> first to see the confirmation prompt. The application attempts to restore links with the owner. Check parameters, ports and links afterwards.</p>
 
-    <h3>Viewing Component Properties</h3>
-    <p>The widget provides several tabs for viewing component information:</p>
-    <ul>
-        <li><strong>Parameters:</strong> Configurable parameters of the component</li>
-        <li><strong>State:</strong> Internal state variables</li>
-        <li><strong>Inputs:</strong> Input properties that receive data</li>
-        <li><strong>Outputs:</strong> Output properties that send data</li>
-        <li><strong>Favorites:</strong> Marked favorite properties for quick access</li>
-    </ul>
+    <h3><a name="gui"></a>Component window</h3>
+    <p>The <strong>GUI</strong> item is disabled in both list forms. For a class with a dedicated interface, use the <a href="modern-diagram.html#class">component menu in the diagram</a> and check whether that type offers the command.</p>
 
-    <h3>Editing Properties</h3>
-    <ol>
-        <li>Select a component</li>
-        <li>Navigate to the appropriate property tab</li>
-        <li>Click on a property value to edit it</li>
-        <li>Enter the new value and press Enter</li>
-        <li>Changes take effect immediately</li>
-    </ol>
+    <h2>Channel and property values</h2>
+    <p>Check the current channel in the main editor. An auxiliary window may have its own channel selection. Components with identical names can have different values. To compare them, copy the <a href="component-property-editor.html#clipboard">property name and value</a> separately from the path.</p>
 
-    <h3>Component Operations</h3>
-    <p>Right-click on a component to access the context menu with operations:</p>
-    <ul>
-        <li><strong>Move Up/Down:</strong> Change component calculation order (Shift+Up/Down)</li>
-        <li><strong>Rename:</strong> Rename the component</li>
-        <li><strong>Delete:</strong> Remove the component from the model</li>
-        <li><strong>Copy Name:</strong> Copy component name to clipboard</li>
-        <li><strong>Reset:</strong> Reset component to initial state</li>
-        <li><strong>Calculate:</strong> Force a calculation step</li>
-        <li><strong>Init/UnInit:</strong> Initialize or uninitialize the component</li>
-    </ul>
+    <h2>Keyboard help</h2>
+    <p>In the inspector, press <kbd>F1</kbd> on a selected component to read its type description or on a property row to read its field description. In a menu, highlight a command and press <kbd>F1</kbd> for help without executing it.</p>
 
-    <h3>Filtering Components</h3>
-    <p>Use the filter box at the top to search for components:</p>
-    <ul>
-        <li>Type part of a component name</li>
-        <li>The tree will filter to show only matching components</li>
-        <li>Clear the filter to show all components again</li>
-    </ul>
-
-    <h3>Channel Selection</h3>
-    <p>When multiple calculation channels exist:</p>
-    <ul>
-        <li>Use the channel selector to switch between channels</li>
-        <li>The component list updates to show components for the selected channel</li>
-        <li>Property values reflect the state of the selected channel</li>
-    </ul>
-
-    <h2>Keyboard Shortcuts</h2>
-    <ul>
-        <li><strong>Shift + Up Arrow:</strong> Move selected component up in calculation order</li>
-        <li><strong>Shift + Down Arrow:</strong> Move selected component down in calculation order</li>
-    </ul>
-
-    <div class="info">
-        <strong>Tip:</strong> The Components List Widget is synchronized with the diagram view. Selecting a component in one view highlights it in the other.
-    </div>
-
-    <h2>Related Widgets</h2>
-    <ul>
-        <li><a href="component-property-editor.html">Component Property Editor</a> - Detailed property editing</li>
-        <li><a href="draw-engine-widget.html">Draw Engine Widget</a> - Visual component view</li>
-        <li><a href="modern-diagram.html">Modern Diagram Widget</a> - Enhanced diagram interface</li>
-        <li><a href="components.html">Working with Components</a> - General component information</li>
-    </ul>
+    <h2>Related topics</h2>
+    <p><a href="component-property-editor.html">Property editor</a> · <a href="components.html">Model components</a> · <a href="modern-diagram.html">Diagram</a></p>
 
     <div class="divider"></div>
 
     <p><a href="index.html">NeuroModeler</a> &nbsp; / &nbsp; <a href="designer.html">Design</a></p>
 </body>
 </html>
-

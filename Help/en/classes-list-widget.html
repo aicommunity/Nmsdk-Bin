@@ -12,60 +12,36 @@
 
     <div class="divider"></div>
 
-    <h2>Overview</h2>
-    <p>The Classes List Widget displays a hierarchical list of available component classes that can be added to your neural network model. It's integrated into the Draw Engine Widget and provides easy access to all component types in the system.</p>
+    <h2><a name="overview"></a>Overview</h2>
+    <p>The list contains the classes used to build a model. Several components can share a class. Use the <a href="components-list-widget.html">component list</a> to find an existing instance and its properties.</p>
 
-    <h2>Accessing the Widget</h2>
-    <p>The Classes List Widget is displayed in the left panel of the Draw Engine Widget. It's always visible when working with the diagram view.</p>
+    <h2><a name="access"></a>Accessing the Widget</h2>
+    <p>The list appears in diagram editors and the configuration wizard. In the wizard, choose <b>From component</b> on the <b>Model</b> page. The tabs depend on the host. The class description editor omits library management and the description command.</p>
 
-    <h2>Features</h2>
-    <ul>
-        <li><strong>Hierarchical Organization:</strong> Component classes organized by category</li>
-        <li><strong>Search Functionality:</strong> Search for specific component classes</li>
-        <li><strong>Quick Add:</strong> Double-click to add components to your model</li>
-        <li><strong>Category Browsing:</strong> Navigate through component categories</li>
-        <li><strong>Integration:</strong> Works seamlessly with the diagram view</li>
-    </ul>
+    <h2><a name="features"></a>Features</h2>
+    <p><b>Names</b> lists names, <b>Libraries</b> groups classes, and <b>Edit</b> manages libraries created at run time.</p>
 
-    <h2>Usage</h2>
+    <h2><a name="browse"></a>Usage</h2>
+    <p>Select a class row. Group and library headings are for navigation. Check the registered name before adding a component, especially when several variants share a C++ class.</p>
 
-    <h3>Browsing Component Classes</h3>
-    <ul>
-        <li>Expand category nodes to see component classes within them</li>
-        <li>Navigate through the hierarchy to find the component you need</li>
-        <li>Use search to quickly locate specific components</li>
-    </ul>
+    <h3><a name="description"></a>Browsing Component Classes</h3>
+    <p>Expand a group. In a list connected to the classic diagram, <b>Class description</b> and a double click request the selected class description. The request has no effect without that connection. A double click alone does not create an instance.</p>
 
-    <h3>Adding Components</h3>
-    <ol>
-        <li>Find the component class you want to add</li>
-        <li>Double-click on the component class name</li>
-        <li>The component will be added to your model</li>
-        <li>The new component will appear in the diagram view</li>
-    </ol>
+    <h3><a name="add"></a>Adding Components</h3>
+    <p>Drag the class row to a destination on the <a href="modern-diagram.html">diagram</a> that accepts components. Check that the new node appears. In the wizard, selecting a class sets the source for the channel model.</p>
 
-    <h3>Searching for Components</h3>
-    <p>Use the search box to find components:</p>
-    <ul>
-        <li>Type part of the component class name</li>
-        <li>The list will filter to show matching components</li>
-        <li>Clear the search to show all components again</li>
-    </ul>
+    <h3><a name="search"></a>Searching for Components</h3>
+    <p>Enter part of a name. The search ignores case and can use additional names when descriptions are available. Clear the field to restore all entries on the selected tab.</p>
 
-    <h2>Component Categories</h2>
-    <p>Components are organized into categories such as:</p>
-    <ul>
-        <li>Input components</li>
-        <li>Processing components</li>
-        <li>Output components</li>
-        <li>Neural network layers</li>
-        <li>Computer vision components</li>
-        <li>Motion control components</li>
-    </ul>
+    <h2><a name="groups"></a>Component Categories</h2>
+    <p>On <b>Libraries</b>, compare <b>No Grouping</b>, <b>By function</b>, <b>By Inheritance</b> and <b>By Base Component</b>. Grouping changes how entries are displayed. It creates no connections between model instances.</p>
 
-    <div class="info">
-        <strong>Tip:</strong> The Classes List is synchronized with the diagram view. When you add a component, it appears immediately in the diagram.
-    </div>
+    <h3><a name="libraries"></a>Runtime libraries</h3>
+    <p>In the <b>Library List</b> context menu, <b>Create Runtime Library</b> asks for an unused name. Select a library before using <b>Delete Runtime Library</b>. Verify the name in the confirmation. Deletion has no effect without a selection.</p>
+
+    <h3><a name="classes"></a>Classes in the selected library</h3>
+    <p><b>Add New Class</b> requires an open model and a container connected to the classic diagram. Use this command only in that editor. The wizard and modern diagram lack this connection. Specify a library, component name and class name. Replacing an existing class requires separate confirmation.</p>
+    <p>For <b>Delete Class</b>, select both a library and an entry in <b>Library Components</b>. Check both names before confirming. The operation removes the class definition from the library.</p>
 
     <h2>Related Widgets</h2>
     <ul>

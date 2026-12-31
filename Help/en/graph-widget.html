@@ -12,76 +12,56 @@
 
     <div class="divider"></div>
 
-    <h2>Overview</h2>
-    <p>The Graph Widget provides real-time visualization of numerical data from your neural network model. It displays time-series graphs showing how component properties change over time during model execution.</p>
+    <h2><a name="overview"></a>Overview</h2>
+    <p>A chart displays selected model properties. Y(t) shows how a value changes with time. Y(X) relates the values of two properties. Similar shapes alone do not establish that the underlying data match.</p>
 
-    <h2>Accessing the Widget</h2>
-    <p>The Graph Widget can be opened from the <strong>Window</strong> menu. It appears in a separate window or dock panel, allowing you to monitor multiple data series simultaneously.</p>
+    <h2><a name="access"></a>Accessing the Widget</h2>
+    <p>Open the <a href="watch-window.html#access">Watch window</a> and select a chart on a tab. Right-click that chart to open its menu. Settings on the side panel refer to the selected chart.</p>
 
-    <h2>Features</h2>
-    <ul>
-        <li><strong>Multiple Series:</strong> Display multiple data series on the same graph</li>
-        <li><strong>Real-time Updates:</strong> Graphs update automatically as data arrives</li>
-        <li><strong>Customizable Axes:</strong> Set custom labels and ranges for X and Y axes</li>
-        <strong>Color Coding:</strong> Each series can have a different color</li>
-        <li><strong>Data Source Selection:</strong> Choose component properties to monitor</li>
-        <li><strong>Auto-scaling:</strong> Automatic or manual axis scaling</li>
-        <li><strong>Matrix Support:</strong> Display matrix data with X and Y indices</li>
-    </ul>
+    <h2><a name="features"></a>Features</h2>
+    <p>A panel can compare several time series or several Y(X) relationships. Time series and property pairs require different panels. To <a href="watch-window.html#export">save a chart image</a>, choose <b>Save chart…</b> or <b>Quick save chart</b>.</p>
 
-    <h2>Usage</h2>
+    <h2><a name="use"></a>Usage</h2>
 
-    <h3>Adding a Data Series</h3>
-    <ol>
-        <li>Click the <strong>Select Output</strong> button</li>
-        <li>Navigate to the component and property you want to monitor</li>
-        <li>For matrix properties, specify the X and Y indices</li>
-        <li>Select the calculation channel (if multiple channels exist)</li>
-        <li>The graph will start displaying data from the selected property</li>
-    </ol>
+    <h3><a name="quick"></a>Quick selection of Y(t)</h3>
+    <p>In <b>Quick add Y(t)…</b>, check the target under <b>Add to panel</b>, then select a component and property. For a matrix, choose one cell or select multiple cells with <b>Ctrl</b> or <b>Shift</b>. Each cell provides a separate series.</p>
+    <p><b>Queue current selection</b> adds sources to the pending list. <b>Queue selected</b> adds items chosen from favorites and recent signals. The star changes favorites. <b>Remove</b> and <b>Clear</b> edit the pending list. <b>Add to chart</b> also includes a fully specified current selection, removes duplicates within this set and checks addresses.</p>
 
-    <h3>Configuring Graph Settings</h3>
-    <ul>
-        <li><strong>Graph Settings:</strong> Click the settings button to configure axis labels, ranges, and display options</li>
-        <li><strong>Color Selection:</strong> Change the color of individual graph series</li>
-        <li><strong>Series Name:</strong> Each series can have a custom name for identification</li>
-    </ul>
+    <h3><a name="advanced"></a>Adding a Data Series</h3>
+    <p>Choose <b>Add series (advanced)…</b> or <b>Add series…</b> on the side panel. On <b>Chart type</b>, choose <b>Manual</b> or a <a href="#presets">component preset</a>. For a time series choose <b>Time series</b> and a <a href="#address">Y source</a>. For <b>XY line</b> or <b>XY scatter</b> select <a href="#xy">both sources</a>.</p>
 
-    <h3>Graph Layout</h3>
-    <p>The Graph Widget supports:</p>
-    <ul>
-        <li>Custom X and Y axis labels</li>
-        <li>Manual or automatic axis limits</li>
-        <li>Display of last N elements (sliding window)</li>
-        <li>Auto-updating right border (for time-series)</li>
-    </ul>
+    <h3><a name="axes"></a>Configuring Graph Settings</h3>
+    <p>In <b>Chart settings</b>, set the title, chart type and axis labels. For a time series, X is model time in seconds. <b>X range / window, s</b> sets the duration of the visible window. In Fig5, 105–200 ms corresponds to bounds of 0.105–0.200 s and a duration of 0.095 s. When comparing panels, <a href="watch-window.html#sources">align the start of the interval too</a>.</p>
+    <p>Y shows the value in the units of the property with the selected <a href="#style">shift</a>. Changing an axis label does not convert values. Set lower and upper bounds with <b>Fixed Y range</b>. For XY, also check <b>Fixed X range (XY)</b>. Samples outside the displayed range may be invisible.</p>
+    <p>In this version <b>Auto-scale Y</b> restores the initial state of both axes. It does not derive extrema from the samples. Recheck the time window and Y bounds after clicking it.</p>
 
-    <h3>Deleting Series</h3>
-    <ul>
-        <li>Select a series from the list</li>
-        <li>Click <strong>Delete Current Item</strong> to remove it</li>
-        <li>Use <strong>Delete All</strong> to clear all series</li>
-    </ul>
+    <h3><a name="panels"></a>Graph Layout</h3>
+    <p>Find a panel by title in the side panel (<b>Ctrl+Shift+F</b>). The <b>⋯</b> menu lets you rename, duplicate, reorder, hide or show a panel. <b>Bring into grid</b> returns it to the grid. <b>Delete</b> removes the panel and its series bindings. The chart menu also provides <b>Duplicate panel</b>, <b>Hide panel</b> and <b>Delete panel</b>.</p>
+    <p>With multiple charts, <b>Expand</b> fills the grid with one chart. Press <b>Esc</b> or click again to restore the grid. With multiple tabs in the Watch window, <b>Move to Watch tab</b> moves the chart configuration to the chosen tab. Sample collection starts over there.</p>
 
-    <h2>Data Sources</h2>
-    <p>The Graph Widget can monitor:</p>
-    <ul>
-        <li>Scalar properties (single values)</li>
-        <li>Matrix properties (with X and Y indices)</li>
-        <li>Properties from any calculation channel</li>
-        <li>Multiple properties simultaneously</li>
-    </ul>
+    <h3><a name="series"></a>Deleting Series</h3>
+    <p>In <b>Series settings</b>, check the selected series and its source. <b>Delete</b> removes the series from the chart. <b>Hide</b> and <b>Show</b> temporarily conceal and restore a curve, <b>Dup</b> duplicates a series, and the arrows change series order. Deleting a series does not change the model property.</p>
 
-    <h2>Graph Display Modes</h2>
-    <ul>
-        <li><strong>Continuous Update:</strong> Graph updates in real-time as new data arrives</li>
-        <li><strong>Sliding Window:</strong> Display only the last N data points</li>
-        <li><strong>Fixed Range:</strong> Display data within a fixed time or value range</li>
-    </ul>
+    <h2><a name="address"></a>Data Sources</h2>
+    <p>Check the <a href="watch-window.html#sources">channel, component, property and indices</a>. For multiple properties in the wizard, use <b>Add selected source</b> to extend the list. For Y(t), each cell in a selected matrix row or column yields one series. <b>Copy source path</b> in series settings copies the source path.</p>
+    <p>With <b>Follow active channel</b> enabled, switching channels can change the signal source. To compare channels, specify a fixed channel for each series. If the channel changes during setup, recheck the selected sources.</p>
 
-    <div class="info">
-        <strong>Tip:</strong> Use multiple Graph Widgets to monitor different aspects of your model. Each widget can display different properties or use different display settings.
-    </div>
+    <h3><a name="xy"></a>Selecting an X and Y pair</h3>
+    <p>For Y(X), select properties from one channel on <b>X source</b> and <b>Y source</b>. Each axis uses its property's units. <b>XY scatter</b> displays points. In <b>XY line</b>, a curve drawn in X order can differ from a trajectory in time. An entire matrix row or column gives a snapshot.</p>
+    <p>Under <b>XY sampling</b> check <b>Max points</b> (10 to 100,000), the minimum model-time interval in ms and the proximity threshold for both coordinates. Filters and the <a href="watch-window.html#interval">polling interval</a> limit the sample. A missing point cannot establish that an event was absent.</p>
+
+    <h3><a name="style"></a>Series style and shift</h3>
+    <p>On <b>Series style</b>, check the name, color and axis ranges. The side panel lets you adjust line width and style. <b>Y shift</b> is added to the displayed value. For a numerical check, set the shift to zero and compare the original samples.</p>
+
+    <h3><a name="presets"></a>Component class presets</h3>
+    <p>With <b>Preset</b>, select a component and a visualization preset available for its class. Review the proposed sources and array dimensions. If none fits, return to manual selection. A <a href="watch-window.html#templates">Watch template</a> covers an entire tab.</p>
+
+    <h2><a name="zoom"></a>Graph Display Modes</h2>
+    <p><b>Pan</b> moves the viewport. In <b>Box zoom</b> drag with the left button from upper left to lower right. A rectangle under 2% on both axes is ignored. A reverse drag on either axis restores the original bounds and enables tracking.</p>
+    <p><b>Track</b> follows the latest sample in a time window. <b>Reset</b> restores both axes and enables tracking. After using <b>Restore Axes</b> in the chart menu, check <b>Track</b> separately. To compare a fixed interval, <a href="watch-window.html#sources">freeze the time bounds</a>.</p>
+
+    <h3><a name="read"></a>Checking spike timing in Fig5</h3>
+    <p>At 8 kHz, one tick lasts 0.125 ms. Find the maximum of <code>Output[0]</code> for CSNM or IaF using potential samples at tick ends. To time a spike, check the <code>Output[1]</code> marker in the original data. Only for a marked event, add <code>Output[2]</code> in seconds to the tick start time. A peak in the displayed curve cannot replace the marker check.</p>
 
     <h2>Related Widgets</h2>
     <ul>

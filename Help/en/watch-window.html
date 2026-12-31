@@ -12,99 +12,54 @@
 
     <div class="divider"></div>
 
-    <h2>Overview</h2>
-    <p>The Watch Window is an advanced monitoring tool that allows you to create multiple charts and graphs to observe component behavior in real-time. It provides a flexible interface for monitoring various data types from your neural network model.</p>
+    <h2><a name="overview"></a>Overview</h2>
+    <p>A Watch tab groups charts for one task. In Fig5, put the input pulse and the two neuron responses on separate charts, one below another. Check each series address before matching the time bounds.</p>
 
-    <h2>Accessing the Widget</h2>
-    <p>The Watch Window can be opened from the <strong>Window → Watches</strong> menu item. Multiple watch windows can be created to monitor different aspects of your model.</p>
+    <h2><a name="access"></a>Accessing the Widget</h2>
+    <p>In Designer, <b>Window → Watches</b> opens a window with an <b>Actions</b> menu and a toolbar. <b>Window → New Tab → Watches</b> creates a tab in the Designer workspace. In that view, use the chart context menu and side panel.</p>
 
     <h2><a name="sources"></a>Signal source and observation interval</h2>
     <p>Each series identifies a channel, component, property and cell. Scalar indices are [0,0], vector indices are [i,0] and matrix indices are [row,column]. When reusing a template, check the property name and dimensions against the open model.</p>
     <p>For projects with a saved legacy layout, <b>Legacy layout · … · recover…</b> shows the original and selected addresses. Use <b>Map…</b> for an incomplete address, assign the selected cell to the row and check the series to keep. Spike times and potential samples Y(t) represent different measurements.</p>
     <p><b>Sync time window duration</b> copies the visible duration. Other plots keep their start times and tracking settings. To measure a delay between two signals, <b>Freeze at these time bounds</b> assigns the same start and end to all time plots and turns off tracking.</p>
-    <h2>Features</h2>
-    <ul>
-        <li><strong>Multiple Tabs:</strong> Create multiple watch tabs, each with its own set of charts</li>
-        <li><strong>Grid Layout:</strong> Organize charts in a customizable grid (rows and columns)</li>
-        <li><strong>Multiple Chart Types:</strong> Display different types of data visualizations</li>
-        <li><strong>Data Series:</strong> Add multiple data series to each chart</li>
-        <li><strong>Real-time Updates:</strong> Charts update automatically during model execution</li>
-        <li><strong>Component Property Selection:</strong> Choose any component property to monitor</li>
-        <li><strong>Update Interval Control:</strong> Configure how often charts refresh</li>
-    </ul>
 
-    <h2>Usage</h2>
+    <h2><a name="features"></a>Features</h2>
+    <p>Use separate panels for time series Y(t) and relationships Y(X). Check the <a href="graph-widget.html#axes">axis limits and units</a> for each panel.</p>
 
-    <h3>Creating a Watch Tab</h3>
-    <ol>
-        <li>Open the Watch Window</li>
-        <li>Use the <strong>Create Tab</strong> action from the menu</li>
-        <li>A new tab will be created</li>
-        <li>You can rename tabs by double-clicking on the tab name</li>
-    </ol>
+    <h2><a name="use"></a>Usage</h2>
 
-    <h3>Adding Charts</h3>
-    <ol>
-        <li>Select a watch tab</li>
-        <li>Right-click in the tab area</li>
-        <li>Select <strong>Add Chart</strong> or use the context menu</li>
-        <li>A new chart will be added to the grid</li>
-    </ol>
+    <h3><a name="tabs"></a>Creating a Watch Tab</h3>
+    <p>In the Watch window choose <b>Actions → Create tab</b>. Set up the chart grid on the new tab. Check which tab is selected before changing its settings.</p>
 
-    <h3>Configuring Chart Grid</h3>
-    <p>You can organize charts in a grid layout:</p>
-    <ul>
-        <li>Set the number of rows and columns</li>
-        <li>Charts will be arranged in the specified grid</li>
-        <li>Resize charts by dragging splitter handles</li>
-    </ul>
+    <h3><a name="charts"></a>Adding Charts</h3>
+    <p>Enlarge the grid to add a panel or use <b>Duplicate panel</b> in the chart context menu. The list on the side panel lets you <a href="graph-widget.html#panels">find a hidden chart and bring it back into the grid</a>.</p>
 
-    <h3>Adding Data Series</h3>
-    <ol>
-        <li>Click on a chart to select it</li>
-        <li>Right-click and select <strong>Add Series</strong> or use the series options menu</li>
-        <li>Navigate to the component and property you want to monitor</li>
-        <li>Configure series options (color, name, etc.)</li>
-        <li>The series will start displaying data</li>
-    </ol>
+    <h3><a name="layout"></a>Configuring Chart Grid</h3>
+    <p>Choose <b>Layout</b> (<b>Ctrl+Shift+L</b>) to select a preset or set 1 to 8 rows and 1 to 8 columns manually. The same dialog sets the <a href="#interval">update interval</a>.</p>
+    <p>If you reduce the grid capacity, review the list of charts to be removed. For example, when reducing four slots to two, <b>Remove charts and apply</b> deletes the panels beyond the new capacity. For a temporary change, hide a panel or expand the chart of interest.</p>
 
-    <h3>Chart Options</h3>
-    <p>Each chart can be configured with:</p>
-    <ul>
-        <li>Custom axis labels and ranges</li>
-        <li>Multiple data series with different colors</li>
-        <li>Update intervals</li>
-        <li>Display modes (continuous, sliding window, etc.)</li>
-    </ul>
+    <h3><a name="add"></a>Adding Data Series</h3>
+    <p>Select a chart. For Y(t), press <b>Ctrl+Shift+A</b> or choose <a href="graph-widget.html#quick">Quick add Y(t)…</a>. For two properties X and Y, use the <a href="graph-widget.html#advanced">series wizard</a>.</p>
 
-    <h3>Series Options</h3>
-    <p>Each data series can be configured with:</p>
-    <ul>
-        <li>Custom name and color</li>
-        <li>Data source (component and property)</li>
-        <li>Display style (line, points, etc.)</li>
-        <li>Update frequency</li>
-    </ul>
+    <h3><a name="chart"></a>Chart Options</h3>
+    <p><b>Chart settings</b> opens the side panel for the active chart. Adjust the title, legend, grid density and <a href="graph-widget.html#axes">axis ranges</a>. <b>Toggle all legends</b> affects charts on this tab. The <b>View</b> menu changes display density. In compact mode, the shared toolbar applies to the active chart.</p>
 
-    <h2>Watch Tab Management</h2>
-    <ul>
-        <li><strong>Create Tab:</strong> Add a new watch tab</li>
-        <li><strong>Close Tab:</strong> Close a tab by clicking the X button on the tab</li>
-        <li><strong>Rename Tab:</strong> Double-click the tab name to rename it</li>
-        <li><strong>Move Tabs:</strong> Drag tabs to reorder them</li>
-    </ul>
+    <h3><a name="series"></a>Series Options</h3>
+    <p><b>Series</b> opens the list of series for the active chart. Check the source, channel, visibility and <a href="graph-widget.html#style">Y shift</a>. Choose <b>Hide</b> to conceal a curve temporarily. <b>Delete</b> removes the series from the chart.</p>
 
-    <h2>Update Intervals</h2>
-    <p>You can control how often charts update:</p>
-    <ul>
-        <li>Set a global update interval for all charts in a tab</li>
-        <li>Configure individual chart update rates</li>
-        <li>Balance between real-time feedback and performance</li>
-    </ul>
+    <h2><a name="manage"></a>Watch Tab Management</h2>
+    <p>Drag tab headers in the separate window to reorder them. Check the tab contents and confirmation prompt when closing a tab with its close button. To reuse its bindings, <a href="#templates">save a template</a> first.</p>
 
-    <div class="info">
-        <strong>Tip:</strong> Use different watch tabs for different aspects of your model. For example, one tab for input monitoring, another for output analysis, and a third for internal state observation.
-    </div>
+    <h2><a name="interval"></a>Update Intervals</h2>
+    <p>In <b>Layout</b>, set a refresh interval of 16 to 10,000 ms. Less frequent updates can reduce interface load. The model step and observation window duration are separate settings. The refresh rate cannot establish the firing rate.</p>
+
+    <h2><a name="export"></a>Saving chart images</h2>
+    <p><b>Save chart…</b> saves one active chart as PNG, SVG or JPEG. <b>Save all…</b> writes the charts on the current tab as PNG files in the selected folder. File names include the chart number and title.</p>
+    <p>With a project open, <b>Quick save</b> stores charts on this tab in a dated folder under <code>SavedWatches</code>. The chart menu command <b>Quick save chart</b> applies to one panel. Keep the experiment data separately for numerical comparisons. An image does not contain the full table of samples.</p>
+
+    <h2><a name="templates"></a>Watch templates</h2>
+    <p><b>Save Watch template…</b> writes the grid, panel settings and series bindings to a <code>.watch.xml</code> or <code>.xml</code> file. Save the current layout separately before replacing it. Pause the calculation, choose <b>Load Watch template…</b>, and check the channels, names and indices in the current project. Review any proposed mappings before applying them.</p>
+    <p>A template does not restore past values. If the project contains a <a href="#sources">legacy layout</a>, use the separate source mapping and copy procedure.</p>
 
     <h2>Related Widgets</h2>
     <ul>
