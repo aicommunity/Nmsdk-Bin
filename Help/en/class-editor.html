@@ -12,62 +12,32 @@
 
     <div class="divider"></div>
 
-    <h2>Overview</h2>
-    <p>The Class Editor allows you to view and edit properties of component classes in the system. It provides an interface for examining class definitions, their properties, methods, and documentation.</p>
+    <h2><a name="access"></a>Opening a class description</h2>
+    <p>Select a node on the <a href="modern-diagram.html#class">modern diagram</a> and choose <b>Class Description</b> from its context menu. A separate window shows the class of this component. The general <b>Classes Description</b> command is hidden in the standard form.</p>
+    <p>On the classic diagram, <b>Class Description</b> also opens a single class. If the <a href="classes-list-widget.html#description">class list</a> is linked to that diagram, choose <b>Class description</b> in the list. Selecting a class is sufficient. There is no need to add an instance.</p>
 
-    <h2>Accessing the Widget</h2>
-    <p>In builds that expose the class editor, <strong>Classes Description</strong> opens a separate window. The standard build hides this command.</p>
+    <h2><a name="class"></a>Shared class description</h2>
+    <p>Check the class name above the fields. Under <b>Class Description</b>, <b>Header</b> gives the title and <b>Description</b> explains the purpose of the class. The description is shared across instances. Use the <a href="component-property-editor.html">property editor</a> to change a value on one component.</p>
 
-    <h2>Features</h2>
-    <ul>
-        <li><strong>Class Selection:</strong> Browse and select component classes from a list</li>
-        <li><strong>Class Information Display:</strong> View detailed information about selected classes</li>
-        <li><strong>Property Viewing:</strong> See all properties, methods, and attributes of a class</li>
-        <li><strong>Documentation:</strong> View class documentation and descriptions</li>
-        <li><strong>Class Hierarchy:</strong> Understand class inheritance and relationships</li>
-    </ul>
+    <h2><a name="properties"></a>Property description</h2>
+    <p>Select a row in <b>Properties List</b>. It shows public properties from the class description except names beginning with <code>DataInput</code> or <code>DataOutput</code>. Under <b>Property Description</b>, check <b>Property Type</b> and edit the heading and description for the selected property. Include its meaning, units and conditions of use.</p>
 
-    <h2>Usage</h2>
+    <h3><a name="selection"></a>Value selection settings</h3>
+    <p>Under <b>Data Selection Type</b>, 0 means arbitrary data, 1 a check box, 2 a range, 3 a list of options and 4 a range with a given step. Record the existing field contents before switching type. Some modes clear them.</p>
+    <p>Separate entries in <b>Value List</b> with a single space. For type 4 enter the selection increment in <b>Step</b> using a decimal point, for example <code>0.25</code>. This increment does not set the calculation frequency. An input rule alone does not establish that the model accepts every listed value.</p>
 
-    <h3>Viewing Class Information</h3>
-    <ol>
-        <li>Open the Class Editor</li>
-        <li>Browse the class list on the left side</li>
-        <li>Select a class to view its information</li>
-        <li>Class details will be displayed on the right side</li>
-    </ol>
+    <h2><a name="favorites"></a>Class favorites</h2>
+    <p><b>Favorites</b> shows the name and path. A tooltip shows the full path. Choose <b>Create New</b> from the list's context menu to add an entry. <b>Delete</b> removes the current entry without further confirmation. Check the name and path first.</p>
 
-    <h3>Class List</h3>
-    <p>The left panel shows a hierarchical list of all available component classes:</p>
-    <ul>
-        <li>Navigate through categories to find classes</li>
-        <li>Click on a class to select it</li>
-        <li>The selected class information appears in the display panel</li>
-    </ul>
+    <h3><a name="path"></a>Choosing a property path</h3>
+    <p>In <b>Classes Favorites</b>, check the class name and select a component in the tree and a parameter row. This fills in <b>Path</b>. Check the nesting and property name. During manual entry a red background flags detected errors. The absence of a warning does not prove the path will resolve in a particular model.</p>
 
-    <h3>Class Information Display</h3>
-    <p>The right panel displays detailed information about the selected class:</p>
-    <ul>
-        <li>Class name and description</li>
-        <li>Inheritance hierarchy</li>
-        <li>Properties and their types</li>
-        <li>Methods and functions</li>
-        <li>Documentation and usage notes</li>
-    </ul>
+    <h3><a name="insert"></a>Creating an entry</h3>
+    <p>Enter a distinctive <b>Favorite Name</b>. Press <b>Create</b> and check the new pair in <b>Favorites</b>. Both fields are required. Reusing an existing name replaces its path. <b>Close</b> dismisses the entry window. Entries already created remain in the description.</p>
 
-    <h2>Class Properties</h2>
-    <p>For each class, you can view:</p>
-    <ul>
-        <li><strong>Parameters:</strong> Configurable parameters of the class</li>
-        <li><strong>Inputs:</strong> Input properties that the class accepts</li>
-        <li><strong>Outputs:</strong> Output properties that the class produces</li>
-        <li><strong>State Variables:</strong> Internal state variables</li>
-        <li><strong>Methods:</strong> Available methods and functions</li>
-    </ul>
-
-    <div class="info">
-        <strong>Tip:</strong> Use the Class Editor to understand component capabilities before adding them to your model, or to learn about available properties and methods.
-    </div>
+    <h2><a name="save"></a>Saving the description and limits of cancellation</h2>
+    <p>Pressing <b>Close</b> or hiding the window prompts you to create or overwrite the description. <b>Yes</b> requests an XML write to the class description store. This is separate from saving the project. Keep a backup of the original description before editing.</p>
+    <p><b>No</b> declines the file write. Some edits may already be in the shared in-memory description. To verify the write, reopen the description after restarting the program and check the fields and favorites. Closing the window alone does not confirm that the file was saved.</p>
 
     <h2>Related Widgets</h2>
     <ul>

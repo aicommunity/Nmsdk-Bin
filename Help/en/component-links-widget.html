@@ -12,79 +12,46 @@
 
     <div class="divider"></div>
 
-    <h2>Overview</h2>
-    <p>The Component Links Widget provides a detailed interface for managing connections between components in your neural network model. It displays inputs, outputs, and existing links for components, allowing you to create, modify, and delete connections with precision.</p>
+    <h2><a name="direction"></a>Signal direction</h2>
+    <p>A link carries data from a component output to a component input. Before changing the diagram, stop calculation, check the channel and save an independent project copy. Record the source and all destinations. One output can feed several inputs.</p>
 
-    <h2>Accessing the Widget</h2>
-    <p>Right-click a component in the diagram and select <strong>View/Break link</strong> to open the link dialog for that component.</p>
+    <h2><a name="access"></a>Opening the editor</h2>
+    <p>Use <b>View/Break link</b> in a node's context menu on the <a href="modern-diagram.html#links">modern diagram</a> to inspect or remove a link. To make a link, choose <b>Create link</b> on the first node, then <b>Finish link</b> on the second. <b>Cancel link</b> cancels the selection before the editor opens.</p>
 
-    <h2>Features</h2>
-    <ul>
-        <li><strong>Three Operation Modes:</strong> Single component view, two-component linking, and link transfer mode</li>
-        <li><strong>Hierarchical Display:</strong> Shows nested inputs/outputs including child component ports</li>
-        <li><strong>Link Management:</strong> Create, break, and switch connections between components</li>
-        <li><strong>Public Ports Only:</strong> Displays only publicly accessible inputs and outputs</li>
-        <li><strong>Internal Links Filter:</strong> Option to hide or show internal component links</li>
-    </ul>
+    <h2><a name="ports"></a>Reading the port trees</h2>
+    <p>Check the full component names above the trees. Expand the branches and select property rows showing a data type. A component heading does not select a port. A component with newer inputs or outputs may omit older names beginning with <code>DataInput</code> or <code>DataOutput</code> for that direction.</p>
 
-    <h2>Operation Modes</h2>
+    <h3><a name="single"></a>Viewing a single component</h3>
+    <p>In <b>View/Break link</b>, both trees refer to the selected component and its children. The left tree shows <b>Outputs</b>, the right tree shows <b>Inputs</b>, and <b>Links</b> lists connections below.</p>
 
-    <h3>Mode 1: Single Component View</h3>
-    <p>In this mode, the widget displays all inputs and outputs (including nested ones) of a single component. You can:</p>
-    <ul>
-        <li>View all connections for the component</li>
-        <li>Create links between the component's own inputs and outputs</li>
-        <li>Create links between nested components within the selected component</li>
-    </ul>
+    <h3><a name="pair"></a>Selecting two components</h3>
+    <p>After <b>Finish link</b>, the left tree shows outputs on the first component and the right tree shows inputs on the second. The <b>Links</b> list belongs to the first component. Its destinations can include components other than the second one you selected.</p>
 
-    <h3>Mode 2: Two-Component Linking</h3>
-    <p>This mode displays outputs and links (including nested) of the first component, and inputs (including nested) of the second component. Use this mode to:</p>
-    <ul>
-        <li>Create new connections between two specific components</li>
-        <li>View existing connections between the components</li>
-        <li>Modify connections between the two components</li>
-    </ul>
+    <h3><a name="nested"></a>Hiding nested links</h3>
+    <p>The check box for hiding nested links is selected by default. Clear it to inspect connections within the selected part of the model. Changing the check box refreshes the view and leaves the links intact. Check the selection again after the refresh.</p>
 
-    <h3>Mode 3: Link Transfer Mode</h3>
-    <p>This special mode shows only available outputs from both components (including nested outputs and links). Use this mode to:</p>
-    <ul>
-        <li>Transfer connections from one component to another</li>
-        <li>Copy link patterns between similar components</li>
-    </ul>
+    <h2><a name="create"></a>Creating a link</h2>
+    <p>Select an output and an input and press <b>Create Link</b>. The <code>connected</code> marker identifies an existing connection. Check the current source of an occupied ordinary input. Holding <b>Shift</b> while pressing the button bypasses the form's occupancy check. It guarantees neither compatibility nor replacement of the prior source. The form skips this check for an input marked <code>range</code>.</p>
+    <p>If you see <b>Failed to connect</b>, read the log. Reopen the list and check all four fields of the new link, even if the form closes automatically.</p>
 
-    <h2>Usage</h2>
+    <h2><a name="break"></a>Breaking a link</h2>
+    <p>Select one row in <b>Links</b>. Check the source component, output name, destination component and input name in that order. Press <b>Break Link</b>. There is no second confirmation. After refresh, check that the intended row disappeared and the other connections are intact.</p>
 
-    <h3>Viewing Component Links</h3>
-    <ol>
-        <li>Right-click on a component in the diagram view</li>
-        <li>Select <strong>View/Break link</strong>.</li>
-        <li>The Component Links Widget opens showing the component's inputs, outputs, and connections</li>
-    </ol>
+    <h2><a name="switch"></a>Transferring links between outputs</h2>
+    <p>Choose <b>Switch link</b> on the previous source node and <b>Finish switching</b> on the new one. Use <b>Cancel switching</b> to cancel the selection. Both trees now show outputs. Select the previous output in <b>Outputs 1</b> and the new one in <b>Outputs 2</b>. The <b>Links</b> list and <b>Break Link</b> button are hidden in this mode.</p>
+    <p><b>Switch</b> transfers the first output's destinations to the second output in one direction. The previous output is disconnected first, then the program attempts to reconnect the destinations one at a time. If an error occurs the original arrangement may be lost. Check every destination against your saved list.</p>
 
-    <h3>Creating a Link</h3>
-    <ol>
-        <li>Open the Component Links Widget for the components you want to connect</li>
-        <li>Select an output from the source component</li>
-        <li>Select an input from the destination component</li>
-        <li>Click the <strong>Create Link</strong> button</li>
-    </ol>
+    <h3><a name="close"></a>Closing the editor</h3>
+    <p>Check <b>Disable auto close</b> to keep the form open after an attempt to create or transfer a link. Otherwise the form may close even if the engine rejected the request. <b>Close</b> closes the form and keeps changes already made to the in-memory model.</p>
 
-    <h3>Breaking a Link</h3>
-    <ol>
-        <li>Select the link you want to remove from the links table</li>
-        <li>Click the <strong>Break Link</strong> button</li>
-        <li>The connection will be removed</li>
-    </ol>
+    <h2><a name="quick"></a>Quick linking</h2>
+    <p><a href="modern-diagram.html#quick">Quick Link...</a> opens a separate dialog. The filters search components, properties and aliases without regard to case. Select one visible property row in each expanded output and input tree. Collapsing a branch or filtering out a selection invalidates the pair.</p>
 
-    <h3>Switching a Link</h3>
-    <p>Use the <strong>Switch Link</strong> button to redirect an existing connection to a different input or output.</p>
+    <h3><a name="preview"></a>Checking the selected pair</h3>
+    <p>Check the arrow direction below the trees. <b>Create Link</b> is disabled for incompatible element types. Any output matrix size shown belongs to the current state and may change during calculation. Check the dimensions, units and purpose of the signals. Press <b>Create Link</b> to request the connection or <b>Cancel</b> to dismiss the dialog.</p>
 
-    <h3>Hiding Internal Links</h3>
-    <p>Use the "Hide Internal Links" checkbox to filter out internal component connections and focus on external links only.</p>
-
-    <div class="info">
-        <strong>Note:</strong> The widget only displays public inputs and outputs. Private or internal ports are not shown.
-    </div>
+    <h3><a name="check"></a>Verifying the result</h3>
+    <p>Return to <b>View/Break link</b> and find the expected pair. For a model with multiple destinations, check each input. A type match alone does not establish that the receiver interprets the signal correctly.</p>
 
     <h2>Related Widgets</h2>
     <ul>
