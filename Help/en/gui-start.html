@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starting the NeuroModeler desktop application</title>
+    <link rel="stylesheet" href="../styles/help.css">
+</head>
+<body>
+    <p><a href="index.html">NeuroModeler</a> &nbsp; / &nbsp; <a href="getting-started.html">Getting started</a></p>
+    <h1>Starting the desktop application</h1>
+    <p>Startup options let you choose a NeuroModeler workspace, open a project and run a simulation up to a specified model time. The desktop application needs a working Qt graphical environment. To run without a window, use the separate <a href="console.html">NeuroModelerConsole</a> program.</p>
+    <p><a href="#scenario">Choose a workspace</a> · <a href="#project">Open a project</a> · <a href="#examples">Run Fig5</a> · <a href="#limits">Check option combinations</a></p>
+
+    <h2><a name="info"></a>Startup help</h2>
+    <p>Change to the program folder. In PowerShell, enter <code>.\NeuroModeler.exe --help</code>. In a Linux terminal, enter <code>./NeuroModeler --help</code>. Check the names against your build. Letter case matters.</p>
+    <ul>
+        <li><code>--help</code> or <code>-h</code> displays a summary and exits before opening a project. Windows also accepts <code>-?</code>.</li>
+        <li><code>--help-all</code> requests extended help including the available Qt options.</li>
+    </ul>
+    <p>On some platforms help may appear in a separate window. Without a graphical session and a compatible Qt platform plugin the program may exit before parsing any options. If help shows a <code>file:</code> address, copy the complete line into the address bar of a browser on the same computer to open this page without the portal.</p>
+
+    <h2><a name="scenario"></a>Choosing a workspace</h2>
+    <p>When started without options, the application uses its saved settings. You usually see a chooser. If direct startup was enabled, the selected workspace opens instead.</p>
+    <ul>
+        <li><code>--scenario</code> takes one of three exact identifiers. Use <code>designer</code> for the <a href="designer.html">Designer</a>, <code>structural-training</code> for <a href="training.html">structural training</a> or <code>neuron-lab</code> for the <a href="neuron-lab.html">neuron laboratory</a>.</li>
+        <li><code>--select-scenario</code> shows the chooser even if direct startup is enabled. Choose a workspace and press Open. Check the direct startup box if you want to open this workspace by default next time. Cancelling leaves the chooser without running a simulation.</li>
+    </ul>
+    <p>Naming a workspace on the command line does not make it the default. When you switch workspaces in one process, the Designer and structural training share a configuration. Save your changes before replacing it. The laboratory uses a separate copy.</p>
+
+    <h2><a name="project"></a>Project file and startup settings</h2>
+    <p><code>--config</code> or <code>-c</code> takes a project file path, usually ending in <code>project.ini</code>. Quote the absolute path including the filename. A nonempty path selects the Designer unless you explicitly request a workspace or the chooser. When you select a workspace, it receives the file. Choose a configuration that the selected workspace can open.</p>
+    <p>The separate <code>NeuroModeler.ini</code> file controls application startup. Run the program from its own folder so that relative paths resolve as expected. If no project is open in the Designer, an explicit filename takes precedence. Without one, the program first checks <code>AutoexecProjectFileName</code> in <code>[General]</code>. If that name is empty and <code>AutoexecLastProjectFlag</code> is enabled, it uses the first entry in the recent projects list, if any. If a project is already open on first entering the Designer, it stays in memory.</p>
+    <div class="warning"><b>Check the startup settings before opening a project.</b> Selecting a file suppresses recovery of the last project for that launch. The Designer still honours <code>AutoStartProjectFlag</code>, <code>CalcTimeIntervalSec</code> and <code>ExitAfterCalcFlag</code>. For inspection only, check that automatic start and exit are off. Closing a project with autosave enabled can modify its files. Use a separate working copy.</div>
+
+    <h2><a name="run"></a>Starting a simulation, setting a limit and exiting</h2>
+    <ol>
+        <li><code>--calc-time</code> or <code>-t</code> sets the model time limit in seconds. At startup, the application sets this limit on each channel of the open project before starting an automatic run. This is a point on the model timeline. For example, starting from zero at 8000 Hz, a limit of 0.4 s corresponds to 3200 ticks. Elapsed time on the computer depends on the model and system load.</li>
+        <li><code>--start-calc</code> or <code>-s</code> starts all channels if a project is open. Setting a time limit alone does not start a run. If opening the project failed, opening it manually later will not trigger this startup action.</li>
+        <li><code>--exit-after-calc</code> or <code>-x</code> checks the channels for completion every 500 ms. When a project is open and all available channels have finished, the application requests exit. It may keep waiting if no project opened, no run started or the stopping condition was never reached.</li>
+    </ol>
+    <p>Supply a finite positive number with a decimal point. A decimal comma as in <code>0,4</code>, zero and negative values leave the previous limit in effect. After a conversion error, the program can still run using the application or project settings. The time option neither resets the model nor adds a duration to the elapsed model time.</p>
+
+    <h2><a name="watch"></a>Watch diagnostics</h2>
+    <p><code>--watch-debug</code> sends diagnostics for signal readers and the graph axis window to standard error. Open <a href="watch-window.html">Watch</a>, select a signal and reproduce the problem. The messages are visible only if the error stream is connected. This option by itself neither starts a simulation nor records the signal values. Check the log for local filesystem paths before sharing it.</p>
+
+    <h2><a name="examples"></a>Running a Fig5 copy on Windows and Linux</h2>
+    <p>Copy the <code>Configs/SpikeSamples/NM-Neurons/Article2022/Fig5</code> folder from the examples to a new working directory. This example uses <code>project.ini</code>, <code>Model_00.xml</code>, <code>Parameters_00.xml</code>, <code>Interface.xml</code> and <code>README.md</code>. Substitute the path to your copy. Close any other windows using it. Run the examples separately and wait for the program to exit between launches.</p>
+    <p><b>Windows, PowerShell.</b> To display the chooser separately, run <code>.\NeuroModeler.exe --select-scenario</code>. To inspect the copy without automatically starting it, check the settings and run the first two lines below. Close the window before starting the simulation.</p>
+    <pre class="sh">$ini = (Resolve-Path -LiteralPath 'C:\NM Work\Fig5\project.ini' -ErrorAction Stop).Path
+.\NeuroModeler.exe --scenario designer --config $ini --watch-debug</pre>
+    <p>In the same PowerShell session start the simulation, wait for the program to exit and check the exit code.</p>
+    <pre class="sh">$line = '--scenario designer --config "' + $ini + '" --start-calc --calc-time 0.4 --exit-after-calc'
+$p = Start-Process -FilePath '.\NeuroModeler.exe' -ArgumentList $line -Wait -PassThru
+$p.ExitCode</pre>
+    <p><b>Linux terminal.</b> To display the chooser separately, run <code>./NeuroModeler --select-scenario</code>. In the first launch with a project file, inspect the model and close the window.</p>
+    <pre class="sh">ini="$HOME/NM Work/Fig5/project.ini"
+./NeuroModeler --scenario designer --config "$ini" --watch-debug</pre>
+    <p>Start the simulation in the same terminal. The last line displays the exit code of this process.</p>
+    <pre class="sh">./NeuroModeler --scenario designer --config "$ini" --start-calc --calc-time 0.4 --exit-after-calc
+echo "$?"</pre>
+    <p>To open other workspaces separately, use <code>.\NeuroModeler.exe --scenario structural-training</code> or <code>./NeuroModeler --scenario neuron-lab</code>. Choose a suitable project in the workspace itself.</p>
+
+    <h2><a name="limits"></a>Incompatible options and checking the outcome</h2>
+    <ul>
+        <li>You cannot request both a named workspace and the chooser. Automatic start, an explicit time limit and automatic exit are Designer options only. Even a malformed time value counts as an automation request. An unknown nonempty workspace identifier or a conflicting combination produces exit code 2 after successful initialization.</li>
+        <li>An explicit request for the laboratory, structural training or the chooser clears the automatic start, exit, hide and minimize settings for that launch. Otherwise <code>AutoStartProjectFlag</code>, <code>ExitAfterCalcFlag</code>, <code>HideAdminForm</code> or <code>StartMinimized</code> can take you straight to the Designer.</li>
+        <li>Supply each option and value as separate arguments, as in the examples. Avoid combining short options. The desktop and console programs have different option sets. If a project fails to open, try copying it to a short path using Latin letters and check that all referenced files are present.</li>
+        <li>Exit code 0 is also possible after cancelling workspace selection. To verify a run, check the project name, initial state, tick count and recorded signals. The project settings determine which data are recorded. If closing fails, check the log, write permissions and external file changes before retrying. A failure to close changes an otherwise successful exit code to 1.</li>
+    </ul>
+    <p>For runs that record the conditions and compare results, see <a href="portal-runs.html">Designer and background runs with Fig5</a>.</p>
+</body>
+</html>
