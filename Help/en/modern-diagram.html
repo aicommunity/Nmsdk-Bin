@@ -1,130 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modern Diagram Widget - NeuroModeler Design</title>
-    <link rel="stylesheet" href="../styles/help.css">
-</head>
-<body>
-    <p><a href="index.html">NeuroModeler</a> &nbsp; / &nbsp; <a href="designer.html">Design</a></p>
-    <h1>Modern Diagram Widget</h1>
-
-    <p>The Modern Diagram Widget provides a visual interface for creating and managing connections between components in your neural network model.</p>
-
-    <div class="divider"></div>
-
-    <h2>Overview</h2>
-    <p>The Modern Diagram Widget displays components as nodes with input and output ports. You can create connections between components by dragging from output ports to input ports.</p>
-
-    <h2>Working with Nodes</h2>
-
-    <h3>Selecting Nodes</h3>
-    <ul>
-        <li><strong>Left Click:</strong> Select a single node</li>
-        <li><strong>Left Click + Drag:</strong> Select multiple nodes with a rectangle</li>
-        <li><strong>Shift + Left Click + Drag:</strong> Add nodes to the current selection</li>
-    </ul>
-
-    <h3>Moving Nodes</h3>
-    <ul>
-        <li><strong>Drag:</strong> Move a single node</li>
-        <li><strong>Drag Selected:</strong> Move all selected nodes together as a group</li>
-    </ul>
-
-    <h3>Node Actions</h3>
-    <ul>
-        <li><strong>Double Left Click:</strong> Enter into the component (navigate to nested components)</li>
-        <li><strong>Right Click:</strong> Open context menu with additional actions</li>
-        <li><strong>Delete Key:</strong> Delete selected component(s) (with confirmation)</li>
-        <li><strong>Shift + Delete:</strong> Delete without confirmation</li>
-    </ul>
-
-    <h2>Working with Ports</h2>
-
-    <h3>Creating Connections</h3>
-    <ul>
-        <li><strong>Left Click on Output Port:</strong> Start creating a connection</li>
-        <li><strong>Drag to Input Port:</strong> Complete the connection</li>
-        <li><strong>Right Click:</strong> Cancel connection creation</li>
-        <li><strong>Esc Key:</strong> Cancel connection creation</li>
-    </ul>
-
-    <h3>Port Information</h3>
-    <p>Hover over a port to see a tooltip with:</p>
-    <ul>
-        <li>Port name and full path</li>
-        <li>Port type (Input/Output)</li>
-        <li>Port category (Own/Child/Alias)</li>
-        <li>Available actions</li>
-    </ul>
-
-    <h3>Nested Ports</h3>
-    <ul>
-        <li><strong>Left Click on Port:</strong> Show ports of first-level child components</li>
-        <li><strong>Shift + Left Click on Port:</strong> Show ports at full nesting depth (including ports of all child components at all levels)</li>
-        <li><strong>Enter Key:</strong> Select port from the selection window</li>
-    </ul>
-
-    <h2>Canvas Navigation</h2>
-
-    <h3>Panning and Zooming</h3>
-    <ul>
-        <li><strong>Ctrl + Left Click + Drag:</strong> Pan the canvas</li>
-        <li><strong>Mouse Wheel:</strong> Zoom in/out (zoom to cursor position)</li>
-        <li><strong>Reset Zoom Button:</strong> Reset zoom to default level</li>
-    </ul>
-
-    <h3>Selection</h3>
-    <ul>
-        <li><strong>Left Click + Drag on Canvas:</strong> Select nodes with rectangle</li>
-        <li><strong>Shift + Left Click + Drag:</strong> Add to selection</li>
-    </ul>
-
-    <h3>Navigation</h3>
-    <ul>
-        <li><strong>Double Right Click:</strong> Go up one level (exit nested component)</li>
-    </ul>
-
-    <h2>Tooltips</h2>
-    <p>The Modern Diagram Widget provides comprehensive tooltips for all interactive elements:</p>
-
-    <ul>
-        <li><strong>Node Tooltips:</strong> Show component name, class, and available actions</li>
-        <li><strong>Port Tooltips:</strong> Show port details and connection actions</li>
-        <li><strong>Link Tooltips:</strong> Show connection information</li>
-        <li><strong>Canvas Tooltips:</strong> Show general canvas actions</li>
-    </ul>
-
-    <p>Tooltips automatically adapt to the current language (English or Russian) based on your system settings.</p>
-
-    <h2>Keyboard Shortcuts</h2>
-    <table>
-        <tr>
-            <th>Key</th>
-            <th>Action</th>
-        </tr>
-        <tr>
-            <td><code>Delete</code></td>
-            <td>Delete selected component(s) with confirmation</td>
-        </tr>
-        <tr>
-            <td><code>Shift + Delete</code></td>
-            <td>Delete without confirmation</td>
-        </tr>
-        <tr>
-            <td><code>Esc</code></td>
-            <td>Cancel current operation (connection, etc.)</td>
-        </tr>
-        <tr>
-            <td><code>Enter</code></td>
-            <td>Select port from selection window</td>
-        </tr>
-    </table>
-
-    <div class="divider"></div>
-
-    <p><a href="index.html">NeuroModeler</a> &nbsp; / &nbsp; <a href="designer.html">Design</a></p>
-</body>
-</html>
-
+<html lang="en"><head><meta charset="utf-8"><title>Model diagram in the Designer</title>
+<link rel="stylesheet" href="../styles/help.css"></head><body>
+<p><a href="index.html">NeuroModeler</a> · <a href="designer.html">Designer</a></p>
+<h1>Model diagram</h1>
+<p>Each node represents a model component. Ports represent its inputs and outputs. A line shows how an output supplies a value to an input. In the Designer, work in the <b>Scheme</b> window. Right-click a node to open its menu. Highlight a command and press F1 to read its description before using it.</p>
+<h2><a name="nodes"></a>Nodes and levels</h2>
+<p>Click to select a node. Drag a rectangle on the background to select a group. Hold Shift to extend the selection. Drag the selected nodes to change their positions on the canvas. Double-click a node with the left button to enter it. Double-click the canvas with the right button to go up one level.</p>
+<p>Check the open project, active channel and current level before making changes. <a href="designer.html#copy">Save a separate copy</a> for practice. Select the node again after changing the channel or project.</p>
+<h2><a name="search"></a>Finding a component</h2>
+<p>With the diagram focused, press <b>Ctrl+F</b>. Enter the node name and press Enter. The search covers the current level. It looks for an exact name first, then for a case-insensitive substring. Refine the name if several nodes match. A match is selected and brought into view. The previous selection may remain if no match is found.</p>
+<h2><a name="view"></a>Scale and position</h2>
+<p><b>Ctrl+0</b> fits the diagram items in the window. <b>Reset zoom</b> restores the initial scale and centers the content. The two operations can produce different views of a large model. Hold Ctrl and turn the mouse wheel to zoom near the pointer. Hold Ctrl and drag with the left mouse button to pan.</p>
+<h2><a name="palette"></a>Class palette</h2>
+<p><b>Component classes</b> shows or hides the <a href="classes-list-widget.html">class list</a>. <b>Pin</b> docks the palette on the right of the diagram. Drag the splitter to adjust its width. <b>Unpin</b> restores the floating window. Closing the floating palette hides it and leaves the project components intact.</p>
+<h2><a name="ports"></a>Selecting a port</h2>
+<p>Hover over a port and read its tooltip. Click a group with several available properties to open a tree. It can contain the component’s own properties, child component properties and aliases. Check the component name and signal direction. Select a property row under a heading and press Enter on the keyboard or numeric keypad. A group heading is not a port.</p>
+<p>Choose the source output first. When a line appears, select the receiving input. An input alone does not identify a source. Verify the destination in the <a href="modern-diagram.html#links">link list</a>. Press Esc to leave an unfinished connection on the canvas. If a group is selected, the first press may clear that selection.</p>
+<h2><a name="links"></a>Inspecting and breaking a link</h2>
+<p><b>View/Break link</b> opens the <a href="component-links-widget.html">links window</a> for the selected component. Check the component and property at both ends before breaking a link. One output can supply several inputs. Simply opening the window leaves the links intact.</p>
+<h2><a name="create"></a>Connecting two components</h2>
+<p>Choose <b>Create link</b> on the first component and <b>Finish link</b> on the second. The property selection window opens for this pair. Check the source output, the receiving input and their compatibility, then create the link. <b>Cancel link</b> stops selection of the second node. Previously created connections remain in place.</p>
+<h2><a name="quick"></a>Selecting both endpoints directly</h2>
+<p><b>Quick Link...</b> opens two property trees for the current level. Choose an output on the left and an input on the right. Filter the lists if needed. Keep both selected properties visible under expanded branches. Check the arrow in the preview and click <b>Create Link</b>. Incompatible element types disable the command. If the operation fails, check both properties and existing connections.</p>
+<h2><a name="switch"></a>Replacing a source</h2>
+<p>Choose <b>Switch link</b> at the existing source and <b>Finish switching</b> at the new one. Select <b>outputs</b> in both trees. After a successful switch, inputs previously connected to the first output receive their signal from the second. Check all receivers first. To change only one of them, edit its individual connection. <b>Cancel switching</b> stops selection of the second component.</p>
+<h2><a name="move"></a>Moving a component in the hierarchy</h2>
+<p>Choose <b>Start moving</b> on the node to move and <b>Finish moving</b> on the destination. This requests a move into another container. Check the new path and connections afterwards. <b>Cancel moving</b> exits destination selection. To rearrange the drawing only, drag the node on the canvas.</p>
+<h2><a name="edit"></a>Renaming, cloning and deletion</h2>
+<p><b>Rename</b> changes the component name. Enter a nonempty name unique at this level, without periods or commas. <b>Clone</b> creates a copy with an automatically assigned name. Check its inputs, outputs and settings. The <b>Delete</b> menu item targets the node whose menu you opened. The Delete key acts on selected nodes. Holding Shift skips the deletion prompt.</p>
+<h2><a name="class"></a>Class description and component form</h2>
+<p><b>Class Description</b> shows information about the class of the selected node. <b>GUI...</b> is available when an appropriate form is registered for the component and channel. The <b>Project Description</b> toolbar button opens the <a href="designer.html#description">description of the entire project</a>.</p>
+<h2><a name="copy"></a>Clipboard contents</h2>
+<p><b>Copy name to Clipboard</b> copies the local name. <b>Copy long name to Clipboard</b> includes the parent component path. To identify a node with a common name, use that path and record the channel separately. <b>Copy class to Clipboard</b> copies the class name. <b>Copy component XML description</b> places the XML description of the selected component on the clipboard. To transfer an entire project, <a href="designer.html#copy">save a configuration copy</a>.</p>
+<h2><a name="state"></a>State and default parameters</h2>
+<p><b>Reset</b> resets the selected component’s state. <b>Calculate</b> requests a calculation for the selected component. For a model step use the <a href="designer.html#run">run controls</a>. <b>Default</b> restores default parameters and attempts to recreate connections. Check the affected node afterwards. Holding Shift skips the prompt for restoring defaults.</p>
+<h2><a name="cache"></a>Clearing cached component information</h2>
+<p><b>Clear component cache</b> asks for confirmation, clears the diagram’s in-memory component cache and attempts to delete its JSON and BIN files. The operation affects the entire diagram cache. To edit a single node, open the <a href="component-property-editor.html">property editor</a>.</p>
+<p><a href="designer.html">Designer</a> · <a href="index.html">Contents</a></p>
+</body></html>
