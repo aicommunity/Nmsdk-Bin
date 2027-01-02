@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Running NeuroModeler from the console</title>
+    <link rel="stylesheet" href="../styles/help.css">
+</head>
+<body>
+    <p><a href="index.html">NeuroModeler</a> &nbsp; / &nbsp; <a href="designer.html">Design</a></p>
+    <h1>Running a calculation from the console</h1>
+    <p><code>NeuroModelerConsole</code> runs a calculation without a graphical window. Validate a copy of the project first, then specify the duration in seconds of model time. The recording settings in the project determine which files the calculation produces.</p>
+    <p><a href="#validation">Validate a project</a> &nbsp; / &nbsp; <a href="#example">Run Fig5</a> &nbsp; / &nbsp; <a href="#service">Service modes</a></p>
+    <div class="divider"></div>
+
+    <h2><a name="info"></a>Help and version</h2>
+    <p>Run the executable with one of the following options. The available options depend on the build. Option names are case-sensitive.</p>
+    <ul>
+        <li><code>--help</code> or <code>-h</code> displays a summary. Windows also accepts <code>-?</code>.</li>
+        <li><code>--help-all</code> requests extended help, including any Qt options available.</li>
+        <li><code>--version</code> or <code>-v</code> displays the version if the build includes version information.</li>
+    </ul>
+    <p>In the executable folder, run <code>.\NeuroModelerConsole.exe --help</code> in PowerShell or <code>./NeuroModelerConsole --help</code> in a Linux terminal. Copy the entire line beginning with <code>file:</code>, paste it into the browser address bar and press Enter. The program leaves opening the browser to you. To go straight to the duration settings, use <code>--help --calc-time 0.4</code> in the same invocation. This only displays help.</p>
+    <p>If there is no link, use your browser's File menu to open <code>en/console.html</code> in the <code>Help</code> folder of your distribution. If the file itself is missing, the terminal still lists the available options.</p>
+
+    <h2><a name="project"></a>Selecting a project</h2>
+    <p><code>--config</code> or <code>-c</code> takes the path to <code>project.ini</code>. Use the full path and enclose it in quotes if it contains spaces. Copy the model, parameters, interface definition and input data together with the project file. Check where any absolute paths in the copy point.</p>
+    <p>Selecting a file explicitly disables reopening the last project. Automatic calculation on startup may still be enabled. Use the following mode for a separate diagnostic check.</p>
+
+    <h2><a name="validation"></a>Validating a configuration without running a calculation</h2>
+    <p>Pass the file path after <code>--check-config</code> or its alias <code>--validate-config</code>. The program reports whether it found the model, how many channels it loaded and any errors or warnings. The program exits after validation. Run it again to start the calculation.</p>
+    <ul>
+        <li><b>0</b> — validation passed without warnings.</li>
+        <li><b>1</b> — the configuration is invalid or the check found errors.</li>
+        <li><b>2</b> — validation produced warnings without errors. Review them even if the report says <code>Configuration is VALID</code>.</li>
+    </ul>
+    <p>These meanings apply when the program has printed a validation report. If the report is missing, read the startup messages. Incorrect arguments can also cause exit code 2.</p>
+
+    <h2><a name="run"></a>Starting a calculation, limiting its duration and exiting</h2>
+    <ul>
+        <li><code>--start-calc</code> or <code>-s</code> starts the calculation for the channels in the open project.</li>
+        <li><code>--calc-time</code> or <code>-t</code> sets the model time limit for each channel. Supply a finite positive number of seconds. Both a decimal point and a decimal comma are accepted, for example <code>0.4</code> or <code>0,4</code>. Elapsed time on the computer depends on the model and the hardware.</li>
+        <li><code>--exit-after-calc</code> or <code>-x</code> exits when the calculation finishes. The process may keep waiting if no calculation starts or no time limit is set.</li>
+    </ul>
+
+    <h2><a name="save"></a>Saving the project</h2>
+    <p><code>--save-project</code> or <code>-S</code> requests a save of the open project at the end of the calculation. The capital letter distinguishes saving from starting. The program may overwrite the model, parameters and interface definition. If this save fails, the program reports an error and exits with code 1.</p>
+    <p>Signal recording and periodic saves based on model time are configured separately. Omitting the save option alone does not protect the original files from writes.</p>
+
+    <h2><a name="example"></a>Example — running Fig5 for 0.4 seconds of model time</h2>
+    <p>On Windows, prepare a separate folder with a copy of <code>NeuroModelerConsole.exe</code> and the required libraries from the same distribution. Leave settings and project history behind. Create an empty <code>Fig5</code> folder next to the executable.</p>
+    <p>Copy just five files from the original <code>Bin/Configs/SpikeSamples/NM-Neurons/Article2022/Fig5</code> example into this folder. You need <code>project.ini</code>, <code>Model_00.xml</code>, <code>Parameters_00.xml</code>, <code>Interface.xml</code> and <code>README.md</code>. Open PowerShell in the folder containing the copied executable and run the entire block.</p>
+    <pre>&amp; {
+    $ini = (Resolve-Path -LiteralPath .\Fig5\project.ini -ErrorAction Stop).Path
+    if (Test-Path -LiteralPath .\Fig5\StatisticLog) { throw 'Use a fresh copy of Fig5.' }
+    .\NeuroModelerConsole.exe --check-config $ini
+    if ($LASTEXITCODE -ne 0) { throw 'Check the validation report.' }
+    .\NeuroModelerConsole.exe --config $ini --start-calc --calc-time 0.4 --exit-after-calc
+    if ($LASTEXITCODE -ne 0) { throw 'Calculation failed.' }
+    foreach ($name in 'PGenerator','CSNM','IaF') {
+        $path = ".\Fig5\StatisticLog\$name.Output.txt"
+        $rows = Get-Content -LiteralPath $path -ErrorAction Stop
+        if ($rows.Count -ne 3200) { throw $path }
+        "$name = $($rows.Count)"
+    }
+}</pre>
+    <p>On Linux, prepare the same separate copy of the project and executable with the required libraries. Run these commands in a shell in the executable folder. Start with a new copy if you have previous results.</p>
+    <pre class="sh">test ! -e ./Fig5/StatisticLog &amp;&amp;
+./NeuroModelerConsole --check-config "$PWD/Fig5/project.ini" &amp;&amp;
+./NeuroModelerConsole --config "$PWD/Fig5/project.ini" --start-calc --calc-time 0.4 --exit-after-calc &amp;&amp;
+wc -l ./Fig5/StatisticLog/*.Output.txt</pre>
+    <p>At 8,000 Hz, a duration of 0.4 seconds gives 3,200 ticks. Expect one line showing <code>3200</code> for each of the three signals. For a new run, start with a fresh project copy without the previous <code>StatisticLog</code> folder.</p>
+    <p>To check the response, open <code>CSNM.Output.txt</code> and <code>IaF.Output.txt</code> in that folder. The first column holds tick numbers from 0 to 3199. The second gives the start time of each tick in seconds. In the fourth column, expect a 1 at ticks 817 and 2417 in the first file and at ticks 820 and 2420 in the second. All other entries in that column should be zero. Subtract one from the line number to get the tick number. The file <code>PGenerator.Output.txt</code> holds the common input signal.</p>
+
+    <div class="divider"></div>
+    <h2><a name="service"></a>Service modes</h2>
+    <p>The example above needs none of the following options. They are used by the description generator, the <a href="neuron-lab.html">Neuron Lab</a> and the dispatcher. Names beginning with <code>portal-</code> are available only in builds that include the portal worker. Let the program that launched a job manage it.</p>
+
+    <h2><a name="descriptions"></a>Generating descriptions</h2>
+    <p><code>--generate-cldesc</code> or <code>-g</code> creates or updates XML descriptions for loaded types and exits. Starting at the executable folder, the generator goes up three levels and writes to <code>Bin/ClDesc</code> under that root. For testing, use a separate directory tree with the executable in <code>Bin/Platform/Test</code>. Keep a separate backup of previous descriptions.</p>
+    <ul>
+        <li><code>--cldesc-lexicon</code> or <code>-l</code> takes the path to a JSON dictionary of wording overrides.</li>
+        <li><code>--cldesc-library</code> or <code>-C</code> filters by library name.</li>
+        <li><code>--cldesc-class</code> or <code>-K</code> filters by the registered type name. To select several names, repeat the corresponding option for each value.</li>
+        <li><code>--cldesc-force</code> or <code>-F</code> requests replacement of existing text. In this version the generator updates headings and descriptions even when this option is omitted.</li>
+    </ul>
+
+    <h2><a name="lab"></a>Laboratory worker</h2>
+    <p><code>--neuron-lab</code> makes the console read commands from standard input. The laboratory supplies the project path through the configuration option and controls execution. This mode requires a project path.</p>
+
+    <h2><a name="worker"></a>Background Fig5 job</h2>
+    <p><code>--portal-run</code> takes the absolute path to the prepared directory of one Fig5 job. This is a separate invocation with no other options. The job directory contains the request and verified inputs.</p>
+
+    <h2><a name="replay"></a>Replaying a background calculation</h2>
+    <p><code>--portal-replay</code> takes one argument, the absolute path to a replay approval file. The worker checks the original archive and experiment conditions. A replay requires a new run number.</p>
+    <p><code>--portal-replay-ready</code> starts a prepared replay from the queue. Supply two separate arguments in this order, the absolute job directory followed by the SHA-256 checksum of the approval file. No other options are allowed.</p>
+
+    <h2><a name="capabilities"></a>Checking worker capabilities</h2>
+    <p><code>--portal-capabilities</code> takes the absolute path to an existing empty directory as a separate argument. Choose a regular directory, avoiding filesystem roots and links. On success, the worker creates <code>capabilities.json</code> describing its Fig5 capabilities. This check runs no project calculation.</p>
+
+    <h2><a name="iris"></a>Iris2022 series</h2>
+    <p>The dispatcher uses <code>--portal-iris2022</code> only in a prepared working directory. The console checks the job request, the start record and the exact argument order. The dispatcher supplies the path to the project copy and sets a duration of 1462 seconds of model time with automatic exit. For ordinary project work see <a href="training.html">structural training</a>.</p>
+
+    <div class="divider"></div>
+    <p><a href="index.html">NeuroModeler</a> &nbsp; / &nbsp; <a href="designer.html">Design</a></p>
+</body>
+</html>

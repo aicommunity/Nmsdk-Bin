@@ -12,82 +12,39 @@
 
     <div class="divider"></div>
 
-    <h2>Overview</h2>
-    <p>The Images Widget displays image data from components in your neural network model. It's particularly useful for computer vision components, allowing you to visualize image inputs and outputs in real-time during model execution.</p>
+    <h2><a name="overview"></a>Overview</h2>
+    <p>Each grid cell can show an image from a component property. To compare an input frame with a processed image, assign two sources from the same channel.</p>
 
-    <h2>Accessing the Widget</h2>
-    <p>The Images Widget can be opened from the <strong>Window → Images</strong> menu item. Multiple image windows can be created to monitor different components or properties simultaneously.</p>
+    <h2><a name="access"></a>Accessing the Widget</h2>
+    <p>In Designer, <b>Window → Images</b> shows the separate image window. <b>Window → New Tab → Images</b> creates a new tab. Check which view contains the selected cell.</p>
 
-    <h2>Features</h2>
-    <ul>
-        <li><strong>Grid Layout:</strong> Display multiple images in a customizable grid (rows and columns)</li>
-        <li><strong>Real-time Updates:</strong> Images update automatically during model execution</li>
-        <li><strong>Image Selection:</strong> Click on an image to select and view it in detail</li>
-        <li><strong>Full-screen View:</strong> View selected images in full-screen mode</li>
-        <li><strong>Drawing Tools:</strong> Draw polygons and rectangles on images for annotation</li>
-        <li><strong>Save Images:</strong> Export images to BMP or JPEG format</li>
-        <li><strong>Individual Channels:</strong> Display images using individual calculation channels</li>
-        <li><strong>Size Modes:</strong> Original size, tiled, or proportional scaling</li>
-    </ul>
+    <h2><a name="features"></a>Features</h2>
+    <p>Click a cell to select it. Double-click to show that cell alone and double-click again to return to the grid. Grid changes are unavailable while a single cell is enlarged.</p>
 
-    <h2>Usage</h2>
+    <h2><a name="use"></a>Usage</h2>
+    <p>Right-click the image area to open its menu. An embedded view may restrict the available actions.</p>
 
-    <h3>Adding Images</h3>
-    <ol>
-        <li>Open the Images Widget</li>
-        <li>Right-click in the widget area</li>
-        <li>Select <strong>Add Column</strong> or <strong>Add Row</strong> to create image slots</li>
-        <li>Right-click on an image slot and select <strong>Select Source</strong></li>
-        <li>Choose the component and property that provides the image data</li>
-    </ol>
+    <h3><a name="add"></a>Adding Images</h3>
+    <p>The view starts with a single cell. Select it and assign a source. To display another image, add a row or column, click the new cell and assign its own source.</p>
 
-    <h3>Configuring Image Sources</h3>
-    <p>Each image slot can be configured to display data from a specific component property:</p>
-    <ul>
-        <li>Select the image slot</li>
-        <li>Right-click and choose <strong>Select Source</strong></li>
-        <li>Navigate to the component and property containing image data</li>
-        <li>The image will automatically update when the property value changes</li>
-    </ul>
+    <h3><a name="source"></a>Configuring Image Sources</h3>
+    <p>Click the target cell and choose <b>Select source</b> in the context menu. Select the component and the property supplying an image. Set the channel as well if per-cell selection is active. Confirm and check the caption and frame. If no image appears, verify the address and whether the source has produced data.</p>
 
-    <h3>Image Layout</h3>
-    <ul>
-        <li><strong>Add Column:</strong> Adds a new column to the image grid</li>
-        <li><strong>Add Row:</strong> Adds a new row to the image grid</li>
-        <li><strong>Delete Column:</strong> Removes the rightmost column</li>
-        <li><strong>Delete Row:</strong> Removes the bottom row</li>
-    </ul>
+    <h3><a name="grid"></a>Image Layout</h3>
+    <p><b>Add column</b> appends a column on the right, and <b>Add row</b> appends a row at the bottom. <b>Delete column</b> removes the rightmost column, and <b>Delete row</b> removes the bottom row regardless of selection. Removing the last row or column leaves one blank cell. Select a cell again after changing the grid.</p>
 
-    <h3>Image Size Modes</h3>
-    <ul>
-        <li><strong>Original Size:</strong> Display images at their native resolution</li>
-        <li><strong>Tiled:</strong> Tile images to fill available space</li>
-        <li><strong>Proportional:</strong> Scale images proportionally to fit the display area</li>
-    </ul>
+    <h3><a name="size"></a>Image Size Modes</h3>
+    <p><b>Original size</b> keeps the native dimensions. <b>Prop. size</b> fits a frame while preserving its aspect ratio. <b>Tiled size</b> stretches both axes to fill the available area. A circle may then look like an ellipse. <b>Show legend</b> controls the caption.</p>
 
-    <h3>Saving Images</h3>
-    <ul>
-        <li><strong>Save to BMP:</strong> Save the selected image as a BMP file</li>
-        <li><strong>Save to JPEG:</strong> Save the selected image as a JPEG file</li>
-        <li><strong>Save All to BMP:</strong> Save all images in the grid as BMP files</li>
-        <li><strong>Save All to JPEG:</strong> Save all images in the grid as JPEG files</li>
-    </ul>
+    <h3><a name="save"></a>Saving Images</h3>
+    <p><b>Save to BMP</b> and <b>Save to JPEG</b> ask for a file name for the selected cell. They save the source image, excluding display scaling, caption and on-screen annotations. Account for lossy JPEG compression when checking pixel values.</p>
+    <p><b>Save all to BMP</b> and <b>Save all to JPEG</b> ask for a directory. Each name combines the component name, property and extension. Channel numbers are omitted. Identical names may overwrite one another. In that case save individual cells under distinct names. Verify the files and their contents afterwards.</p>
 
-    <h3>Drawing on Images</h3>
-    <p>The Images Widget supports drawing polygons and rectangles on images:</p>
-    <ul>
-        <li>Enable drawing mode for an image</li>
-        <li>Draw polygons by clicking points on the image</li>
-        <li>Draw rectangles using left and right mouse buttons</li>
-        <li>Select and modify drawn shapes</li>
-    </ul>
+    <h3><a name="drawing"></a>Drawing on Images</h3>
+    <p>Rectangles and polygons are available in views that enable annotation mode. The standard image menu has no switch for that mode. Check annotations in the view that created them.</p>
 
-    <h2>Individual Channels</h2>
-    <p>When multiple calculation channels are available, you can configure each image to display data from a specific channel. Use the channel selector to switch between channels for each image.</p>
-
-    <div class="info">
-        <strong>Tip:</strong> Use multiple Images Widgets to monitor different aspects of your model simultaneously. Each widget can display a different set of images.
-    </div>
+    <h2><a name="channels"></a>Individual Channels</h2>
+    <p>If <b>Ind. channels</b> is available, enable it before assigning sources. Open <b>Select source</b> for each cell and verify the channel. Comparing adjacent frames requires aligned timestamps. Simultaneous display alone cannot establish that alignment.</p>
 
     <h2>Related Widgets</h2>
     <ul>

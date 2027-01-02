@@ -1,79 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Logger Widget - NeuroModeler Design</title>
-    <link rel="stylesheet" href="../styles/help.css">
-</head>
-<body>
-    <p><a href="index.html">NeuroModeler</a> &nbsp; / &nbsp; <a href="designer.html">Design</a></p>
-    <h1>Logger Widget</h1>
-
-    <div class="divider"></div>
-
-    <h2>Overview</h2>
-    <p>The Logger Widget displays log messages and system information from the NMSDK application. It provides real-time feedback about application events, errors, warnings, and debug information.</p>
-
-    <h2>Accessing the Widget</h2>
-    <p>The Logger Widget is displayed in a dock panel in the main application window. You can show or hide it using the <strong>Window → Logger</strong> menu item.</p>
-
-    <h2>Features</h2>
-    <ul>
-        <li><strong>Real-time Logging:</strong> Displays log messages as they occur</li>
-        <li><strong>Multiple Log Levels:</strong> Shows information, warnings, errors, and debug messages</li>
-        <li><strong>Automatic Updates:</strong> Continuously updates with new log entries</li>
-        <li><strong>Scrollable View:</strong> Navigate through log history</li>
-        <li><strong>Text Display:</strong> Plain text format for easy reading</li>
-    </ul>
-
-    <h2>Usage</h2>
-
-    <h3>Viewing Logs</h3>
-    <p>The logger automatically displays messages from the application. Log entries include:</p>
-    <ul>
-        <li>Timestamp information</li>
-        <li>Log level (Info, Warning, Error, Debug)</li>
-        <li>Message source</li>
-        <li>Message content</li>
-    </ul>
-
-    <h3>Log Levels</h3>
-    <ul>
-        <li><strong>Info:</strong> General information messages</li>
-        <li><strong>Warning:</strong> Warning messages about potential issues</li>
-        <li><strong>Error:</strong> Error messages indicating problems</li>
-        <li><strong>Debug:</strong> Detailed debug information (when debug mode is enabled)</li>
-    </ul>
-
-    <h3>Navigating Logs</h3>
-    <ul>
-        <li>Use the scrollbar to navigate through log history</li>
-        <li>The logger automatically scrolls to show the latest messages</li>
-        <li>You can scroll up to view older messages</li>
-    </ul>
-
-    <div class="info">
-        <strong>Tip:</strong> The logger is useful for debugging issues and monitoring application behavior. Check it regularly to stay informed about system events.
-    </div>
-
-    <h2>Log Configuration</h2>
-    <p>Log levels and output can be configured through:</p>
-    <ul>
-        <li>The <a href="status-panel.html">Status Panel</a> - Enable/disable debug messages and detailed logging</li>
-        <li>Application settings</li>
-        <li>Command-line parameters</li>
-    </ul>
-
-    <h2>Related Widgets</h2>
-    <ul>
-        <li><a href="status-panel.html">Status Panel</a> - Control logging options</li>
-        <li><a href="watch-window.html">Watch Window</a> - Monitor component data</li>
-    </ul>
-
-    <div class="divider"></div>
-
-    <p><a href="index.html">NeuroModeler</a> &nbsp; / &nbsp; <a href="designer.html">Design</a></p>
-</body>
-</html>
-
+<html lang="en"><head><meta charset="utf-8"><title>Message Log · NeuroModeler</title>
+<link rel="stylesheet" href="../styles/help.css"></head><body>
+<p><a href="index.html">NeuroModeler</a> · <a href="designer.html">Designer</a></p>
+<h1>Message Log</h1>
+<p>In Designer, select <b>Window → Logger</b>. Select it again to hide the log. To read the help first, highlight the command in the menu and press F1.</p>
+<h2><a name="filter"></a>Finding a message</h2>
+<p>Select a single <b>Level</b> and type part of a message into <b>Search</b>. Both conditions apply. Search ignores case. For example, <b>Warning</b> includes warnings and hides entries marked <b>Error</b>. To see all levels, select <b>All levels</b> and clear the search box.</p>
+<p>The <b>Debug</b> filter selects messages already received. To enable debug messages, use the <a href="status-panel.html#messages">status panel</a>.</p>
+<h2><a name="scroll"></a>Pausing automatic scrolling</h2>
+<p>Check <b>Pause scroll</b> to read earlier messages. Calculation and message collection continue. The counter increases when new entries pass the active filters. Changing a filter updates the text and preserves the counter. Clear the checkbox to move to the end of the log and reset the counter.</p>
+<h2><a name="history"></a>Message history</h2>
+<p>A timer checks for new messages every 200 ms. The window retains up to 2000 recent messages. Changing the filters rebuilds the displayed text from this history. The text area also has a limit of 2000 blocks. A multiline message can occupy several blocks.</p>
+<h2><a name="export"></a>Exporting text</h2>
+<p>Check the selected level and search text before exporting. Click <b>Export…</b>, choose a text file and open it to verify the result. The file contains all current text after filtering, including lines outside the visible area. It excludes filtered-out messages and text colours.</p>
+<h2><a name="clear"></a>Clearing the log</h2>
+<p><b>Clear</b> removes the window's entire history, including entries hidden by the filters. Before starting a new experiment, export any messages you need to keep. Clearing the log leaves previously exported files on disk. New messages can appear as soon as they arrive.</p>
+</body></html>

@@ -12,81 +12,49 @@
 
     <div class="divider"></div>
 
-    <h2>Overview</h2>
-    <p>The Configuration Wizard guides you through the process of creating a new project configuration. It provides a step-by-step interface for setting up project parameters, selecting models, configuring calculation channels, and specifying project settings.</p>
+    <h2><a name="overview"></a>Overview</h2>
+    <p>The wizard brings project and channel settings together on three pages. <b>Name</b> specifies the name and directory, <b>Model</b> configures individual calculation channels and <b>Additionals</b> holds project settings.</p>
 
-    <h2>Accessing the Wizard</h2>
-    <p>The Configuration Wizard can be opened from the <strong>File → Create Wizard</strong> menu item. It appears as a multi-page wizard dialog.</p>
+    <h2><a name="access"></a>Accessing the Wizard</h2>
+    <p>In Designer, choose <b>File → Create Wizard</b> for a new project. To update the open project, use <b>File → Config Options</b>. Check which operation you started before finishing.</p>
 
-    <h2>Features</h2>
-    <ul>
-        <li><strong>Step-by-step Setup:</strong> Guided process through multiple configuration pages</li>
-        <li><strong>Project Type Selection:</strong> Choose between Universal, Video Analysis, or Modeling project types</li>
-        <li><strong>Model Selection:</strong> Select from predefined models, load from file, or create from component</li>
-        <li><strong>Channel Configuration:</strong> Set up multiple calculation channels with individual settings</li>
-        <li><strong>Directory Selection:</strong> Choose project directory and file locations</li>
-        <li><strong>Time Step Configuration:</strong> Set default time step duration</li>
-    </ul>
+    <h2><a name="features"></a>Features</h2>
+    <p>You can revisit earlier pages before confirming. Changing the model type fills in calculation settings. Choose it before the final check of the step and calculation mode.</p>
 
-    <h2>Wizard Steps</h2>
+    <h2><a name="steps"></a>Wizard Steps</h2>
+    <p>Use <b>Next</b> and <b>Back</b>. First select a project location. Next check the model source and parameters of each channel. Review the project settings last.</p>
 
-    <h3>Step 1: Project Type</h3>
-    <p>Select the type of project you want to create:</p>
-    <ul>
-        <li><strong>Universal:</strong> General-purpose project</li>
-        <li><strong>Video Analysis:</strong> Project optimized for video analysis tasks</li>
-        <li><strong>Modeling:</strong> Project focused on neural network modeling</li>
-    </ul>
+    <h3><a name="directory"></a>Project name and directory</h3>
+    <p>On <b>Name</b>, enter a name and a separate directory. <b>Browse</b> opens the directory picker. The wizard checks the path to <code>project.ini</code> before creating the project. Use an empty directory to keep experimental data separate.</p>
+    <p>In the description area, <b>Edit</b> opens the Markdown editor and <b>View</b> shows a preview. Previewing does not save the project. A new project or an edited description uses <code>README.md</code>.</p>
 
-    <h3>Step 2: Model Selection</h3>
-    <p>Choose how to obtain the model for your project:</p>
-    <ul>
-        <li><strong>Predefined Model:</strong> Select from a list of predefined models</li>
-        <li><strong>Load from File:</strong> Load a model from an XML file</li>
-        <li><strong>Model from Component:</strong> Create a model based on an existing component</li>
-        <li><strong>Load from Models Collection:</strong> Select from a collection of saved models</li>
-    </ul>
+    <h3><a name="source"></a>Model Selection</h3>
+    <p>On <b>Model</b>, select one source under <b>Model selection</b>. For <b>Predefined model</b>, check the structure number. For <b>From component</b>, select a class in the <a href="classes-list-widget.html#browse">list</a>. For <b>From file</b>, choose an XML file. For <b>From models collection</b>, select the required model row in the collection.</p>
 
-    <h3>Step 3: Project Directory</h3>
-    <p>Specify where to save your project:</p>
-    <ul>
-        <li>Browse to select a project directory</li>
-        <li>The wizard will create necessary subdirectories</li>
-    </ul>
+    <h3><a name="type"></a>Project Type and Initial Settings</h3>
+    <p>Under <b>Model type</b>, both <b>Universal</b> and <b>Video analysis</b> put 30 in both step fields and select <b>Simple</b>. <b>Modeling</b> puts 2000 in both fields and selects <b>Real-Time</b>. Check these values against your model.</p>
 
-    <h3>Step 4: Channel Configuration</h3>
-    <p>Configure calculation channels:</p>
-    <ul>
-        <li>Set the number of calculation channels</li>
-        <li>Configure settings for each channel individually</li>
-        <li>Apply settings to all channels at once (optional)</li>
-    </ul>
+    <h3><a name="channels"></a>Channel Configuration</h3>
+    <p>Check the channel count, select a channel row and set its name and model. <b>Apply settings to all channels</b> asks for confirmation, copies a subset of settings from the selected channel and hides the list. Both steps, calculation mode, limits, initialization, reset and debug flags are copied. Clear the box to check differences between channels.</p>
 
-    <h3>Step 5: Time Step</h3>
-    <p>Set the default time step duration for your model execution.</p>
+    <h3><a name="step"></a>Time Step and Calculation Mode</h3>
+    <p>Enter an integer calculation frequency in hertz for <b>Global</b> and <b>Default</b>. Even if the group is labeled <b>Time step duration (ms)</b>, do not enter a duration in milliseconds. At frequency f, the nominal step in seconds is 1/f. In Fig5, both fields contain 8000, giving 0.125 ms per tick. Verify the actual step against successive model timestamps. The interface refresh interval is a separate setting.</p>
+    <p><b>Calculation Mode</b> offers <b>Simple</b>, <b>Real-Time</b>, <b>By Signal</b> and <b>Fastest</b>. Check the model time limit, minimum interstep interval, and whether to initialize and reset after loading.</p>
 
-    <h2>Usage</h2>
+    <h2><a name="use"></a>Usage</h2>
+    <p>A project can define both common diagnostics and individual channel settings. Check the scope before changing a box.</p>
 
-    <h3>Creating a New Configuration</h3>
-    <ol>
-        <li>Open the Configuration Wizard from <strong>File → Create Wizard</strong></li>
-        <li>Follow the wizard steps, filling in required information</li>
-        <li>Use <strong>Next</strong> to proceed to the next step</li>
-        <li>Use <strong>Back</strong> to return to previous steps</li>
-        <li>Click <strong>Finish</strong> to create the configuration</li>
-    </ol>
+    <h3><a name="channel-events"></a>Channel diagnostics</h3>
+    <p>On <b>Model</b>, check the selected channel and whether changes apply to all channels. <b>Logs and debug events</b> controls debugging and output destinations. In <b>Detailed debug system events (per-channel)</b>, choose events for calculation, reset, properties, parameters, states, inputs and outputs. Selecting <b>None</b> clears this group.</p>
 
-    <h3>Channel Settings</h3>
-    <p>When configuring multiple channels:</p>
-    <ul>
-        <li>Select a channel from the list to configure it</li>
-        <li>Each channel can have different settings</li>
-        <li>Use "Apply to All Channels" to use the same settings for all channels</li>
-    </ul>
+    <h3><a name="project-events"></a>Project diagnostics</h3>
+    <p>On <b>Additionals</b>, set project event categories and logging. <b>None</b> clears this set. Review <b>Override channels debug params</b> before finishing if channels require different settings. Selecting event categories and enabling output are separate operations.</p>
 
-    <div class="info">
-        <strong>Tip:</strong> You can always modify project settings after creation using the project options dialog.
-    </div>
+    <h3><a name="options"></a>Channel and Project Settings</h3>
+    <p>On <b>Additionals</b>, review the project mode, threading, time source and automatic saving of project and states. In multithreaded mode, check the interface update policy and its interval in milliseconds.</p>
+
+    <h3><a name="finish"></a>Creating a New Configuration</h3>
+    <p>Select <b>Finish</b> after checking all pages. When creating a project, confirm replacing the current project if prompted. In edit mode, the wizard updates the open project. If a conflict is reported, compare the versions before attempting another save. Use <b>Cancel</b> to leave without applying the wizard settings.</p>
 
     <h2>Related Widgets</h2>
     <ul>

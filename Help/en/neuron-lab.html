@@ -3,17 +3,123 @@
 <link rel="stylesheet" href="../styles/help.css"></head><body>
 <p><a href="index.html">NeuroModeler</a></p>
 <h1>Neuron experiments</h1>
-<h2>Repeat a published experiment</h2>
-<p>Choose a paper, experiment and configuration variant. Under Configurations, core setups are shown by default; toggle All series to inspect archived and sweep variants (search always covers the full catalog). Personal runs and series are available on the dedicated My studies tab. Open the experiment to see the article on the left, the diagram on the right and the plots below.</p>
-<p>Select Repeat calculation and compare signals with matching units. On the Article tab, Reference: NeuroModeler / Simulink switches the reference trace. Use Pin ref. to pin the current run as the reference for subsequent iterations, and use Lanes to pin up to 6 channels or enable stable Y scaling. Check the calculation step and stimulus timing before comparing spikes. Save a copy before modifying the model.</p>
-<h2>Study a design</h2>
-<p>Stop simulation in Design and select <b>File → Open Model Copy in Neuron Experiments</b>. The entire model is copied, including unsaved edits. Selecting a block helps locate it in the copy. Changes in the copy do not overwrite the original configuration. To open the edited working copy back in Design, choose <b>Experiment → Open copy in Design</b>.</p>
-<p>On the diagram, double left-click enters a block, right-click opens a node context menu (focus parameters, plot signal, branch, synapse, connections, remove), and double right-click navigates up one level. Component and series axis selectors support substring search. To resume a previous experiment without making another copy, choose <b>Mode → Neuron Experiments</b>.</p>
-<h2>Pausing, resuming and stopping a run</h2>
-<p>Run starts a calculation. Pause changes the Run button to Resume. Step advances the model by one time step. After Stop, the window finishes communicating with the calculation process. When Run becomes available again, a new calculation can begin.</p>
-<p>Export offers a choice of file formats. Catalog or Alt+Home returns to the experiment list. Alt+Home also opens the catalog in the structural training workspace.</p>
+<p>Use the laboratory to run a published configuration, edit a working copy and compare recordings. To study how one parameter affects a response, record the starting conditions and obtain a baseline trace before changing that parameter.</p>
+<p><a href="#catalog">Catalog</a> · <a href="#run">First run</a> · <a href="#signals">Plot</a> · <a href="#model">Model</a> · <a href="#stimulus">Stimulus</a> · <a href="#diagram">Diagram</a> · <a href="#series">Series</a> · <a href="#archive">Archive</a></p>
+
+<h2><a name="catalog"></a>Finding the Fig5 experiment</h2>
+<ol>
+<li>Find the 2022 paper by A. V. Bakhshiev and A. A. Demcheva on the CSNM segmental spiking neuron model. You can search for CSNM.</li>
+<li>Choose Figure 5 on potential recovery after a spike in the IaF and CSNM models. Select configuration 01, Fig5, with the two models. Click <b>Open experiment</b>.</li>
+<li>Check the diagram and settings. A single generator supplies the input to both models. The simulation rate is 8,000 Hz and the duration is 400 ms. The plot visible on opening the experiment is an archived reference. You will obtain your own recording when you <a href="#run">run the model</a>.</li>
+</ol>
+<p>Configurations initially shows the main variants. Select <b>All series</b> to see additional series and archived variants. Search covers the entire catalog. Click <b>Favourite</b> to mark the selected configuration and click again to remove the mark. <b>Copy citation</b> places the bibliographic entry or link on the clipboard.</p>
+<p>After the run stops, click <b>Catalog</b> or press Alt+Home to return to the selection screen. To revisit your recording, open <b>My research</b>, select the entry and click <b>Open selected study</b>.</p>
+
+<h2><a name="open"></a>Starting a new experiment or opening existing data</h2>
+<p>Click <b>+ New experiment</b> and choose a template. For example, “IaF + CSNM” creates a working model based on Fig5 without attaching the archived recording from the paper. You can <a href="#compare">choose a reference separately</a>.</p>
+<p>Click <b>Open…</b> or use <b>Experiment → Open archive or configuration…</b>. Choose <code>project.ini</code> to work on a configuration or <code>experiment.json</code> to restore a saved experiment. You can also open a supported XML model or sample table. A recording alone can be inspected on the plot. A simulation requires a model.</p>
+
+<h2><a name="designer"></a>Moving a working copy between the laboratory and Designer</h2>
+<p>In <a href="designer.html">Designer</a>, stop the simulation, finish editing any active fields and select <b>File → Open Model Copy in Neuron Experiments</b>. The copy includes the entire model from the first channel with its current edits. Selecting a block in the diagram helps locate it in the copy. Edits in the laboratory stay in that copy.</p>
+<p>To transfer your work back, stop the laboratory run and select <b>Experiment → Open copy in Designer</b>. A separate instance of the application opens a new configuration. Check its folder before <a href="designer.html#save">saving it in Designer</a>. To return to an existing laboratory in the same instance, choose <b>Mode → Neuron Experiments</b>.</p>
+
+<h2><a name="run"></a>Run, pause, step and stop</h2>
+<p>At 8,000 Hz, one step takes 0.125 ms of model time. Click <b>Step</b> at the beginning of Fig5. Wait for the pause after the first step. The duration field still specifies 400 ms, although only one sample has been recorded. A full run contains 3,200 steps.</p>
+<ul>
+<li><b>Run</b> starts a calculation. Fast, 1×, 0.1× and 0.01× regulate the pace. The frequency in hertz determines the time step of the model.</li>
+<li><b>Pause</b> takes effect after the current block of samples. Wait until <b>Resume</b> appears. You can now take a single step, run to an event or continue to the specified duration.</li>
+<li><b>Stop</b> finishes communication with the calculation process and saves the samples obtained so far. Wait until Run is available. Stopping early leaves a partial trace.</li>
+<li><b>Reset</b> clears the current result from the workspace. Model parameters, the reference and saved files remain intact. Save any recording you want to keep first.</li>
+</ul>
+<p>The calculation process stays active during a pause. End the run before changing the model, rate or stimulus, saving a copy or returning to the catalog.</p>
+
+<h2><a name="until"></a>Running to an event</h2>
+<p>Open <b>Until…</b> before a run or while paused. <b>Input edge</b> uses the channel selected as the stimulus. Check <code>PGenerator.Output</code> in Fig5. For <b>Spike on selected channel</b>, select a spike channel in the signal list. Use a separate output to measure potential.</p>
+<p>Check which event stopped the simulation. If the requested duration expires first, no such event was recorded in the interval. Use the <a href="#signals">arrows below the plot</a> to visit events in a recording.</p>
+
+<h2><a name="views"></a>Panels, workspace views and a separate diagram window</h2>
+<p>Choose Experiment for general work or Monitor for signal observation. Compare opens Results, Research shows Series, and Article displays the paper materials. <b>Panel</b> hides or restores the side tabs.</p>
+<p>Click <b>Diagram</b> to expand the <a href="#diagram">model diagram</a>. Click again to return to the previous view. On the diagram toolbar, <b>Plot</b> shows the selected signal. Use ↗ to detach the diagram into a separate window and ↙ to dock it again.</p>
+
+<h2><a name="article"></a>Article references and repeat calculations</h2>
+<p>Select material for your experiment on the Article tab. The <b>NeuroModeler</b> button loads the reference trace for the catalog configuration. <b>Simulink</b> uses its corresponding trace when one is available. Changing the reference does not run the model.</p>
+<p><b>Repeat calculation</b> runs the current working copy. If you have changed parameters, reopen the original configuration in the catalog before checking the paper. To compare two variants of your own, <a href="#compare">pin the first result as the reference</a>.</p>
+
+<h2><a name="signals"></a>Reading a trace and selecting a time window</h2>
+<p>Select a group and signal by name. In Fig5, compare <code>CSNM.Output[0]</code> and <code>IaF.Output[0]</code> with the input <code>PGenerator.Output</code>. Move the slider to inspect each sample. Read the beginning and end of its step and the selected signal value. The plot uses milliseconds.</p>
+<p>Use ◀ and ▶ to visit the previous and next event on a pulse signal. For a continuous signal, these buttons use events on the selected stimulus. The ▷ / Ⅱ button plays or pauses a recording without starting a new calculation.</p>
+<p>Set the limits in “Window, ms” and select Zoom. In Fig5, inspect 105 to 200 ms. Compare the potential peaks, then check for spikes on the corresponding spike channels. A potential peak alone does not establish that a spike occurred. Click ↔ to restore the full time range and turn off zoom.</p>
+
+<h2><a name="lanes"></a>Lanes and vertical scale</h2>
+<p>Select a signal and pin it in <b>Lanes</b>. You can display up to six pinned lanes. To release one, choose Unpin for the current signal or click an entry marked ✓. <b>Automatic lanes</b> clears manual pins. <b>Stable Y axis</b> helps you follow amplitude changes as you move through a recording. Check the units and scale of each lane.</p>
+
+<h2><a name="channel"></a>Interpreting a recorded channel</h2>
+<p>Once samples are available and the run has stopped, choose <b>Lanes → Configure channel…</b> or click <b>Channel…</b> on the Series tab. Select the current recording or the reference, then specify the component, property and index. Check the full output name.</p>
+<p>Choose a channel role such as stimulus, potential or series response. Keep the recorded signal type, select a continuous signal or define threshold events. A rising edge goes from a value at or below the threshold to a value above it. A falling edge goes from above the threshold to a value at or below it. The first sample is compared with zero.</p>
+<p>Check the time convention. <code>t0</code> marks the start of a step and <code>t1</code> marks its end. Changing the unit only changes the label. Convert actual values before comparing volts and millivolts. Click <b>Apply</b> to accept your settings or <b>Cancel</b> to leave them unchanged.</p>
+
+<h2><a name="compare"></a>Comparing two recordings</h2>
+<p>After the first run, click <b>Pin ref.</b>, then change one parameter and run the model again. To use a saved reference, click <b>Choose…</b>. Select signals representing the same quantity in the current and reference lists. Check the stimulus onset, step duration, units and common time interval.</p>
+<p>Read the metrics and coverage information in Results. An empty cell does not mean zero error. Use Notes to record which parameter changed and the interval you compared. See <a href="#series">Comparison conditions and experiment series</a> for details.</p>
+
+<h2><a name="model"></a>Model parameters and undoing edits</h2>
+<p>On the Model tab, find a component by part of its name. From the diagram, right-click a block and choose <b>Focus parameters</b>. Enable All if needed. Edit the cell in the value column and finish the edit. If you synchronise paired parameters, check which compatible settings of the other model changed.</p>
+<p>To record additional outputs, separate their names with <code>|</code>. Save earlier results before editing the model because the current trace will be cleared. Use ↶ to undo a model edit and ↷ to redo it. <b>Reset</b> restores the selected parameter if an original value exists. <b>Reset all</b> restores the original working model, including its structure.</p>
+
+<h2><a name="structure"></a>Editing structure and connections</h2>
+<p>On the Model tab, select a component, choose an operation, check the target and click <b>Apply on copy</b>. Available transformations depend on the component type. Examples include duplicating a cell or source, extending a branch, adding a soma section or adding an excitatory or inhibitory synapse. Inspect the resulting structure in the diagram.</p>
+<p>For a connection, select the source and target. Check the direction, then choose a chemical, inhibitory or electrical connection, reciprocal excitation or disconnection. For supported blocks, the diagram context menu offers <b>Connect to…</b>. Selecting the connection type and destination applies the operation immediately.</p>
+<p><b>Duplicate block</b> is available at the top level. <b>Remove item</b> changes the model structure. To reverse an edit, use Undo on the Model tab. <a href="#layout">Undo layout</a> only affects block placement.</p>
+
+<h2><a name="stimulus"></a>Pulses and stimulus schedules</h2>
+<ol>
+<li>On the Stimulus tab, select a generator. Enter the start time and width in milliseconds, amplitude, period in milliseconds and number of pulses in the train. Click <b>Append</b>. Click the timeline to insert a single pulse. The plan is shown above the recorded edges.</li>
+<li>Check the table. Each start time must be nonnegative and each width positive. Click − to remove the selected row or <b>Clear</b> to remove all rows. Applying a schedule requires at least one pulse.</li>
+<li><b>CSV ↓</b> appends rows from a file and <b>CSV ↑</b> saves the table. The header is <code>t_ms,width_ms,amplitude</code>. Use a decimal point in comma-separated files.</li>
+<li>Click <b>Apply</b>. If a regular generator is in use, the program asks for confirmation before replacing it with <code>NPulseSchedule</code> in the working copy. Use ↶ to undo the model change. After the run, check the actual generator signal.</li>
+</ol>
+
+<h2><a name="diagram"></a>Finding and navigating components</h2>
+<p>Select a block. Double left-click or choose <b>Open inside</b> to enter a composite block. To move up a level, select <b>↑ Up</b>, press Alt+Up or double right-click. The path list takes you back to a chosen level.</p>
+<p><b>Find</b>, Ctrl+F and <b>View → Find component</b> search by part of a path. Choose a component from the list. Esc hides the search field. If a block has a recorded signal, right-click it and select <b>Show signal on plot</b>.</p>
+<p>Use − and + to change the scale. Click the percentage to restore actual size. <b>Fit</b> or F with the diagram focused shows the full level. The diagram View menu lets you centre on the selection, fit the level, return to actual size or <a href="#layout">rearrange the blocks</a>. Standard undo and redo shortcuts here apply to layout changes.</p>
+
+<h2><a name="layout"></a>Placing blocks in the diagram</h2>
+<p>Use <b>Pin component</b> in View or <b>Pin block</b> in the context menu to retain a block's position during automatic layout. <b>Resolve overlaps…</b> separates overlapping blocks and <b>Arrange level…</b> suggests a layout for the entire level. Review the preview and apply or cancel the change.</p>
+<p><b>Undo layout</b> and <b>Redo layout</b> move between layouts. Use <b>Assembled recording model</b> when available to inspect the structure assembled during the run. Return to the working copy before editing.</p>
+
 <h2><a name="series"></a>Comparison conditions and experiment series</h2>
 <p>After a first run, <b>Lanes → Configure channel…</b> associates a recorded property with its physical meaning. Compare potentials in the same units. The root mean square error uses the common interval of the two recordings. Missing and extra spikes count only while both signals are observed. An empty cell can indicate that there is no common observation interval.</p>
 <p>For example, Fig5 shows how a stimulus delay affects a neuron's response. In Series, set X to <code>PGenerator.Delay</code> in seconds. The values <code>0.015 0.060 0.090</code> define three trials. With a duration of 160 ms, measure the maximum of <code>CSNM.Output[0]</code> in the same time window for each trial. The caption above the table identifies the measurement conditions. <b>Start</b> begins the series.</p>
 <p>Stopping a series restores its base model and recording. <b>Continue</b> resumes at the first unfinished point. <b>Repeat point</b> performs a separate run under the selected row's conditions. If “Edited plan” appears after a reference change, opening a completed point restores the original reference. A saved copy of the series keeps the selected recording with its own model parameters.</p>
+
+<h2><a name="series-plan"></a>Designing a series and measuring the response</h2>
+<p>In Research, open the Series tab and choose a preset or design your own plan. Find parameter X by part of its name. To study a second parameter, add Y. Lists X × Y tests combinations of values. Paired rows matches entries at the same positions in two lists of equal length. For linear or logarithmic spacing, specify the endpoints and the number of values. Both endpoints must be positive for logarithmic spacing.</p>
+<p>Set the repeat count and check the total number of calculations including repeats. The limit is 10,000. Select an output, a metric and the measurement window. Check the potential channel for peak value and peak time, and the event channel for spike counts. Review the caption above the table and <a href="#series">start the series</a>.</p>
+
+<h2><a name="points"></a>Completed points and fresh calculations</h2>
+<p>Click a completed point in the chart to open its recording. Where several points coincide, choose a repeat by number and value from the menu. To calculate again, select a completed table row and click <b>Repeat point</b>. Check that row's parameters before saving a copy of the series.</p>
+
+<h2><a name="archive"></a>Saving an experiment for later use</h2>
+<p>After the calculation, click <b>Save</b> or choose <b>Experiment → Save copy</b>. A separate folder is created. Open the location using <b>Experiment → Research folder</b>. For transfer, select <b>Experiment → Export archive…</b> and choose a directory. The program creates an experiment folder there.</p>
+<p>Transfer the entire folder. <code>experiment.json</code> describes the experiment, while samples and model files are stored separately. Use <b>Open…</b> to reopen the archive and check the duration, channel names and values in the chosen window. Recordings in the research folder are also accessible under <b>My research</b>.</p>
+
+<h2><a name="export"></a>Choosing an export format</h2>
+<p>End the calculation and check the selected signal and workspace view. Choose a format in <b>Export</b>. Output goes to the research folder.</p>
+<ul>
+<li>HTML and PDF produce readable reports. PNG and SVG save the plot image.</li>
+<li>CSV and Excel XML contain a table of samples. Research view exports a series table when a plan exists. Keep the accompanying metadata file with a CSV sample table.</li>
+<li><code>project.ini</code> exports a copy of the configuration when a model is open. To transfer an experiment with its data, use an <a href="#archive">archive</a>.</li>
+</ul>
+
+<h2><a name="mode"></a>Switching modes and changing window settings</h2>
+<p>Select the Neuron experiments card and click <b>Open</b>. To switch later, use the <b>Mode</b> menu or <b>Choose Mode…</b>. Switching modes can hide the laboratory while its calculation continues. To stop the calculation, return to that window and click Stop.</p>
+<p>In View, you can select the dark theme, interface density and chart display. Use On Startup to choose an initial mode or enable Show Mode Chooser. Language offers the system default, Russian and English. Restart the program to apply your language to all windows.</p>
+
+<h2><a name="exit"></a>Exiting with an unfinished run</h2>
+<p>On exit, the program offers to stop an active calculation or series. Confirm to stop and save the recorded samples or decline to return to work. A save error cancels exit. Read the message, correct the problem and try exiting again.</p>
+
+<h2><a name="help"></a>Using help</h2>
+<p>In the laboratory, focus a control or highlight a menu item and press F1. In <b>Help</b>, <b>Neuron experiments (F1)</b> opens the top of this page, and <b>All NeuroModeler guides</b> opens the <a href="index.html">contents</a>.</p>
+<p>In the help window, you can go to the home page, navigate back or forward, change language or press Ctrl+F to search. In the image viewer you can fit the image, restore its original size, zoom out or zoom in.</p>
 </body></html>
